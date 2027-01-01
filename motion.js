@@ -51,7 +51,8 @@
   function setCharacter(p,selection,catalog){
     const dragon=selection==='dragon'
     const pika=selection===true
-    const role=dragon?'dragon':pika?'pika':'whale'
+    const pack=selection?.groups?selection:null
+    const role=pack?pack.id+'@'+pack.revision:dragon?'dragon':pika?'pika':'whale'
     if(p.cpRole===role)return
     const first=p.cpRole===undefined
     if(first)p.cpOriginal={animations:p.animations,assetBase:p.assetBase}
@@ -66,13 +67,14 @@
     p.cpPlan=null;p.cpShown=null;p.cpExtras=0;p.cpIdleSince=0;p.cpIdleSteps=0
     p.sleeping=false;p.sleepSet=null;p.sleepPhase=null
     const {animations,assetBase}=p.cpOriginal
-    const g=(dragon||pika)?pikaGroups(catalog):null
+    p.cpPack=pack
+    const g=pack?.groups||((dragon||pika)?pikaGroups(catalog):null)
     p.cpGroups=g
     if(g){
-      p.assetBase=new URL('./'+role+'/',window.location.href).href
-      const actions=g.travel.map(n=>pikaMove(n,dragon))
+      p.assetBase=pack?.base||new URL('./'+role+'/',window.location.href).href
+      const actions=g.travel.map(n=>pack?{name:n,params:{leadSec:0,tailSec:0}}:pikaMove(n,dragon))
       // The stationary stumble can happen without any actual desktop move.
-      p.cpIdlePool=dragon?[...g.idle]:[...g.idle,'fall']
+      p.cpIdlePool=dragon||pack?[...g.idle]:[...g.idle,'fall']
       p.animations={...animations,idle:g.idle,turn:[],clicks:g.clicks,drag:g.drag,impacts:g.impacts,
         moves:{...animations.moves,actions}}
     }else{
@@ -201,9 +203,10 @@
   // Predict on a copy of the shuffle bags. A click, role change or new
   // work state can displace the preview without losing a clip in the rotation.
   function breath(p){
-    return p.cpGroups?'breathe':'待机呼吸休闲'
+    return p.cpPack?p.cpGroups.idle[0]:p.cpGroups?'breathe':'待机呼吸休闲'
   }
   function softPool(p){
+    if(p.cpPack)return p.cpGroups.idle
     if(p.cpDragon)return ['look','hair','tail','yawn']
     if(p.cpPika)return ['look','hair','sway','star','yawn']
     return ['碎碎念-发呆碎碎念','摇扇纳凉','悠闲哼歌','哈欠连天']
@@ -248,7 +251,7 @@
     else{
       const pool=p.cpIdlePool??=p.cpGroups?.idle||groups(window.petCatalog).idle
       const lively=pool.filter(n=>!isQuiet(p,n))
-      name=p.cpDragon && (p.cpExtras||0)%8===7?'fall':draw(draft,'idle',lively)
+      name=p.cpDragon && (p.cpExtras||0)%8===7?'fall':draw(draft,'idle',lively.length?lively:pool)
     }
     return p.cpPlan={token,kind,name,draft}
   }

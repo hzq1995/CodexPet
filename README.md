@@ -1,13 +1,14 @@
 # CodexPet
 
 <p align="center">
-  <a href="https://github.com/hzq1995/CodexPet/releases"><img alt="版本 v1.7.1" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.7.1-1686ca?style=flat"></a>
+  <a href="build.py"><img alt="版本 v1.8.0" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.8.0-1686ca?style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/releases"><img alt="资源下载" src="https://img.shields.io/github/downloads/hzq1995/CodexPet/total?label=%E8%B5%84%E6%BA%90%E4%B8%8B%E8%BD%BD&amp;color=7656c9&amp;style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/hzq1995/CodexPet?label=Stars&amp;color=da8d12&amp;logo=github&amp;logoColor=white"></a>
   <a href="https://github.com/hzq1995/CodexPet/issues"><img alt="问题" src="https://img.shields.io/github/issues/hzq1995/CodexPet?label=%E9%97%AE%E9%A2%98&amp;color=339765"></a>
   <a href="LICENSE"><img alt="代码许可 MIT" src="https://img.shields.io/badge/%E4%BB%A3%E7%A0%81%E8%AE%B8%E5%8F%AF-MIT-e57532?style=flat"></a>
+  <a href="https://github.com/hzq1995/CodexPet/actions/workflows/windows.yml"><img alt="Windows CI" src="https://github.com/hzq1995/CodexPet/actions/workflows/windows.yml/badge.svg"></a>
   <br>
-  <a href="https://github.com/hzq1995/CodexPet"><img alt="仓库大小 25.56 MiB" src="https://img.shields.io/badge/%E4%BB%93%E5%BA%93%E5%A4%A7%E5%B0%8F-25.56%20MiB-147ec2?style=flat"></a>
+  <a href="https://github.com/hzq1995/CodexPet"><img alt="仓库大小 28 MiB" src="https://img.shields.io/badge/%E4%BB%93%E5%BA%93%E5%A4%A7%E5%B0%8F-28%20MiB-147ec2?style=flat"></a>
   <img alt="平台 Windows x64" src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%20x64-6e44c8?style=flat">
   <a href="docs/usage.md"><img alt="会话 Local + SSH" src="https://img.shields.io/badge/%E4%BC%9A%E8%AF%9D-Local%20%2B%20SSH-018e9f?style=flat"></a>
   <a href="#dragon"><img alt="角色 3" src="https://img.shields.io/badge/%E8%A7%92%E8%89%B2-3-d44e90?style=flat"></a>
@@ -16,34 +17,72 @@
 
 **简体中文** · [English](README.en.md)
 
-在 Windows 桌面上看 Codex 的工作进度。敲键盘时，Codex 正在执行工具。角色停下来等你确认时，点头顶的气泡就能回到对应对话。
+**在 Windows 桌面上看 Codex 进度。** 本地与 SSH 任务共用一个气泡，需要确认时点标题，直接回到对应的对话。
+
+[AI 一句话安装](#install) · [添加外部角色](docs/PET_PACK.md) · [235 段动作](#gallery) · [从源码构建](#build)
 
 | [GPT 白龙娘](#dragon) · 60 | [DeepSeek 大肥鱼](#whale) · 115 | [Pika](#pika) · 60 |
 | :---: | :---: | :---: |
 | [![展翼庆祝](previews/dragon/cheer.webp)](previews/dragon/cheer.webp) | [![点击回应-元气挥手](previews/whale/点击回应-元气挥手.webp)](https://github.com/PC2005-cloud/dsh-pet/blob/v0.4.15/dsh-pet/assets/webm/点击回应-元气挥手.webm) | [![招牌手势](previews/pika/salute.webp)](previews/pika/salute.webp) |
 
+<a id="install"></a>
+
+## AI 一句话安装
+
+在 Windows x64 上，把下面这段话复制给编程助手。
+
+```text
+请从 https://github.com/hzq1995/CodexPet 安装桌宠，阅读 AGENTS.md，检查依赖后运行 install.ps1，创建桌面快捷方式、启动并验证，保留我的 Codex 配置和已有角色。
+```
+
+安装脚本需要 Python 3.10+ 和 .NET Framework 4.x 编译器，自动下载运行环境和角色包。桌宠无需管理员权限或 API 密钥。Releases 只提供角色素材。
+
+## 看看桌宠怎么工作
+
+<p align="center"><img src="docs/desktop.webp" width="360" alt="双任务并行、等待确认、任务结束与切换外部角色的实际窗口录制"></p>
+
+这段 26 秒的 Windows 桌宠窗口实录使用隔离的测试会话。先看两个任务的进度和确认提醒，再看三个内置角色与一个单动作外部角色之间的切换。
+
+| 角色 | 动作 | 特色 |
+|---|---:|---|
+| GPT 白龙娘 | 60 | 展翼伸懒腰、核对卷轴、调配药剂 |
+| DeepSeek 大肥鱼 | 115 | 女仆舞、节日美食、鲸尾拍地 |
+| Pika | 60 | 推回力车、放纸飞机、调试机器人 |
+
 ## 开始使用
 
-1. 在 Windows x64 上按下方步骤构建，双击 `dist\CodexPet.exe`。首次启动会解包到 `%LOCALAPPDATA%\CodexPet`。无需管理员权限或 API 密钥。
+1. 双击桌面快捷方式启动。点 **⋯ → 设置 → 打开角色目录** 可以[加入自己的角色](docs/PET_PACK.md)，放好文件后点 **刷新角色包** 即可切换。只要一段待机视频就能开始。
 2. 打开 Codex Desktop 并开始对话。气泡每 4 秒轮换标题，悬停暂停，点击箭头可查看多个任务。橙色时钟表示需要确认，绿色勾表示本轮回复结束。
 3. 点 **⋯ → 设置 → 桌宠角色** 切换角色。按住角色拖动，单击互动，开启「闲逛」后角色会自行走动。托盘图标可以重新打开任务面板。
 
 **隐私提示**　共享屏幕前可在设置中隐藏标题。程序在本机读取会话记录、桌面日志和 SSH 会话关联信息，不会连接远端主机或上传聊天正文。SSH 状态由日志推断，可能延迟或遗漏。程序不会代你审批。[使用与卸载指南](docs/usage.md)
+
+## 手动安装和卸载
+
+```powershell
+git clone https://github.com/hzq1995/CodexPet.git
+cd CodexPet
+./install.ps1
+```
+
+未签名的启动程序安装到 `%LOCALAPPDATA%\CodexPet`。更新前先退出桌宠，拉取新代码后重新运行安装脚本。可用 `-NoLaunch -NoShortcut` 跳过启动和创建快捷方式。卸载前先关闭开机自启并退出桌宠，再运行 `./uninstall.ps1`。脚本保留设置、角色包和运行缓存。
+
+<a id="build"></a>
 
 ## 从源码构建
 
 需要 Python 3.10+ 和 .NET Framework 4.x 的 C# 编译器。运行测试另需 Node.js 24+。
 
 ```powershell
-git clone https://github.com/hzq1995/CodexPet.git
-cd CodexPet
-node --test monitor.test.cjs
+node --test monitor.test.cjs packs.test.cjs
 python -X utf8 build.py
 ```
 
 构建脚本校验 dsh-pet 0.4.15 和 Electron 45.2.3 的下载摘要，生成未签名的单文件程序。构建时自动获取并校验原片（约 537 MB）。离线构建可将两个角色包放入 `build/`，大肥鱼随上游包加载。
 
 构建会逐段校验原片。如需在测试中复核，可将环境变量 `PET_HELPER` 指向构建脚本打印的暂存目录下的 `resources/app/runtime/electron-helper` 再运行测试。
+
+<a id="gallery"></a>
 
 ## 全部动作
 

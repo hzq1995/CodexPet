@@ -1,4 +1,4 @@
-Codex Pet 1.7.1  |  社区桌宠  |  Windows x64
+Codex Pet 1.8.0  |  社区桌宠  |  Windows x64
 非 OpenAI、DeepSeek 官方产品，无官方关联或背书。
 
 上游项目与主要改动

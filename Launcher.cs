@@ -9,7 +9,7 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("Codex Pet")]
 [assembly: AssemblyDescription("Independent desktop companion for Codex")]
 [assembly: AssemblyProduct("Codex Pet")]
-[assembly: AssemblyVersion("1.7.1.0")]
+[assembly: AssemblyVersion("1.8.0.0")]
 class Launcher {
   const string Version="BUILD_ID";
   const string Binary="CodexPetHost.exe";

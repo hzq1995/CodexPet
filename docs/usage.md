@@ -1,4 +1,6 @@
-# Codex Pet 1.7.1
+# Codex Pet 1.8.0
+
+[外部角色包和 ZIP 导入](PET_PACK.md) · [安装与卸载](../README.md#install)
 
 Windows x64 上的独立桌宠。基于 [PC2005-cloud/dsh-pet v0.4.15](https://github.com/PC2005-cloud/dsh-pet/tree/v0.4.15) 修改，跟随已打开的 Codex Desktop 本地与 SSH 会话。不需要启动 DSH，也不需要填写 API 密钥。这是社区项目，与 OpenAI、DeepSeek 无官方关联。
 
@@ -22,7 +24,7 @@ Windows x64 上的独立桌宠。基于 [PC2005-cloud/dsh-pet v0.4.15](https://g
 - 设置里可以关闭标题、只显示等你确认和已结束的对话，或暂时隐藏宠物。隐藏后右键单击系统托盘中的宠物图标，再勾选角色即可恢复。托盘左键或再次运行 EXE 打开任务面板。
 - 单击对话后会交给 Windows 的 Codex 协议处理程序打开。SSH 链接会附带主机标识。已结束、中断或报错的行在成功发出跳转请求后自动从头顶移除，进行中的行保留。点行尾「×」也可以单独移除。仅影响本次运行，面板仍可查看，不删除 Codex 对话。新一轮会重新出现。
 - 点控制页的「退出桌宠」并确认，或在托盘菜单中选择「退出」。默认不开机启动。
-- 如需移除，在托盘取消自己启用的「开机自启」，退出后删除 EXE 和 %LOCALAPPDATA%\CodexPet。如果桌面有快捷方式，也可单独删除。该目录含设置与运行缓存。无需动 .codex 或 .dsh。
+- 卸载前先在托盘关闭「开机自启」并退出桌宠。脚本安装的版本运行 `./uninstall.ps1`，手动构建的版本删除自行保存的 EXE 和快捷方式。设置、外部角色与运行缓存保留在 `%LOCALAPPDATA%\CodexPet`，清理前请备份 pets 文件夹。
 
 ## 对话状态
 
@@ -63,7 +65,7 @@ GPT 白龙娘和 Pika各有 60 段独立高清动画，原生 704 × 832，每�
 需要 Windows x64、Python 3.10 或更新版本和 .NET Framework 4.x 的内置 C# 编译器。可用 Node.js 24 或更新版本运行测试。
 
 ```powershell
-node --test monitor.test.cjs
+node --test monitor.test.cjs packs.test.cjs packs.test.cjs
 python -X utf8 build.py
 ```
 

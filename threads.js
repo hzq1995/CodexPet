@@ -230,7 +230,7 @@
   }
   function paintTools(){
     const {titles,quiet,paused,roam}=snapshot
-    const key=[view,titles,quiet,paused,roam,snapshot.pika,snapshot.dragon,view==='settings'?snapshot.scale:0].join('|')
+    const key=[view,titles,quiet,paused,roam,snapshot.pika,snapshot.dragon,snapshot.revision,snapshot.custom?.id,view==='settings'?snapshot.scale:0].join('|')
     if(key===page)return
     page=key;tools.replaceChildren();tools.scrollTop=0
     more.replaceChildren(icon(view?'close':'more'))
@@ -262,13 +262,21 @@
       grid.className='cp-settings'
       const picker=make('div','cp-picker')
       picker.append('桌宠角色')
-      const selected=snapshot.dragon?'dragon':snapshot.pika?'pika':'whale'
-      for(const [value,label] of [['dragon','GPT龙娘'],['pika','Pika'],['whale','鲸鱼娘']]){
+      const selected=snapshot.custom?.id||(snapshot.dragon?'dragon':snapshot.pika?'pika':'whale')
+      for(const [value,label] of [['dragon','GPT龙娘'],['whale','鲸鱼娘'],['pika','Pika']]){
         const active=selected===value
         const b=button(picker,value,label,null,()=>{if(!active)control(value)})
         b.setAttribute('aria-pressed',String(active))
       }
-      grid.append(picker);sizeControl(grid)
+      grid.append(picker)
+      const packs=make('div','cp-grid cp-packs')
+      button(packs,'open-packs','打开角色目录',null,()=>bridge.codexControl('open-packs'))
+      button(packs,'refresh-packs','刷新角色包',null,()=>bridge.codexControl('refresh-packs'))
+      for(const {id,name} of snapshot.packs||[]){
+        const b=button(packs,id,name,null,()=>bridge.codexControl(id))
+        b.setAttribute('aria-pressed',String(selected===id))
+      }
+      grid.append(packs);sizeControl(grid)
       for(const [id,label,value] of [['titles','显示对话标题',titles],['quiet','仅显示等你确认和已结束',quiet]]){
         const b=button(grid,id,label);b.setAttribute('role','switch')
         b.setAttribute('aria-checked',String(!!value))
@@ -285,7 +293,7 @@
     if(!pet||!box)return
     const {rows,folded,paused,count}=snapshot
     box.hidden=false
-    window.petMotion.setCharacter(pet,snapshot.dragon?'dragon':snapshot.pika!==false,snapshot.dragon?window.dragonCatalog:window.pikaCatalog)
+    window.petMotion.setCharacter(pet,snapshot.custom||(snapshot.dragon?'dragon':snapshot.pika!==false),snapshot.dragon?window.dragonCatalog:window.pikaCatalog)
     window.petMotion.setRoaming(pet,snapshot.roam)
     if(!pet.scaleActive)scalePet(snapshot.scale||100)
     current.hidden=fold.hidden=!!view||!folded||!rows.length

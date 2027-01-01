@@ -1,0 +1,6 @@
+{
+  "name": "My Pet",
+  "actions": {
+    "idle": ["rest.webm"]
+  }
+}

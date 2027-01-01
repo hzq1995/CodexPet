@@ -83,9 +83,9 @@ def stage(build):
         frames[width or 256]=png
     (app/'assets'/'logo.png').write_bytes(frames[256])
     if len(list((app/'assets'/'webm').glob('*.webm')))!=115:raise ValueError('Unexpected animation library')
-    for src in ['boot.mjs','listener.cjs','remote.cjs','monitor.cjs','threads.cjs','companion.cjs','panel-preload.cjs','panel.js','panel.html','status.js','status.css','NOTICE.txt','LICENSE','THIRD_PARTY.txt']:
+    for src in ['boot.mjs','packs.cjs','listener.cjs','remote.cjs','monitor.cjs','threads.cjs','companion.cjs','panel-preload.cjs','panel.js','panel.html','status.js','status.css','NOTICE.txt','LICENSE','THIRD_PARTY.txt']:
         shutil.copy2(HERE/src,app/src)
-    (app/'package.json').write_text(json.dumps(dict(name='codex-pet',productName='Codex Pet',main='boot.mjs',type='module',version='1.7.1',license='SEE LICENSE IN NOTICE.txt')),encoding='utf-8')
+    (app/'package.json').write_text(json.dumps(dict(name='codex-pet',productName='Codex Pet',main='boot.mjs',type='module',version='1.8.0',license='SEE LICENSE IN NOTICE.txt')),encoding='utf-8')
     helper=app/'runtime'/'electron-helper'
     for name in ['motion.js','threads.js','threads.css','status.js','status.css']:shutil.copy2(HERE/name,helper/name)
     clips=sorted(f.stem for f in (app/'assets'/'webm').glob('*.webm'))
@@ -315,7 +315,7 @@ def pack(build,folder,out):
             if file.is_file():
                 direct=file.suffix.lower() in ('.webm','.png','.jpg','.zip')
                 z.write(file,file.relative_to(folder),compress_type=zipfile.ZIP_STORED if direct else zipfile.ZIP_DEFLATED)
-    stamp='1.7.1-'+digest(payload)[:14]
+    stamp='1.8.0-'+digest(payload)[:14]
     icon=HERE/'whale.ico'
     cs=build/'Launcher.cs'
     cs.write_text((HERE/'Launcher.cs').read_text('utf-8').replace('BUILD_ID',stamp),encoding='utf-8-sig')

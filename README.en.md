@@ -1,13 +1,14 @@
 # CodexPet
 
 <p align="center">
-  <a href="https://github.com/hzq1995/CodexPet/releases"><img alt="version v1.7.1" src="https://img.shields.io/badge/version-v1.7.1-1686ca?style=flat"></a>
+  <a href="build.py"><img alt="version v1.8.0" src="https://img.shields.io/badge/version-v1.8.0-1686ca?style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/hzq1995/CodexPet/total?label=downloads&amp;color=7656c9&amp;style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/hzq1995/CodexPet?label=Stars&amp;color=da8d12&amp;logo=github&amp;logoColor=white"></a>
   <a href="https://github.com/hzq1995/CodexPet/issues"><img alt="issues" src="https://img.shields.io/github/issues/hzq1995/CodexPet?label=issues&amp;color=339765"></a>
   <a href="LICENSE"><img alt="code license MIT" src="https://img.shields.io/badge/code%20license-MIT-e57532?style=flat"></a>
+  <a href="https://github.com/hzq1995/CodexPet/actions/workflows/windows.yml"><img alt="Windows CI" src="https://github.com/hzq1995/CodexPet/actions/workflows/windows.yml/badge.svg"></a>
   <br>
-  <a href="https://github.com/hzq1995/CodexPet"><img alt="repo size 25.56 MiB" src="https://img.shields.io/badge/repo%20size-25.56%20MiB-147ec2?style=flat"></a>
+  <a href="https://github.com/hzq1995/CodexPet"><img alt="repo size 28 MiB" src="https://img.shields.io/badge/repo%20size-28%20MiB-147ec2?style=flat"></a>
   <img alt="platform Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-6e44c8?style=flat">
   <a href="docs/usage.md"><img alt="sessions Local + SSH" src="https://img.shields.io/badge/sessions-Local%20%2B%20SSH-018e9f?style=flat"></a>
   <a href="#dragon"><img alt="companions 3" src="https://img.shields.io/badge/companions-3-d44e90?style=flat"></a>
@@ -16,34 +17,72 @@
 
 [简体中文](README.md) · **English**
 
-Follow Codex from your Windows desktop. Your companion types when a tool runs and pauses when a task needs your input. Click the speech bubble to jump back to that conversation.
+**A desktop companion for Codex on Windows.** Watch local and SSH tasks, catch approval requests and jump back to the right conversation without searching the sidebar.
+
+[Install with AI](#install) · [Custom companions](docs/PET_PACK.md) · [235 animations](#gallery) · [Build from source](#build)
 
 | [GPT White Dragon](#dragon) · 60 | [DeepSeek Whale](#whale) · 115 | [Pika](#pika) · 60 |
 | :---: | :---: | :---: |
 | [![Victory wings](previews/dragon/cheer.webp)](previews/dragon/cheer.webp) | [![Big wave](previews/whale/点击回应-元气挥手.webp)](https://github.com/PC2005-cloud/dsh-pet/blob/v0.4.15/dsh-pet/assets/webm/点击回应-元气挥手.webm) | [![Signature pose](previews/pika/salute.webp)](previews/pika/salute.webp) |
 
+<a id="install"></a>
+
+## Install with AI
+
+Copy this into your coding assistant on Windows x64.
+
+```text
+Install https://github.com/hzq1995/CodexPet from source. Read AGENTS.md, check dependencies and run install.ps1. Create the desktop shortcut, start the app and verify it. Preserve my Codex settings and existing pets.
+```
+
+The installer needs Python 3.10+ and the .NET Framework 4.x compiler. It downloads the runtime and animation packs automatically. No API key or administrator privileges are needed for the app. Releases contain media packs only.
+
+## Watch it run
+
+<p align="center"><img src="docs/desktop.webp" width="360" alt="Two tasks, a request for approval, completion and switching companions"></p>
+
+A 26-second recording of the running Windows app with isolated test sessions. Watch the status change, then see the three built-in companions and a one-clip external pack.
+
+| Companion | Animations | Highlights |
+|---|---:|---|
+| GPT White Dragon | 60 | Wing stretches, scrolls and potion mixing |
+| DeepSeek Whale | 115 | Maid dance, seasonal treats and tail slaps |
+| Pika | 60 | Wind-up cars, paper planes and robot repairs |
+
 ## Getting started
 
-1. Build on Windows x64 using the steps below. Run `dist\CodexPet.exe`. On first launch it extracts to `%LOCALAPPDATA%\CodexPet`. No administrator privileges or API key are required.
+1. Open CodexPet from the desktop. To add another companion, select **⋯ → 设置 → 打开角色目录**, add a [pack](docs/PET_PACK.md), then choose **刷新角色包**. One idle clip is enough.
 2. Start a conversation in Codex Desktop. The bubble cycles through titles every four seconds. Hover to pause or expand the arrow to view several tasks. An orange clock means input is needed. A green check means the turn ended.
 3. Select **⋯ → 设置 → 桌宠角色** to change companions. Drag to move, click to interact, or enable **闲逛** to let your companion roam. Click the tray icon to reopen the task panel.
 
-**Privacy**　Hide titles in settings before sharing your screen. CodexPet reads session records, desktop logs and SSH session mappings locally. It does not connect to your SSH hosts, upload chat content or approve requests. SSH events are inferred and may be delayed or missed. To uninstall, disable autostart, exit and remove the executable and the cache directory above.
+**Privacy**　Hide titles in settings before sharing your screen. CodexPet reads session records, desktop logs and SSH session mappings locally. It does not connect to your SSH hosts, upload chat content or approve requests. SSH events are inferred and may be delayed or missed.
+
+## Manual install and removal
+
+```powershell
+git clone https://github.com/hzq1995/CodexPet.git
+cd CodexPet
+./install.ps1
+```
+
+The unsigned launcher is installed in `%LOCALAPPDATA%\CodexPet`. To update, exit the running app, pull changes and repeat the install. Pass `-NoLaunch -NoShortcut` to skip launch and shortcut creation. Disable autostart, exit, then run `./uninstall.ps1` to remove the installed launcher and its shortcut while keeping settings, packs and cached runtimes.
+
+<a id="build"></a>
 
 ## Build from source
 
 Install Python 3.10+ and the .NET Framework 4.x C# compiler. Tests also require Node.js 24+.
 
 ```powershell
-git clone https://github.com/hzq1995/CodexPet.git
-cd CodexPet
-node --test monitor.test.cjs
+node --test monitor.test.cjs packs.test.cjs
 python -X utf8 build.py
 ```
 
 The build verifies the dsh-pet 0.4.15 and Electron 45.2.3 downloads and produces an unsigned portable executable. The build fetches and verifies the original animations (about 537 MB). Cache both character packs in `build/` for offline use. Whale clips come with the upstream package.
 
 The build checks every clip. To repeat the checks in the test suite, set `PET_HELPER` to `resources/app/runtime/electron-helper` under the staging directory printed by the build and run the tests again.
+
+<a id="gallery"></a>
 
 ## All animations
 

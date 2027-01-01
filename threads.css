@@ -91,6 +91,8 @@
 .cp-threads .cp-scale input{grid-column:1/-1;width:100%;accent-color:#416edb;cursor:pointer;touch-action:none;margin:0}
 .cp-threads .cp-settings .cp-tool{min-height:30px;padding:4px 12px}
 
-.cp-picker{font-size:12px;display:grid;grid-template-columns:minmax(52px,1fr) 74px 46px 60px;align-items:center;gap:4px;padding:3px 6px 4px 8px}
+.cp-picker{font-size:12px;display:grid;grid-template-columns:minmax(52px,1fr) 74px 60px 46px;align-items:center;gap:4px;padding:3px 6px 4px 8px}
 .cp-threads .cp-picker button.cp-tool{justify-content:center;border-radius:9px;padding:2px 3px;white-space:nowrap;min-height:27px;background:#f1f4f8;color:#57657a}
 .cp-threads .cp-picker button[aria-pressed=true]{font-weight:600;background:#e3ebff;color:#234fab;box-shadow:inset 0 0 0 1px #b9ceff}
+.cp-threads .cp-packs button.cp-tool{font-size:12px;height:auto;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:4px}
+.cp-threads .cp-packs button[aria-pressed=true]{background:#e3ebff;color:#234fab;font-weight:600}

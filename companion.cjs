@@ -9,6 +9,18 @@ const settings=path.join(root,'options.json')
 let panelReady=false
 let options={titles:true,quiet:false,folded:false,scale:100,roam:false,pika:true,dragon:!fs.existsSync(settings)}
 try{const conf=JSON.parse(fs.readFileSync(settings));for(const key of Object.keys(options))if(key==='scale'){if(Number.isInteger(conf.scale)&&conf.scale>=50&&conf.scale<=160)options.scale=conf.scale}else if(typeof conf[key]==='boolean')options[key]=conf[key]}catch{}
+const packRoot=path.join(root,'pets')
+let library=require('./packs.cjs').scan(packRoot)
+let revision=0
+try{
+  const saved=JSON.parse(fs.readFileSync(settings)).pack
+  options.pack=library.packs.find(p=>p.id===saved)?.id||''
+}catch{options.pack=''}
+function packView(){
+  const selected=library.packs.find(p=>p.id===options.pack)
+  return {packs:library.packs.map(({id,name})=>({id,name})),revision,
+    custom:selected?{...selected,revision}:null}
+}
 const empty={available:false,rows:[],count:0,target:{state:null,sessionId:null,task:null}}
 let current=empty,win=null,tray=null,publish=null,stop=null,paused=false,last='',names=new Map()
 const threads=require('./threads.cjs')
@@ -62,7 +74,7 @@ async function focus(id){
   catch{dialog.showErrorBox('Codex Pet','无法打开会话，请检查本机的 Codex 桌面客户端。')}
 }
 function about(){
-  dialog.showMessageBox({type:'info',title:'关于 Codex Pet',message:'Codex Pet  1.7.1',detail:
+  dialog.showMessageBox({type:'info',title:'关于 Codex Pet',message:'Codex Pet  1.8.0',detail:
     '独立的社区桌宠，与 OpenAI、DeepSeek 无官方关联。\n\n基于 PC2005-cloud/dsh-pet v0.4.15 修改，代码遵循 MIT 许可。支持在 GPT龙娘、Pika 和鲸鱼娘之间切换。增加了本地与 SSH 会话联动、头顶气泡、自动动作轮换、宠物缩放、任务面板和单文件启动器。\n\n鲸鱼娘「大肥鱼」原型「溟月」出自 @上善无形，女仆鲸鱼娘由 @ZipZipPipe 设计。素材沿用上游版本，遵循 CC BY-NC-SA 4.0，限非商业使用。\n\nhttps://github.com/PC2005-cloud/dsh-pet',
     buttons:['知道了','上游仓库','素材许可','完整声明'],defaultId:0,cancelId:0}).then(({response})=>{
       if(response===1)shell.openExternal('https://github.com/PC2005-cloud/dsh-pet')
@@ -96,7 +108,7 @@ function panel(){
 }
 function attach(write){
   publish=write
-  updateHeads=threads.connect({ipcMain,app,options,save,model})
+  updateHeads=threads.connect({ipcMain,app,options,save,model,packView})
   // A generated title may arrive seconds after the first task event.
   const sync=setInterval(()=>{
     if(paused||!options.titles||!current.rows.length)return
@@ -111,9 +123,22 @@ function attach(write){
     if(key==='pause')toggle()
     if(key==='about')about()
     if(key==='quit')app.quit()
+    if(key==='open-packs'){void shell.openPath(packRoot);return}
+    if(key==='refresh-packs'){
+      library=require('./packs.cjs').scan(packRoot)
+      revision++
+      if(!library.packs.some(p=>p.id===options.pack))options.pack=''
+      save();emit()
+      if(library.errors.length)void dialog.showMessageBox({type:'warning',message:'部分角色包无法加载',detail:library.errors.slice(0,6).join('\n')})
+      return
+    }
+    if(library.packs.some(p=>p.id===key)){
+      options.pack=key;save();emit();return
+    }
     if(['pika','dragon','whale'].includes(key)){
       const previous=options.dragon?'dragon':options.pika?'pika':'whale'
-      if(previous!==key){
+      if(options.pack||previous!==key){
+        options.pack=''
         options.dragon=key==='dragon'
         if(!options.dragon)options.pika=key==='pika'
         save();emit()

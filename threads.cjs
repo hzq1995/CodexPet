@@ -45,7 +45,7 @@ function isOverlay(ev){
       path.join(__dirname,'runtime','electron-helper','index.html').toLowerCase()
   }catch{return false}
 }
-function connect({ipcMain,app,options,save,model}){
+function connect({ipcMain,app,options,save,model,packView=()=>({})}){
   const subscribers=new Set(),hidden=new Map()
   let last=''
   const send=(force=false)=>{
@@ -53,7 +53,7 @@ function connect({ipcMain,app,options,save,model}){
     const {rows,paused}=model()
     for(const [id,at] of hidden)if(at<Date.now()-1800000)hidden.delete(id)
     const list=paused?[]:threadRows({rows},hidden,options.quiet)
-    const data={paused,pika:options.pika,dragon:!!options.dragon,roam:options.roam,scale:options.scale,titles:options.titles,quiet:options.quiet,
+    const data={...packView(),paused,pika:options.pika,dragon:!!options.dragon,roam:options.roam,scale:options.scale,titles:options.titles,quiet:options.quiet,
       count:rows.filter(r=>!r.end).length,folded:options.folded,
       rows:list.map(r=>({id:r.id,remote:!!r.remote,inferred:!!r.inferred,label:r.label,
         title:r.title,state:r.state,end:r.end,endedAt:r.end?r.at:0}))}
