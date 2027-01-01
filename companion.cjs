@@ -74,7 +74,7 @@ async function focus(id){
   catch{dialog.showErrorBox('Codex Pet','无法打开会话，请检查本机的 Codex 桌面客户端。')}
 }
 function about(){
-  dialog.showMessageBox({type:'info',title:'关于 Codex Pet',message:'Codex Pet  1.9.0',detail:
+  dialog.showMessageBox({type:'info',title:'关于 Codex Pet',message:'Codex Pet  2.0.0',detail:
     '独立的社区桌宠，与 OpenAI、DeepSeek 无官方关联。\n\n基于 PC2005-cloud/dsh-pet v0.4.15 修改，代码遵循 MIT 许可。支持在 GPT龙娘、Pika 和鲸鱼娘之间切换。增加了本地与 SSH 会话联动、头顶气泡、自动动作轮换、宠物缩放、任务面板和单文件启动器。\n\n鲸鱼娘「大肥鱼」原型「溟月」出自 @上善无形，女仆鲸鱼娘由 @ZipZipPipe 设计。素材沿用上游版本，遵循 CC BY-NC-SA 4.0，限非商业使用。\n\nhttps://github.com/PC2005-cloud/dsh-pet',
     buttons:['知道了','上游仓库','素材许可','完整声明'],defaultId:0,cancelId:0}).then(({response})=>{
       if(response===1)shell.openExternal('https://github.com/PC2005-cloud/dsh-pet')

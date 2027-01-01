@@ -412,14 +412,14 @@ test('stalled movement is detected without interrupting a planned pause',()=>{
 
 
 const pikaCatalog=require('./pika/actions.json')
-test('Pika has 93 distinct animations across all 12 states',()=>{
+test('Pika has 120 distinct animations across all 12 states',()=>{
   const g=motion.pikaGroups(pikaCatalog)
-  assert.equal(pikaCatalog.length,93)
-  assert.equal(new Set(pikaCatalog.map(a=>a[1])).size,93)
-  assert.equal(g.idle.length,31)
-  assert.equal(g.thinking.length+g.working.length+g.result.length,30)
-  assert.equal(g.waiting.length+g.success.length+g.error.length,14)
-  assert.equal(g.clicks.length+g.impacts.length+g.drag.length,12)
+  assert.equal(pikaCatalog.length,120)
+  assert.equal(new Set(pikaCatalog.map(a=>a[1])).size,120)
+  assert.equal(g.idle.length,40)
+  assert.equal(g.thinking.length+g.working.length+g.result.length,37)
+  assert.equal(g.waiting.length+g.success.length+g.error.length,22)
+  assert.equal(g.clicks.length+g.impacts.length+g.drag.length,15)
   assert.deepEqual(g.travel,['walk','run','trip'])
   assert.deepEqual(g.sleep,['doze','sleep','wake'])
   for(const key of ['thinking','working','result','waiting','success','error']){
@@ -482,7 +482,7 @@ test('all automatic Pika pools exhaust their candidates before repeating',()=>{
 })
 const dragonCatalog=require('./dragon/actions.json')
 for(const [role,catalog] of [['pika',pikaCatalog],['dragon',dragonCatalog]]){
-  const expected=role==='dragon'?90:93
+  const expected=120
   test(role+' verifies '+expected+' animation previews and HD manifests in 12 groups',()=>{
     const files=require('./'+role+'/verification.json')
     const g=motion.pikaGroups(catalog)
@@ -579,7 +579,7 @@ function pacePet(role){
     cpRole:role,cpPika:role==='pika',cpDragon:role==='dragon',gen:0,
     cpBags:{},cpRecent:[],cpGroups:role==='whale'?null:motion.pikaGroups(catalog),
     dragState:{active:false},animations:{moves:{actions:[]}},
-    stopMove(){},playOnce(n){this.cpShown=this.anim=n;this.gen++}
+    stopMove(){},playOnce(n){motion.shown(this,n);this.anim=n;this.gen++}
   }
   if(p.cpPika)p.cpIdlePool=[...p.cpGroups.idle,'fall']
   if(!p.cpGroups)p.cpIdlePool=['待机呼吸休闲','荡秋千','拆礼物','伸懒腰']
@@ -596,7 +596,8 @@ for(const role of ['dragon','pika','whale']){
       if(motion.isQuiet(p,p.anim))calm++
       visited.add(p.anim)
     }
-    assert.ok(calm>110&&calm<135)
+    if(role==='dragon')assert.equal(calm,135)
+    else assert.ok(calm>110&&calm<135)
     for(const n of p.cpIdlePool)assert.ok(visited.has(n),n)
     if(role==='dragon')assert.ok(visited.has('fall'))
   })
@@ -608,11 +609,15 @@ for(const role of ['dragon','pika']){
     p.playOnce('breathe')
     const first=motion.plan(p)
     assert.strictEqual(motion.plan(p),first)
-    assert.equal(first.kind,'work')
+    assert.equal(first.kind,role==='dragon'?'breath':'work')
     assert.deepEqual(p.cpBags,{})
-    assert.deepEqual(p.cpRecent,[])
+    assert.deepEqual(p.cpRecent,role==='dragon'?['breathe']:[])
     p.workState='working'
     motion.idle(p)
+    if(role==='dragon'){
+      assert.equal(p.anim,first.name)
+      motion.idle(p)
+    }
     assert.ok(p.cpGroups.working.includes(p.anim))
     assert.equal(p.cpBags.thinking,undefined)
     for(let i=0;i<20;i++){
@@ -620,6 +625,11 @@ for(const role of ['dragon','pika']){
       assert.ok(motion.isLanding(p,preview.name))
       motion.idle(p)
       assert.ok(motion.isLanding(p,p.cpShown))
+      if(role==='dragon'){
+        assert.equal(motion.plan(p).kind,'breath')
+        motion.idle(p)
+        assert.equal(p.cpQuietRun,2)
+      }
       const next=motion.plan(p)
       motion.idle(p)
       assert.equal(p.anim,next.name)
@@ -632,6 +642,14 @@ for(const role of ['dragon','pika']){
     p.cpRoam=true;p.cpNextWalk=0;p.animations.moves.actions=[{name:'walk'}]
     assert.notEqual(motion.plan(p).name,'walk')
     p.workState=null
+    if(role==='dragon'){
+      for(let i=0;i<2;i++){
+        assert.equal(motion.plan(p).kind,'breath')
+        const prev=p.cpShown
+        motion.idle(p)
+        assert.notEqual(p.cpShown,prev)
+      }
+    }
     assert.equal(motion.plan(p).name,'walk')
     p.hoverBody=true
     assert.notEqual(motion.plan(p).name,'walk')
@@ -641,6 +659,76 @@ for(const role of ['dragon','pika']){
     assert.equal(motion.plan(p).name,'sleep')
   })
 }
+test('dragon rests use distinct, low-motion clips while covering the expressive idle set',()=>{
+  const p=pacePet('dragon')
+  const rests=['breathe','look','hair','tail','earwind','tailcurl','foldwing','sleevetidy','slowblink','hornlock']
+  p.playOnce('breathe')
+  p.cpBags.landing=['look','breathe','tail','hair']
+  motion.idle(p)
+  assert.equal(p.anim,'look')
+  motion.idle(p)
+  assert.equal(p.anim,'tail')
+  p.cpBags={}
+  p.playOnce('drum')
+  for(let i=0;i<24;i++){
+    p.workState=i%2?'working':null
+    const seen=new Set()
+    const count=p.workState?2:3
+    for(let j=0;j<count;j++){
+      const n=motion.plan(p).name
+      assert.ok(rests.includes(n))
+      assert.equal(p.cpQuietRun,j)
+      motion.idle(p)
+      seen.add(p.cpShown)
+    }
+    assert.equal(seen.size,count)
+    motion.idle(p)
+    assert.equal(p.cpQuietRun,0)
+  }
+  p.cpRoam=true;p.cpNextWalk=0;p.animations.moves.actions=[{name:'walk'}]
+  p.playOnce('walk')
+  motion.idle(p);motion.idle(p)
+  assert.equal(motion.plan(p).kind,'work')
+})
+
+test('built-in HD handoff retains the last picture while the next compositor frame is late',()=>{
+  class PetSprite {}
+  let paint,submitted
+  require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname,'player.js'),'utf8'),{
+    PetSprite,
+    requestAnimationFrame(fn){paint=fn;return 1},
+    cancelAnimationFrame(){paint=null}
+  })
+  const p=new PetSprite(),stage={style:{isolation:''}}
+  function video(){
+    return {style:{},parentElement:stage,requestVideoFrameCallback(fn){submitted=fn;return 1},
+      cancelVideoFrameCallback(){submitted=null}}
+  }
+  const a=p.videoA=video(),b=p.videoB=video()
+  for(const [old,next] of [[a,b],[b,a]]){
+    p.bridgeFrames(old,next)
+    assert.equal(stage.style.isolation,'isolate')
+    assert.equal(b.style.mixBlendMode,'plus-lighter')
+    for(const ms of [0,16,50,95]){
+      paint(ms)
+      assert.ok(+old.style.opacity>.99)
+    }
+    submitted();paint(110);paint(164)
+    assert.ok(Math.abs(+old.style.opacity-.5)<.001)
+    assert.equal(+old.style.opacity + +next.style.opacity,1)
+    paint(230)
+    assert.equal(p.cpBlend,null)
+    assert.equal(stage.style.isolation,'')
+    assert.equal(b.style.mixBlendMode,'')
+    assert.equal(old.style.opacity,'')
+    assert.equal(next.style.opacity,'')
+  }
+  p.bridgeFrames(a,b)
+  p.cpBlend()
+  assert.equal(paint,null)
+  assert.equal(submitted,null)
+})
+
 test('all dragon clips have verified edge corrections and closely preserved opaque areas',()=>{
   let before=0,after=0
   for(const {edgeRepair:edge} of Object.values(require('./dragon/verification.json'))){
@@ -655,17 +743,17 @@ test('all dragon clips have verified edge corrections and closely preserved opaq
 
 
 for(const [role,catalog] of [['dragon',dragonCatalog],['pika',pikaCatalog]]){
-  if(catalog.length<=60)continue
-  test(role+' rotates three new idles and a breathing clip between gestures',()=>{
+  const firstNew=role==='dragon'?90:93
+  test(role+' rotates every resting clip between gestures',()=>{
     const p=pacePet(role)
     const landing=p.cpGroups.idle.filter(k=>motion.isLanding(p,k))
-    const newKeys=catalog.slice(60).map(r=>r[1])
-    assert.equal(landing.length,4)
-    assert.equal(newKeys.filter(k=>landing.includes(k)).length,3)
+    const newKeys=catalog.slice(firstNew).map(r=>r[1])
+    assert.equal(landing.length,role==='dragon'?10:8)
+    assert.equal(newKeys.filter(k=>landing.includes(k)).length,landing.length-4)
     let previous=''
     for(let round=0;round<8;round++){
       const actual=new Set()
-      for(let i=0;i<4;i++){
+      for(let i=0;i<landing.length;i++){
         p.playOnce('type')
         p.workState='thinking'
         const look=motion.plan(p)
@@ -687,7 +775,7 @@ for(const [role,catalog] of [['dragon',dragonCatalog],['pika',pikaCatalog]]){
     try{
       const p={animations:{moves:{actions:[]}},assetBase:'original'}
       motion.setCharacter(p,role==='dragon'?'dragon':true,catalog)
-      const fresh=new Set(catalog.slice(60).map(row=>row[1]))
+      const fresh=new Set(catalog.slice(firstNew).map(row=>row[1]))
       for(const key of ['idle','thinking','working','result','waiting','error','success','clicks']){
         const pool=p.cpGroups[key].filter(k=>key!=='idle'||!motion.isQuiet(p,k))
         const chosen=pool.map(()=>motion.draw(p,key,pool))
@@ -707,3 +795,14 @@ for(const [role,catalog] of [['dragon',dragonCatalog],['pika',pikaCatalog]]){
     }
   })
 }
+
+test('white dragon cyan spill is reduced without clipping the silhouette',()=>{
+  const updated=Object.entries(require('./dragon/verification.json')).filter(([,v])=>v.mintRepair)
+  assert.equal(updated.length,17)
+  for(const [key,{mintRepair:m,output}] of updated){
+    assert.notEqual(output,m.input,key)
+    assert.equal(m.frames,243,key)
+    assert.ok(m.maxAreaChange<.0002,key)
+    assert.ok(m.after[0]<.05*m.before[0] && m.after[1]<.06*m.before[1],key)
+  }
+})

@@ -1,7 +1,7 @@
 # CodexPet
 
 <p align="center">
-  <a href="build.py"><img alt="version v1.9.0" src="https://img.shields.io/badge/version-v1.9.0-1686ca?style=flat"></a>
+  <a href="build.py"><img alt="version v2.0.0" src="https://img.shields.io/badge/version-v2.0.0-1686ca?style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/hzq1995/CodexPet/total?label=downloads&amp;color=7656c9&amp;style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/hzq1995/CodexPet?label=Stars&amp;color=da8d12&amp;logo=github&amp;logoColor=white"></a>
   <a href="https://github.com/hzq1995/CodexPet/issues"><img alt="issues" src="https://img.shields.io/github/issues/hzq1995/CodexPet?label=issues&amp;color=339765"></a>
@@ -12,20 +12,20 @@
   <img alt="platform Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-6e44c8?style=flat">
   <a href="docs/usage.md"><img alt="sessions Local + SSH" src="https://img.shields.io/badge/sessions-Local%20%2B%20SSH-018e9f?style=flat"></a>
   <a href="#dragon"><img alt="companions 3" src="https://img.shields.io/badge/companions-3-d44e90?style=flat"></a>
-  <a href="#dragon"><img alt="animations 298" src="https://img.shields.io/badge/animations-298-c73c73?style=flat"></a>
+  <a href="#dragon"><img alt="animations 355" src="https://img.shields.io/badge/animations-355-c73c73?style=flat"></a>
 </p>
 
 [简体中文](README.md) · **English**
 
 **A desktop companion for Codex on Windows.** Watch local and SSH tasks, catch approval requests and jump back to the right conversation without searching the sidebar.
 
-[Install with AI](#install) · [Custom companions](docs/PET_PACK.md) · [298 animations](#gallery) · [Build from source](#build)
+[Install with AI](#install) · [Custom companions](docs/PET_PACK.md) · [355 animations](#gallery) · [Build from source](#build)
 
-| [GPT White Dragon](#dragon) · 90 | [DeepSeek Whale](#whale) · 115 | [Pika](#pika) · 93 |
+| [GPT White Dragon](#dragon) · 120 | [DeepSeek Whale](#whale) · 115 | [Pika](#pika) · 120 |
 | :---: | :---: | :---: |
 | [![Victory wings](previews/dragon/cheer.webp)](previews/dragon/cheer.webp) | [![Big wave](previews/whale/点击回应-元气挥手.webp)](https://github.com/PC2005-cloud/dsh-pet/blob/v0.4.15/dsh-pet/assets/webm/点击回应-元气挥手.webm) | [![Signature pose](previews/pika/salute.webp)](previews/pika/salute.webp) |
 
-**New in 1.9.0** · [30 new dragon clips](#dragon-new) and [33 new Pika clips](#pika-new). Both characters now rotate through four resting poses and prepare the next clip before the current one ends.
+**New in 2.0.0** · [30 new White Dragon clips](#dragon-new) and [27 new Pika clips](#pika-new) bring both characters to 120 each. White Dragon plays two or three quiet gestures in a row. Both characters now hold the previous frame during video handoff.
 
 <a id="install"></a>
 
@@ -47,9 +47,9 @@ A 26-second recording of the running Windows app with isolated test sessions. Wa
 
 | Companion | Animations | Highlights |
 |---|---:|---|
-| GPT White Dragon | 90 | Wing stretches, scrolls and potion mixing |
+| GPT White Dragon | 120 | Wing stretches, scrolls and potion mixing |
 | DeepSeek Whale | 115 | Maid dance, seasonal treats and tail slaps |
-| Pika | 93 | Wind-up cars, paper planes and robot repairs |
+| Pika | 120 | Wind-up cars, paper planes and robot repairs |
 
 ## Getting started
 
@@ -80,7 +80,7 @@ node --test monitor.test.cjs packs.test.cjs
 python -X utf8 build.py
 ```
 
-The build verifies the dsh-pet 0.4.15 and Electron 45.2.3 downloads and produces an unsigned portable executable. The build verifies both original packs and the 1.9.0 additions. For offline builds, cache dragon.zip, pika.zip, dragon-1.9.0.zip and pika-1.9.0.zip under `build/`. Whale clips come with the upstream package.
+The build verifies the dsh-pet 0.4.15 and Electron 45.2.3 downloads and produces an unsigned portable executable. The build verifies the original packs and the 1.9.0 and 2.0.0 additions. For offline builds, cache dragon.zip, pika.zip, dragon-1.9.0.zip, pika-1.9.0.zip, dragon-2.0.0.zip and pika-2.0.0.zip under `build/`. Whale clips come with the upstream package.
 
 The build checks every clip. To repeat the checks in the test suite, set `PET_HELPER` to `resources/app/runtime/electron-helper` under the staging directory printed by the build and run the tests again.
 
@@ -92,9 +92,9 @@ Expand a group to browse looping previews. Previews run at 5 fps. See the [asset
 
 <a id="dragon"></a>
 
-## GPT White Dragon · 90
+## GPT White Dragon · 120
 
-[Originals 01–60](https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/dragon.zip) · [New clips 61–90](https://github.com/hzq1995/CodexPet/releases/download/assets-1.9.0/dragon-1.9.0.zip)
+[Originals 01–60](https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/dragon.zip) · [New clips 61–90](https://github.com/hzq1995/CodexPet/releases/download/assets-1.9.0/dragon-1.9.0.zip) · [New clips 91–120 and 17 edge fixes](https://github.com/hzq1995/CodexPet/releases/download/assets-2.0.0/dragon-2.0.0.zip)
 
 <details>
 <summary>01–12　Wing flutter  →  Jog</summary>
@@ -201,7 +201,7 @@ Expand a group to browse looping previews. Previews run at 5 fps. See the [asset
 
 </details>
 
-<a id="dragon-new"></a>
+<a id="dragon-190"></a>
 
 <details>
 <summary>61–72　Drum solo  →  Tangled in a cape</summary>
@@ -257,6 +257,65 @@ Expand a group to browse looping previews. Previews run at 5 fps. See the [asset
 | 88 · Boop | 89 · Wing peekaboo | 90 · Bunny snuggle |
 | :---: | :---: | :---: |
 | [![Boop](previews/dragon/boop.webp)](previews/dragon/boop.webp) | [![Wing peekaboo](previews/dragon/peekwing.webp)](previews/dragon/peekwing.webp) | [![Bunny snuggle](previews/dragon/bunny.webp)](previews/dragon/bunny.webp) |
+
+</details>
+
+<a id="dragon-new"></a>
+
+<details>
+<summary>91–102　Ears in the breeze  →  Wing umbrella</summary>
+
+| 91 · Ears in the breeze | 92 · Tail saves the pudding | 93 · Glassblowing |
+| :---: | :---: | :---: |
+| [![Ears in the breeze](previews/dragon/earwind.webp)](previews/dragon/earwind.webp) | [![Tail saves the pudding](previews/dragon/custard.webp)](previews/dragon/custard.webp) | [![Glassblowing](previews/dragon/glassbead.webp)](previews/dragon/glassbead.webp) |
+
+| 94 · Tail around her feet | 95 · Folding her wings | 96 · Smooth out a sleeve |
+| :---: | :---: | :---: |
+| [![Tail around her feet](previews/dragon/tailcurl.webp)](previews/dragon/tailcurl.webp) | [![Folding her wings](previews/dragon/foldwing.webp)](previews/dragon/foldwing.webp) | [![Smooth out a sleeve](previews/dragon/sleevetidy.webp)](previews/dragon/sleevetidy.webp) |
+
+| 97 · A moment of rest | 98 · A lock caught on a horn | 99 · Connect the stars |
+| :---: | :---: | :---: |
+| [![A moment of rest](previews/dragon/slowblink.webp)](previews/dragon/slowblink.webp) | [![A lock caught on a horn](previews/dragon/hornlock.webp)](previews/dragon/hornlock.webp) | [![Connect the stars](previews/dragon/starmap.webp)](previews/dragon/starmap.webp) |
+
+| 100 · Match the key | 101 · Listen to a seashell | 102 · Wing umbrella |
+| :---: | :---: | :---: |
+| [![Match the key](previews/dragon/lockpick.webp)](previews/dragon/lockpick.webp) | [![Listen to a seashell](previews/dragon/seashell.webp)](previews/dragon/seashell.webp) | [![Wing umbrella](previews/dragon/rainwing.webp)](previews/dragon/rainwing.webp) |
+
+</details>
+
+
+<details>
+<summary>103–114　A sock on her horn  →  Align a star chart</summary>
+
+| 103 · A sock on her horn | 104 · Rolling a blanket | 105 · Frost flower |
+| :---: | :---: | :---: |
+| [![A sock on her horn](previews/dragon/sock.webp)](previews/dragon/sock.webp) | [![Rolling a blanket](previews/dragon/rollrug.webp)](previews/dragon/rollrug.webp) | [![Frost flower](previews/dragon/frost.webp)](previews/dragon/frost.webp) |
+
+| 106 · Finch on a horn | 107 · Fan the embers | 108 · Grinding stardust |
+| :---: | :---: | :---: |
+| [![Finch on a horn](previews/dragon/bird.webp)](previews/dragon/bird.webp) | [![Fan the embers](previews/dragon/bellows.webp)](previews/dragon/bellows.webp) | [![Grinding stardust](previews/dragon/mortar.webp)](previews/dragon/mortar.webp) |
+
+| 109 · A potter’s wheel | 110 · Tap the tip of her tail | 111 · Release the fireflies |
+| :---: | :---: | :---: |
+| [![A potter’s wheel](previews/dragon/pottery.webp)](previews/dragon/pottery.webp) | [![Tap the tip of her tail](previews/dragon/tailtouch.webp)](previews/dragon/tailtouch.webp) | [![Release the fireflies](previews/dragon/fireflies.webp)](previews/dragon/fireflies.webp) |
+
+| 112 · Peek over a shield | 113 · Weigh the gems | 114 · Align a star chart |
+| :---: | :---: | :---: |
+| [![Peek over a shield](previews/dragon/shield.webp)](previews/dragon/shield.webp) | [![Weigh the gems](previews/dragon/balance.webp)](previews/dragon/balance.webp) | [![Align a star chart](previews/dragon/orrery.webp)](previews/dragon/orrery.webp) |
+
+</details>
+
+
+<details>
+<summary>115–120　Tap her tail  →  Tail caught in a book</summary>
+
+| 115 · Tap her tail | 116 · Choose a gemstone | 117 · A little crown |
+| :---: | :---: | :---: |
+| [![Tap her tail](previews/dragon/tailtap.webp)](previews/dragon/tailtap.webp) | [![Choose a gemstone](previews/dragon/choices.webp)](previews/dragon/choices.webp) | [![A little crown](previews/dragon/crown.webp)](previews/dragon/crown.webp) |
+
+| 118 · Petal twirl | 119 · Mushroom spell | 120 · Tail caught in a book |
+| :---: | :---: | :---: |
+| [![Petal twirl](previews/dragon/petals.webp)](previews/dragon/petals.webp) | [![Mushroom spell](previews/dragon/mushroom.webp)](previews/dragon/mushroom.webp) | [![Tail caught in a book](previews/dragon/bookmark.webp)](previews/dragon/bookmark.webp) |
 
 </details>
 
@@ -474,9 +533,9 @@ Expand a group to browse looping previews. Previews run at 5 fps. See the [asset
 
 <a id="pika"></a>
 
-## Pika · 93
+## Pika · 120
 
-[Originals 01–60](https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/pika.zip) · [New clips 61–93](https://github.com/hzq1995/CodexPet/releases/download/assets-1.9.0/pika-1.9.0.zip)
+[Originals 01–60](https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/pika.zip) · [New clips 61–93](https://github.com/hzq1995/CodexPet/releases/download/assets-1.9.0/pika-1.9.0.zip) · [New clips 94–120](https://github.com/hzq1995/CodexPet/releases/download/assets-2.0.0/pika-2.0.0.zip)
 
 <details>
 <summary>01–12　Breathe  →  Typing</summary>
@@ -583,7 +642,7 @@ Expand a group to browse looping previews. Previews run at 5 fps. See the [asset
 
 </details>
 
-<a id="pika-new"></a>
+<a id="pika-190"></a>
 
 <details>
 <summary>61–72　Catch the ball  →  Feather sneeze</summary>
@@ -643,6 +702,61 @@ Expand a group to browse looping previews. Previews run at 5 fps. See the [asset
 | 91 · Peekaboo | 92 · High five | 93 · Fox snuggle |
 | :---: | :---: | :---: |
 | [![Peekaboo](previews/pika/peekaboo.webp)](previews/pika/peekaboo.webp) | [![High five](previews/pika/highfive.webp)](previews/pika/highfive.webp) | [![Fox snuggle](previews/pika/puppet.webp)](previews/pika/puppet.webp) |
+
+</details>
+
+<a id="pika-new"></a>
+
+<details>
+<summary>94–105　Hands in pockets  →  Claw machine</summary>
+
+| 94 · Hands in pockets | 95 · Catch the popcorn | 96 · Crank pencil sharpener |
+| :---: | :---: | :---: |
+| [![Hands in pockets](previews/pika/pockets.webp)](previews/pika/pockets.webp) | [![Catch the popcorn](previews/pika/popcorn.webp)](previews/pika/popcorn.webp) | [![Crank pencil sharpener](previews/pika/sharpener.webp)](previews/pika/sharpener.webp) |
+
+| 97 · Warm her hands | 98 · Straighten her hoodie | 99 · Check her hair clip |
+| :---: | :---: | :---: |
+| [![Warm her hands](previews/pika/warmhands.webp)](previews/pika/warmhands.webp) | [![Straighten her hoodie](previews/pika/hem.webp)](previews/pika/hem.webp) | [![Check her hair clip](previews/pika/clipcheck.webp)](previews/pika/clipcheck.webp) |
+
+| 100 · Marble maze | 101 · Fold a paper cube | 102 · Find the pattern |
+| :---: | :---: | :---: |
+| [![Marble maze](previews/pika/maze.webp)](previews/pika/maze.webp) | [![Fold a paper cube](previews/pika/paperbox.webp)](previews/pika/paperbox.webp) | [![Find the pattern](previews/pika/sequence.webp)](previews/pika/sequence.webp) |
+
+| 103 · Catch a roller skate | 104 · Jack-in-the-box | 105 · Claw machine |
+| :---: | :---: | :---: |
+| [![Catch a roller skate](previews/pika/roller.webp)](previews/pika/roller.webp) | [![Jack-in-the-box](previews/pika/surprise.webp)](previews/pika/surprise.webp) | [![Claw machine](previews/pika/claw.webp)](previews/pika/claw.webp) |
+
+</details>
+
+
+<details>
+<summary>106–117　Melting ice cream  →  Party popper</summary>
+
+| 106 · Melting ice cream | 107 · Roller printing | 108 · Staple the pages |
+| :---: | :---: | :---: |
+| [![Melting ice cream](previews/pika/icecream.webp)](previews/pika/icecream.webp) | [![Roller printing](previews/pika/rollerprint.webp)](previews/pika/rollerprint.webp) | [![Staple the pages](previews/pika/stapler.webp)](previews/pika/stapler.webp) |
+
+| 109 · Share a snapshot | 110 · Star sticker | 111 · Share an earbud |
+| :---: | :---: | :---: |
+| [![Share a snapshot](previews/pika/instant.webp)](previews/pika/instant.webp) | [![Star sticker](previews/pika/sticker.webp)](previews/pika/sticker.webp) | [![Share an earbud](previews/pika/earbud.webp)](previews/pika/earbud.webp) |
+
+| 112 · Scan a parcel | 113 · Sign here | 114 · Raise a hand |
+| :---: | :---: | :---: |
+| [![Scan a parcel](previews/pika/scanner.webp)](previews/pika/scanner.webp) | [![Sign here](previews/pika/clipboard.webp)](previews/pika/clipboard.webp) | [![Raise a hand](previews/pika/question.webp)](previews/pika/question.webp) |
+
+| 115 · Hello? | 116 · Cross the finish line | 117 · Party popper |
+| :---: | :---: | :---: |
+| [![Hello?](previews/pika/receiver.webp)](previews/pika/receiver.webp) | [![Cross the finish line](previews/pika/finish.webp)](previews/pika/finish.webp) | [![Party popper](previews/pika/popper.webp)](previews/pika/popper.webp) |
+
+</details>
+
+
+<details>
+<summary>118–120　Tangled in tape  →  Falling dominoes</summary>
+
+| 118 · Tangled in tape | 119 · Ink on her nose | 120 · Falling dominoes |
+| :---: | :---: | :---: |
+| [![Tangled in tape](previews/pika/tapehands.webp)](previews/pika/tapehands.webp) | [![Ink on her nose](previews/pika/inkspot.webp)](previews/pika/inkspot.webp) | [![Falling dominoes](previews/pika/domino.webp)](previews/pika/domino.webp) |
 
 </details>
 

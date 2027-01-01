@@ -64,13 +64,14 @@
     const wasAsleep=p.sleeping&&p.sleepPhase!=='end'
     clearTimeout(p.cpNap)
     p.cpRole=role;p.cpPika=pika;p.cpDragon=dragon;p.cpLanded=false;p.cpRecent=[];p.cpBags={};p.cpIdlePool=null
-    p.cpPlan=null;p.cpShown=null;p.cpExtras=0;p.cpIdleSince=0;p.cpIdleSteps=0
+    p.cpPlan=null;p.cpShown=null;p.cpQuietRun=0;p.cpLastWalk=false
+    p.cpExtras=0;p.cpIdleSince=0;p.cpIdleSteps=0
     p.sleeping=false;p.sleepSet=null;p.sleepPhase=null
     const {animations,assetBase}=p.cpOriginal
     p.cpPack=pack
-    // Built-in catalogs append new clips after the original sixty. A new
+    // Built-in catalogs keep the 1.9 catalogs in their original order. A new
     // character selection starts fresh without losing old clips on refill.
-    p.cpNewMoves=(pika||dragon)?new Set(catalog.slice(60).map(row=>row[1])):null
+    p.cpNewMoves=(pika||dragon)?new Set(catalog.slice(dragon?90:93).map(row=>row[1])):null
     const g=pack?.groups||((dragon||pika)?pikaGroups(catalog):null)
     p.cpGroups=g
     if(g){
@@ -218,8 +219,10 @@
     return p.cpPack?p.cpGroups.idle[0]:p.cpGroups?'breathe':'待机呼吸休闲'
   }
   const landings={
-    dragon:['breathe','tuck','skipbeat','shysmile'],
-    pika:['breathe','tiptoe','pendulum','hoodstrings']
+    // The hop, sleeve gesture and peek use large movements, so they stay
+    // in the active idle rotation along with the other expressive clips.
+    dragon:['breathe','look','hair','tail','earwind','tailcurl','foldwing','sleevetidy','slowblink','hornlock'],
+    pika:['breathe','tiptoe','pendulum','hoodstrings','pockets','warmhands','hem','clipcheck']
   }
   function landingPool(p){
     const pool=landings[p.cpRole]
@@ -234,12 +237,21 @@
   }
   function softPool(p){
     if(p.cpPack)return p.cpGroups.idle
-    if(p.cpDragon)return ['look','hair','tail','yawn']
+    if(p.cpDragon)return landings.dragon
     if(p.cpPika)return ['look','hair','sway','star','yawn']
     return ['碎碎念-发呆碎碎念','摇扇纳凉','悠闲哼歌','哈欠连天']
   }
   function isQuiet(p,key){
     return isLanding(p,key)||softPool(p).includes(key)
+  }
+  // Count visible clips only. Predictions and superseded loads don't consume a rest.
+  function shown(p,name){
+    const quiet=p.cpDragon&&isQuiet(p,name)
+    // The initial breathing clip is started directly, outside the shuffle.
+    if(quiet&&p.cpRecent?.at(-1)!==name)p.cpRecent=[...(p.cpRecent||[]),name].slice(-6)
+    p.cpQuietRun=quiet?(p.cpQuietRun||0)+1:0
+    if(p.cpDragon&&!quiet)p.cpLastWalk=p.cpGroups.travel.includes(name)
+    p.cpShown=name
   }
   function active(p){
     return p.workState && !['success','error'].includes(p.workState) ? p.workState : null
@@ -256,9 +268,12 @@
     if(p.sleeping && p.sleepPhase==='start')kind='loop'
     else if(shouldNap(p,now))kind='nap'
     else if(!prev||!isQuiet(p,prev))kind='breath'
-    else if(mayWalk(p,now)&&p.animations.moves.actions.length)kind='walk'
+    // A long rest can outlast a roaming deadline. Never let consecutive
+    // walks displace all the work or other idle actions.
+    else if(p.cpDragon && p.cpQuietRun<(state?2:3))kind='breath'
+    else if(!p.cpLastWalk&&mayWalk(p,now)&&p.animations.moves.actions.length)kind='walk'
     else if(state)kind='work'
-    else if(isLanding(p,prev) && (p.cpExtras||0)%3!==2)kind='soft'
+    else if(!p.cpDragon && isLanding(p,prev) && (p.cpExtras||0)%3!==2)kind='soft'
     else kind='idle'
     // A work update should not invalidate a predecoded idle bridge.
     const token=[p.gen,p.cpRole,kind,kind==='work'?state:''].join('/')
@@ -315,7 +330,7 @@
     p.playOnce(name)
   }
 
-  const api={plan,breath,isLanding,settle,isQuiet,pikaMove,recovering,touchDown,pikaGroups,setCharacter,groups,draw,choose,routine,idle,wake,setRoaming,park,pauseWalk,destination,mayWalk,withWalks,blocked}
+  const api={plan,shown,breath,isLanding,settle,isQuiet,pikaMove,recovering,touchDown,pikaGroups,setCharacter,groups,draw,choose,routine,idle,wake,setRoaming,park,pauseWalk,destination,mayWalk,withWalks,blocked}
   if(typeof window==='object')window.petMotion=api
   else module.exports=api
 })()

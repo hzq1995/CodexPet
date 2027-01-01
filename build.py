@@ -33,11 +33,21 @@ EXTRAS = {
 }
 EXTRA_URL = "https://github.com/hzq1995/CodexPet/releases/download/assets-1.9.0/"
 
+UPDATES = {
+    "dragon": "a9a6ee09d9cf6f3aa491a2680e7de4cc9397e7da85195bbcbf4f89815a7c4579",
+    "pika": "c9050d00391dfb02289c7dede2a4a1f2671c7e00e24ebfa4c148ea8f8ad1b0f9"
+}
+UPDATE_URL = "https://github.com/hzq1995/CodexPet/releases/download/assets-2.0.0/"
+
 def unpack_assets(build, role, manifest, dest):
     # Keep the original release usable from cache. Fetch only the added clips.
     archives = [(role + ".zip", PACK_URL, PACKS[role])]
     if role in EXTRAS:
         archives.append((role + "-1.9.0.zip", EXTRA_URL, EXTRAS[role]))
+    archives.append((role + "-2.0.0.zip", UPDATE_URL, UPDATES[role]))
+    # Only 17 dragon clips may replace earlier versions. Both old and new
+    # hashes are pinned. All other keys must occur exactly once.
+    repairs = {k: v["mintRepair"]["input"] for k, v in manifest.items() if "mintRepair" in v}
     dest.mkdir()
     remaining = set(manifest)
     for filename, url, checksum in archives:
@@ -48,10 +58,16 @@ def unpack_assets(build, role, manifest, dest):
                 if not name.endswith(".webm"):
                     continue
                 key = name[:-5]
+                if url == UPDATE_URL and key in repairs:
+                    if key in remaining or digest(dest / name) != repairs.pop(key):
+                        raise ValueError("Incorrect base for repaired clip: " + key)
+                    remaining.add(key)
                 if not key.isascii() or not key.isalpha() or key not in remaining:
                     raise ValueError("Unexpected or duplicate clip: " + name)
                 (dest / name).write_bytes(source.read(name))
                 remaining.remove(key)
+    if repairs:
+        raise ValueError("Missing dragon repairs")
     if remaining:
         raise ValueError("Incomplete " + role + " archives: " + ", ".join(sorted(remaining)))
 
@@ -113,7 +129,7 @@ def stage(build):
     if len(list((app/'assets'/'webm').glob('*.webm')))!=115:raise ValueError('Unexpected animation library')
     for src in ['boot.mjs','packs.cjs','listener.cjs','remote.cjs','monitor.cjs','threads.cjs','companion.cjs','panel-preload.cjs','panel.js','panel.html','status.js','status.css','NOTICE.txt','LICENSE','THIRD_PARTY.txt']:
         shutil.copy2(HERE/src,app/src)
-    (app/'package.json').write_text(json.dumps(dict(name='codex-pet',productName='Codex Pet',main='boot.mjs',type='module',version='1.9.0',license='SEE LICENSE IN NOTICE.txt')),encoding='utf-8')
+    (app/'package.json').write_text(json.dumps(dict(name='codex-pet',productName='Codex Pet',main='boot.mjs',type='module',version='2.0.0',license='SEE LICENSE IN NOTICE.txt')),encoding='utf-8')
     helper=app/'runtime'/'electron-helper'
     for name in ['motion.js','threads.js','threads.css','status.js','status.css']:shutil.copy2(HERE/name,helper/name)
     clips=sorted(f.stem for f in (app/'assets'/'webm').glob('*.webm'))
@@ -121,11 +137,11 @@ def stage(build):
         f.write('\n;window.petCatalog='+json.dumps(clips)+';\n')
     actions=json.loads((HERE/'pika'/'actions.json').read_text('utf8'))
     ids=[a[1] for a in actions]
-    if len(set(ids))!=93 or len(ids)!=93:raise ValueError("Incomplete Pika manifest")
+    if len(set(ids))!=120 or len(ids)!=120:raise ValueError("Incomplete Pika manifest")
     specs=json.loads((HERE/'pika'/'verification.json').read_text('utf8'))
-    if set(specs)!=set(ids) or len(set(m['output'] for m in specs.values()))!=93 or len(set(m['source'] for m in specs.values()))!=93:
+    if set(specs)!=set(ids) or len(set(m['output'] for m in specs.values()))!=120 or len(set(m['source'] for m in specs.values()))!=120:
         raise ValueError('Missing or repeated Pika motion')
-    if sum(v['resolution']==[704,832] for v in specs.values())!=93:raise ValueError('Unexpected HD set')
+    if sum(v['resolution']==[704,832] for v in specs.values())!=120:raise ValueError('Unexpected HD set')
     unpack_assets(build, 'pika', specs, helper/'pika')
     for key in ids:
         asset=helper/'pika'/(key+'.webm')
@@ -138,9 +154,9 @@ def stage(build):
     dragon=HERE/'dragon'
     catalog=json.loads((dragon/'actions.json').read_text('utf8'))
     meta=json.loads((dragon/'verification.json').read_text('utf8'))
-    if len(catalog)!=90 or len({a[1] for a in catalog})!=90 or set(meta)!={a[1] for a in catalog}:
+    if len(catalog)!=120 or len({a[1] for a in catalog})!=120 or set(meta)!={a[1] for a in catalog}:
         raise ValueError('Incomplete GPT dragon manifest')
-    if any(len({v[k] for v in meta.values()})!=90 for k in ('source','output')):
+    if any(len({v[k] for v in meta.values()})!=120 for k in ('source','output')):
         raise ValueError('Duplicate dragon footage')
     unpack_assets(build, 'dragon', meta, helper/'dragon')
     for key,spec in meta.items():
@@ -285,7 +301,7 @@ def stage(build):
          ('const name = S.pickSlot(slot, this.anim); // 数组槽位档内随机抽 1，避开当前正播动画（与浏览器一致）', '''// Routine changes take effect at the next natural clip boundary.
   if(this.sleeping || this.dragState.active || !stateChanged ||
      (window.petMotion.routine(state) && (window.petMotion.recovering(this) ||
-        (this.cpShown && !window.petMotion.isQuiet(this,this.cpShown)))) ||
+        (this.cpShown && (this.cpDragon || !window.petMotion.isQuiet(this,this.cpShown))))) ||
      (window.petMotion.routine(previous) && window.petMotion.routine(state))) return;
   const name = window.petMotion.choose(this,state,slot);'''),
          ('const rotating = !terminal && Array.isArray(slot) && slot.length > 1;', 'const rotating = !terminal;'))
@@ -336,7 +352,7 @@ def stage(build):
         ('"clickSoundEnabled": true','"clickSoundEnabled": false'),
         ('"whisperEnabled": true','"whisperEnabled": false'),('"balanceEnabled": true','"balanceEnabled": false'),
         ('"menu": []','"menu": ["display"]'))
-    patch(helper/'sprite.js',('    this.ac.abort();','    clearTimeout(this.cpNap);this.cpCancelLoad?.();this.pending=null;this.ac.abort();'))
+    patch(helper/'sprite.js',('    this.ac.abort();','    clearTimeout(this.cpNap);this.cpCancelLoad?.();this.cpBlend?.();this.pending=null;this.ac.abort();'))
     return folder
 def pack(build,folder,out):
     payload=build/'runtime.zip'
@@ -345,7 +361,7 @@ def pack(build,folder,out):
             if file.is_file():
                 direct=file.suffix.lower() in ('.webm','.png','.jpg','.zip')
                 z.write(file,file.relative_to(folder),compress_type=zipfile.ZIP_STORED if direct else zipfile.ZIP_DEFLATED)
-    stamp='1.9.0-'+digest(payload)[:14]
+    stamp='2.0.0-'+digest(payload)[:14]
     icon=HERE/'whale.ico'
     cs=build/'Launcher.cs'
     cs.write_text((HERE/'Launcher.cs').read_text('utf-8').replace('BUILD_ID',stamp),encoding='utf-8-sig')

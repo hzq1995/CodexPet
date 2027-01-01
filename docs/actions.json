@@ -359,6 +359,126 @@
     "bunny": [
       "白兔贴贴",
       "Bunny snuggle"
+    ],
+    "earwind": [
+      "耳尖听风",
+      "Ears in the breeze"
+    ],
+    "custard": [
+      "尾尖救布丁",
+      "Tail saves the pudding"
+    ],
+    "glassbead": [
+      "龙息烧玻璃",
+      "Glassblowing"
+    ],
+    "tailcurl": [
+      "尾巴绕脚",
+      "Tail around her feet"
+    ],
+    "foldwing": [
+      "羽翼收拢",
+      "Folding her wings"
+    ],
+    "sleevetidy": [
+      "指尖理袖",
+      "Smooth out a sleeve"
+    ],
+    "slowblink": [
+      "垂眸小憩",
+      "A moment of rest"
+    ],
+    "hornlock": [
+      "扶正龙角上的发丝",
+      "A lock caught on a horn"
+    ],
+    "starmap": [
+      "星点连线",
+      "Connect the stars"
+    ],
+    "lockpick": [
+      "古钥匙试锁",
+      "Match the key"
+    ],
+    "seashell": [
+      "分辨回声",
+      "Listen to a seashell"
+    ],
+    "rainwing": [
+      "翅膀挡雨",
+      "Wing umbrella"
+    ],
+    "sock": [
+      "龙角挂袜子",
+      "A sock on her horn"
+    ],
+    "rollrug": [
+      "尾巴卷毛毯",
+      "Rolling a blanket"
+    ],
+    "frost": [
+      "吹出冰花",
+      "Frost flower"
+    ],
+    "bird": [
+      "小鸟停龙角",
+      "Finch on a horn"
+    ],
+    "bellows": [
+      "羽翼给炉火送风",
+      "Fan the embers"
+    ],
+    "mortar": [
+      "研磨星砂",
+      "Grinding stardust"
+    ],
+    "pottery": [
+      "尾尖拉陶坯",
+      "A potter’s wheel"
+    ],
+    "tailtouch": [
+      "尾尖碰指",
+      "Tap the tip of her tail"
+    ],
+    "fireflies": [
+      "掌心放萤火",
+      "Release the fireflies"
+    ],
+    "shield": [
+      "龙鳞小盾",
+      "Peek over a shield"
+    ],
+    "balance": [
+      "天平称宝石",
+      "Weigh the gems"
+    ],
+    "orrery": [
+      "星图归位",
+      "Align a star chart"
+    ],
+    "tailtap": [
+      "尾尖敲地",
+      "Tap her tail"
+    ],
+    "choices": [
+      "递出两枚宝石",
+      "Choose a gemstone"
+    ],
+    "crown": [
+      "点亮小王冠",
+      "A little crown"
+    ],
+    "petals": [
+      "龙尾放花",
+      "Petal twirl"
+    ],
+    "mushroom": [
+      "魔杖长蘑菇",
+      "Mushroom spell"
+    ],
+    "bookmark": [
+      "书页夹住尾巴",
+      "Tail caught in a book"
     ]
   },
   "whale": {
@@ -1195,6 +1315,114 @@
     "puppet": [
       "小狐狸蹭脸",
       "Fox snuggle"
+    ],
+    "pockets": [
+      "揣兜点脚",
+      "Hands in pockets"
+    ],
+    "popcorn": [
+      "爆米花飞出桶",
+      "Catch the popcorn"
+    ],
+    "sharpener": [
+      "手摇削笔机",
+      "Crank pencil sharpener"
+    ],
+    "warmhands": [
+      "袖口暖手",
+      "Warm her hands"
+    ],
+    "hem": [
+      "拍平衣摆",
+      "Straighten her hoodie"
+    ],
+    "clipcheck": [
+      "轻按发夹",
+      "Check her hair clip"
+    ],
+    "maze": [
+      "旋转迷宫盘",
+      "Marble maze"
+    ],
+    "paperbox": [
+      "试折立方体",
+      "Fold a paper cube"
+    ],
+    "sequence": [
+      "找规律排卡片",
+      "Find the pattern"
+    ],
+    "roller": [
+      "溜走的溜冰鞋",
+      "Catch a roller skate"
+    ],
+    "surprise": [
+      "弹簧小丑盒",
+      "Jack-in-the-box"
+    ],
+    "claw": [
+      "夹娃娃",
+      "Claw machine"
+    ],
+    "icecream": [
+      "冰淇淋快化了",
+      "Melting ice cream"
+    ],
+    "rollerprint": [
+      "滚筒印花",
+      "Roller printing"
+    ],
+    "stapler": [
+      "手压装订器",
+      "Staple the pages"
+    ],
+    "instant": [
+      "给你看刚拍的照片",
+      "Share a snapshot"
+    ],
+    "sticker": [
+      "贴上星形贴纸",
+      "Star sticker"
+    ],
+    "earbud": [
+      "递一只耳机",
+      "Share an earbud"
+    ],
+    "scanner": [
+      "扫描条码",
+      "Scan a parcel"
+    ],
+    "clipboard": [
+      "递出签字板",
+      "Sign here"
+    ],
+    "question": [
+      "举手想提问",
+      "Raise a hand"
+    ],
+    "receiver": [
+      "电话那头有人吗",
+      "Hello?"
+    ],
+    "finish": [
+      "冲过终点带",
+      "Cross the finish line"
+    ],
+    "popper": [
+      "拉开庆祝拉炮",
+      "Party popper"
+    ],
+    "tapehands": [
+      "胶带粘住两只手",
+      "Tangled in tape"
+    ],
+    "inkspot": [
+      "笔帽拔得太猛",
+      "Ink on her nose"
+    ],
+    "domino": [
+      "积木骨牌提前倒",
+      "Falling dominoes"
     ]
   }
 }

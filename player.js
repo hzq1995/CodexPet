@@ -4,8 +4,52 @@ Object.assign(PetSprite.prototype, {
     return this.assetBase + encodeURIComponent(name) + (S.ANIMATION_EXT || '.webm')
   },
 
+  // Chromium can report HAVE_ENOUGH_DATA for an invisible video one paint
+  // before its composited texture is available. Keep the paused foreground
+  // through that first paint, then mix premultiplied alpha in an isolated stage.
+  bridgeFrames(old, el) {
+    const stage = el.parentElement
+    const isolation = stage.style.isolation
+    stage.style.isolation = 'isolate'
+    const upper = el === this.videoB ? el : old
+    upper.style.mixBlendMode = 'plus-lighter'
+    const set = t => {
+      old.style.opacity = String(1 - t)
+      el.style.opacity = String(t)
+    }
+    // Ask again after revealing the decoder: its earlier frame callback
+    // may have run while opacity was still zero.
+    let submitted = !el.requestVideoFrameCallback
+    const frame = el.requestVideoFrameCallback?.(() => { submitted = true })
+    let paint, start, fade, paints = 0
+    const finish = () => {
+      cancelAnimationFrame(paint)
+      if (frame !== undefined) el.cancelVideoFrameCallback(frame)
+      stage.style.isolation = isolation
+      upper.style.mixBlendMode = ''
+      old.style.opacity = el.style.opacity = ''
+      this.cpBlend = null
+    }
+    this.cpBlend = finish
+    // A nonzero contribution forces composition of the incoming video.
+    set(1 / 255)
+    const step = now => {
+      start ??= now
+      const elapsed = now - start
+      // A paused or frozen clip may not submit another frame.
+      if (++paints >= 3 && elapsed >= 48 && (submitted || elapsed >= 180)) {
+        fade ??= now
+        const t = Math.min(1, (now - fade) / 108)
+        if (t === 1) return finish()
+        set(Math.max(1 / 255, t*t*(3-2*t)))
+      }
+      paint = requestAnimationFrame(step)
+    }
+    paint = requestAnimationFrame(step)
+  },
+
   preloadNext(front) {
-    if (this.pending || this.ac.signal.aborted || this.frozen || this.dragState.active ||
+    if (this.pending || this.cpBlend || this.ac.signal.aborted || this.frozen || this.dragState.active ||
         front !== this.tiltTarget() || front.loop || front.paused || !Number.isFinite(front.duration)) return
     // A clip can end on a long static pose. Keep playing until the next
     // first frame has actually decoded, even when past a measured cue.
@@ -42,6 +86,7 @@ Object.assign(PetSprite.prototype, {
     this.once = !nextOnce
     this.cpPlan = null
     this.cpCancelLoad?.()
+    this.cpBlend?.()
     const gen = ++this.gen
     const old = this.tiltTarget()
     const el = this.front === 0 ? this.videoB : this.videoA
@@ -89,9 +134,9 @@ Object.assign(PetSprite.prototype, {
       if (!current() || !playing || !decoded || el.readyState < 2 || !el.videoWidth) return
       cleanup()
       old.onended = old.ontimeupdate = null
-      // One paint transaction. Overlapping two normal opacity fades would
-      // expose 25% of the wallpaper through opaque areas halfway through.
       el.style.transform = S.petTransform({facing:this.facing, tiltDeg:this.tiltDeg})
+      if ((this.cpDragon || this.cpPika) && this.cpShown && old.readyState >= 2 && old.videoWidth)
+        this.bridgeFrames(old, el)
       el.classList.add('is-front')
       old.classList.remove('is-front')
       this.front = 1 - this.front
@@ -100,7 +145,7 @@ Object.assign(PetSprite.prototype, {
         this.reportPlayback(this.playback, 'cancelled', 'superseded')
       this.playback = playbackId || null
       this.pending = null
-      this.cpShown = next
+      window.petMotion.shown(this, next)
       const cut = !this.cpPack && !url && !playbackId && nextOnce &&
         window.petHandoffs?.[this.cpRole]?.[next]
       el.cpEndpoint = cut && Math.abs(el.duration - 10.125) < .04 ? cut / 24 : 0
