@@ -1,0 +1,56 @@
+/* SPDX-License-Identifier: MIT */
+[data-phase=running]{--phase:#285dce}
+[data-phase=thinking]{--phase:#8040c3}
+[data-phase=working]{--phase:#007787}
+[data-phase=result]{--phase:#b33878}
+[data-phase=waiting]{--phase:#ae5c00}
+[data-phase=success]{--phase:#15714c}
+[data-phase=error]{--phase:#c62e3a}
+[data-phase=cancelled]{--phase:#657488}
+[data-phase] .cp-glyph{width:15px;height:15px;color:var(--phase);flex:none;overflow:visible;
+ fill:none;stroke:currentColor;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
+[data-phase=thinking] .cp-glyph{fill:currentColor;stroke:none}
+[data-phase=working] .cp-glyph{stroke-width:3}
+[data-phase=result] .cp-glyph{stroke-width:2.4}
+[data-phase] .cp-glyph>*{transform-origin:center}
+[data-phase] .cp-status{display:inline-flex;justify-content:flex-end;align-items:center;
+ gap:5px;color:var(--phase);font-size:11.75px;font-weight:500;white-space:nowrap;flex:none}
+[data-phase] .cp-status .cp-symbol{display:inline-flex;align-items:center}
+[data-phase] .icon{color:var(--phase);background:color-mix(in srgb,var(--phase) 10%,white)}
+[data-phase] .icon .cp-glyph{width:18px;height:18px}
+[data-phase] .cp-phase-name{color:var(--phase)}
+
+ [data-phase=running] .cp-glyph{animation:cp-rotate 1.18s linear infinite}
+ [data-phase=thinking] .cp-glyph circle{animation:cp-bounce 1.24s ease-in-out infinite}
+ [data-phase=working] .cp-glyph path{animation:cp-level .94s ease-in-out infinite alternate}
+ [data-phase=result] .cp-glyph path{animation:cp-sort 1.65s ease-in-out infinite}
+ [data-phase=thinking] .cp-glyph circle:nth-child(2){animation-delay:-1.06s}
+ [data-phase=thinking] .cp-glyph circle:nth-child(3){animation-delay:-.88s}
+ [data-phase=result] .cp-glyph path:nth-child(2){animation-delay:-1.42s}
+ [data-phase=result] .cp-glyph path:nth-child(3){animation-delay:-1.19s}
+ [data-phase=working] .cp-glyph path:nth-child(2){animation-delay:-.71s}
+ [data-phase=working] .cp-glyph path:nth-child(3){animation-delay:-1.18s}
+ [data-phase=waiting] .cp-glyph{animation:cp-breathe 2s ease-in-out infinite}
+ [data-phase=success] .cp-glyph path{stroke-dasharray:12;animation:cp-check .46s ease-out}
+ [data-phase=error] .cp-glyph{animation:cp-alert .38s ease-in-out}
+@keyframes cp-rotate{to{transform:rotate(360deg)}}
+@keyframes cp-bounce{0%,60%,100%{transform:translateY(1px);opacity:.56}30%{transform:translateY(-3px);opacity:1}}
+@keyframes cp-level{0%{transform:scaleY(.38)}48%{transform:scaleY(1.12)}100%{transform:scaleY(.60)}}
+@keyframes cp-sort{0%,65%,100%{opacity:.95;transform:translateX(0)}30%{opacity:.42;transform:translateX(3px)}}
+@keyframes cp-breathe{0%,100%{opacity:1}50%{opacity:.6;transform:scale(.86)}}
+@keyframes cp-check{from{stroke-dashoffset:12}to{stroke-dashoffset:0}}
+@keyframes cp-alert{25%,75%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+
+
+/* Keep the app's activity indicators legible with reduced motion. */
+@media (prefers-reduced-motion:reduce){
+ [data-phase=thinking] .cp-glyph circle{animation-name:cp-dot-soft}
+ [data-phase=running] .cp-glyph{animation-duration:2.45s}
+ [data-phase=working] .cp-glyph path{animation-name:cp-level-soft;animation-duration:1.45s}
+ [data-phase=result] .cp-glyph path{animation-name:cp-line-soft}
+ [data-phase=waiting] .cp-glyph{animation-name:cp-line-soft;animation-duration:2.5s}
+ [data-phase=error] .cp-glyph{animation:none}
+}
+@keyframes cp-dot-soft{0%,65%,100%{opacity:.43}32%{opacity:1;transform:translateY(-1.5px)}}
+@keyframes cp-level-soft{0%{transform:scaleY(.72)}50%{transform:scaleY(1.04)}100%{transform:scaleY(.55)}}
+@keyframes cp-line-soft{0%,65%,100%{opacity:1}30%{opacity:.5}}

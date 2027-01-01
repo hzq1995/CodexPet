@@ -1,0 +1,362 @@
+[
+ [
+  "idle",
+  "breathe",
+  "轻扇龙翼",
+  "She opens her little wings and gently flutters them twice. Her tail tip curls and uncurls, her long hair floats softly. She breathes and blinks twice with a shy smile."
+ ],
+ [
+  "thinking",
+  "ponder",
+  "托腮思考",
+  "She raises one sleeved hand to her chin and looks up thoughtfully, tilting her head to one side. She pauses, blinks and gives a tiny nod as she lowers her hand."
+ ],
+ [
+  "working",
+  "type",
+  "敲键盘",
+  "A small silver laptop appears at waist level in front of her. She opens the lid, fingers typing quickly on the keyboard with a concentrated look and fluttering little wings, then closes it and tucks it away."
+ ],
+ [
+  "result",
+  "review",
+  "核对卷轴",
+  "She lifts a small cream parchment scroll with gold handles, unrolls it between both hands, scans it carefully from top to bottom, nods with satisfaction and rolls it up again."
+ ],
+ [
+  "waiting",
+  "wait",
+  "等你确认",
+  "She holds one small open palm up towards the viewer and tilts her head with questioning eyebrows. She waits patiently with a curious blink, then gently lowers her hand."
+ ],
+ [
+  "success",
+  "cheer",
+  "展翼庆祝",
+  "Her face lights up in a joyful smile, eyes closed. She throws both arms up in an exuberant victory pose and her little wings flap excitedly as she rises onto tiptoe, then relaxes."
+ ],
+ [
+  "error",
+  "oops",
+  "出错懊恼",
+  "Her eyebrows tilt up in worry, she puts both hands against her cheeks and frowns, closes her eyes in dismay, her shoulders droop and her wings fold. She takes a breath and recovers."
+ ],
+ [
+  "clicks",
+  "wave",
+  "挥手问好",
+  "She raises a hand beside her cheek out of her flowing sleeve and waves it three times with a bright smile, then lowers her hand and clasps both hands together."
+ ],
+ [
+  "drag",
+  "lift",
+  "悬空振翅",
+  "She looks surprised as she rises a short distance off the ground in place. Her two tiny wings beat rapidly as she hovers, little feet dangling, sleeves floating sideways and tail swaying. She settles gently back down."
+ ],
+ [
+  "impacts",
+  "fall",
+  "跌倒再爬起",
+  "She loses her balance, stumbles forward to land on both hands and knees, bows her head sheepishly, then pushes up from the ground in stages, straightens her gown and smiles."
+ ],
+ [
+  "travel",
+  "walk",
+  "慢步",
+  "During the first second she turns into left-facing profile. She then WALKS in place toward screen left, both feet alternating in clear steps under the hem of her fluttering dress, hair and tail trailing to the right. In the last second she turns back to the viewer."
+ ],
+ [
+  "travel",
+  "run",
+  "小跑",
+  "In the first second she turns to face screen left. She RUNS in place briskly, alternating her feet quickly, leaning forward with bent elbows pumping, long white hair streaming to the right. In the last second she faces forward again."
+ ],
+ [
+  "sleep",
+  "doze",
+  "蜷尾入睡",
+  "She yawns, closes her eyes, folds her wings and slowly sits down, curling her dragon tail beside her robe. She hugs her knees, lowers her sleepy head and drifts to sleep, exactly matching the final seated pose."
+ ],
+ [
+  "sleep",
+  "sleep",
+  "安睡",
+  "She stays seated sound asleep, eyelids gently closed throughout. Very subtle rhythmic breathing, bangs moving slightly, tail tip twitching once and relaxing. Her head stays down in the same sleeping position."
+ ],
+ [
+  "sleep",
+  "wake",
+  "睡醒起身",
+  "She opens her eyes sleepily and gently lifts her head. Her wings unfold, tail stretches and she rises from sitting all the way to standing with a happy little stretch, ending with hands clasped as in the last frame."
+ ],
+ [
+  "idle",
+  "look",
+  "好奇张望",
+  "She glances left, turns her head slightly, glances right, raises one ear inquisitively and blinks."
+ ],
+ [
+  "idle",
+  "stretch",
+  "展翅伸懒腰",
+  "She clasps her hands and stretches her arms up to forehead height while opening and folding both wings, looking content."
+ ],
+ [
+  "idle",
+  "hair",
+  "整理发饰",
+  "She tucks a stray lock behind her ear, carefully straightens the knot clip on her hair, then smiles."
+ ],
+ [
+  "idle",
+  "tail",
+  "摸摸尾巴",
+  "She brings her curled dragon tail in front and strokes its scales with both hands, then lets it curl back at her side."
+ ],
+ [
+  "idle",
+  "yawn",
+  "掩袖哈欠",
+  "She blinks sleepily, raises a wide cuff to cover a big yawn, then rubs one eye and smiles."
+ ],
+ [
+  "idle",
+  "fan",
+  "摇折扇",
+  "She opens a lilac folding fan below her face, fans herself several times, folds it and slips it away."
+ ],
+ [
+  "idle",
+  "tea",
+  "喝花茶",
+  "She takes a little white teacup from her sleeve, blows gently across it, takes a sip and puts it away."
+ ],
+ [
+  "idle",
+  "kitten",
+  "抚摸小猫",
+  "She kneels beside a small orange kitten at her feet and strokes its head as it leans into her palm. The kitten leaves and she stands."
+ ],
+ [
+  "idle",
+  "dragon",
+  "抱小飞龙",
+  "She cradles a tiny round dark violet baby dragon with bat wings in her arms. It nuzzles her cheek before fluttering off."
+ ],
+ [
+  "idle",
+  "pear",
+  "咬一口梨",
+  "She takes a round golden pear out of a sleeve, takes a bite, chews with a delighted smile and puts it away."
+ ],
+ [
+  "idle",
+  "lantern",
+  "点亮小灯笼",
+  "She produces an unlit round red paper lantern, taps it with one fingertip and it glows soft amber. She admires it and puts it away."
+ ],
+ [
+  "idle",
+  "ball",
+  "抛接绒球",
+  "She tosses a small pink yarn ball between her hands in short arcs below her chin, catches it against her chest and tucks it away."
+ ],
+ [
+  "idle",
+  "windmill",
+  "吹纸风车",
+  "She holds a small red and gold paper pinwheel next to her face, puffs gently to spin it, watches it slow and puts it away."
+ ],
+ [
+  "idle",
+  "snowman",
+  "堆小雪人",
+  "She squats, stacks two snowballs, adds a carrot nose and pats a miniature snowman. It melts away and she stands."
+ ],
+ [
+  "idle",
+  "paper",
+  "折纸鹤",
+  "She carefully folds a small square of blue paper into a tiny origami crane and lets it flap out of her palms."
+ ],
+ [
+  "idle",
+  "feather",
+  "追着羽毛",
+  "A single soft blue feather drifts around her nose. She follows it with crossed eyes, catches it with both hands and blows it away."
+ ],
+ [
+  "idle",
+  "cookie",
+  "吃曲奇",
+  "She nibbles a round chocolate chip cookie held in both hands, finishes it and dusts off the crumbs."
+ ],
+ [
+  "idle",
+  "mirror",
+  "照小镜子",
+  "She holds up a tiny golden hand mirror, smooths her fringe with her other hand and puts the mirror away."
+ ],
+ [
+  "idle",
+  "bells",
+  "摇铃铛",
+  "She draws a little golden bell on a red ribbon from her sleeve, shakes it twice, tilts her head and hides it."
+ ],
+ [
+  "idle",
+  "pillow",
+  "抱星星枕",
+  "She hugs a plump yellow star shaped pillow against her chest and rests her cheek on it briefly, then stows it."
+ ],
+ [
+  "thinking",
+  "count",
+  "掰着手指数",
+  "She looks down, counts carefully on the fingers of one hand with her other fingertip, then nods."
+ ],
+ [
+  "thinking",
+  "lens",
+  "放大镜观察",
+  "She peers through a gold magnifying glass at a small violet gem held in her other hand, inspects it from several angles and puts both away."
+ ],
+ [
+  "thinking",
+  "cube",
+  "转魔方",
+  "She twists the sides of a small multicolored puzzle cube between her hands while concentrating, smiles and puts it away."
+ ],
+ [
+  "thinking",
+  "chess",
+  "思索落子",
+  "She studies a tiny wooden chess board in front of her, holds a black chess piece to her cheek thoughtfully, then sets it down. The board disappears."
+ ],
+ [
+  "thinking",
+  "idea",
+  "灵光一闪",
+  "She looks puzzled, then perks up with bright eyes and raises one finger, a tiny gold lightbulb briefly glowing beside it."
+ ],
+ [
+  "working",
+  "note",
+  "羽毛笔记录",
+  "She writes quickly across a parchment notebook with a blue feather quill, turns a page, writes again and closes the book."
+ ],
+ [
+  "working",
+  "gear",
+  "组装齿轮",
+  "She holds a little brass clockwork device, fits a second gold cog beside the first and rotates both gears before putting it away."
+ ],
+ [
+  "working",
+  "calc",
+  "按计算器",
+  "She holds a little navy pocket calculator and taps the keys in quick succession with her free index finger, checks the result and puts it away."
+ ],
+ [
+  "working",
+  "paint",
+  "画小花",
+  "She paints a simple pink flower with a small paintbrush on a white sketchbook, shows the picture, then stows both."
+ ],
+ [
+  "working",
+  "camera",
+  "拍照记录",
+  "She raises a small vintage camera with both hands, looks through the viewfinder, presses the shutter twice without a flash, and lowers it."
+ ],
+ [
+  "working",
+  "potion",
+  "调配药剂",
+  "She holds two small glass flasks, pours pink liquid into the blue one, swirls the purple mixture thoughtfully and puts them away."
+ ],
+ [
+  "result",
+  "sort",
+  "整理文件",
+  "She squares up a small stack of parchment sheets by tapping the edges, then slides them into a blue folder and puts it away."
+ ],
+ [
+  "result",
+  "stamp",
+  "盖章验收",
+  "She carefully presses a little wooden stamp onto a sheet of paper, checks the red seal and rolls up the paper."
+ ],
+ [
+  "result",
+  "box",
+  "收进宝箱",
+  "She opens a small brown treasure chest, puts three golden coins inside one by one, closes it and puts the chest away."
+ ],
+ [
+  "waiting",
+  "sand",
+  "翻转沙漏",
+  "She brings out a tiny brass hourglass, turns it over once and watches the falling sand, glances at the viewer, then stows it."
+ ],
+ [
+  "waiting",
+  "watch",
+  "看怀表",
+  "She flips open a round gold pocket watch, checks the time, looks up expectantly, snaps it closed and puts it away."
+ ],
+ [
+  "success",
+  "clap",
+  "拍手鼓励",
+  "She smiles warmly and claps her hands three times at chest height while her wings twitch with excitement."
+ ],
+ [
+  "success",
+  "flowers",
+  "送花庆祝",
+  "She offers a small bouquet of pink and golden tulips wrapped in lavender paper with both hands and a beaming smile, then lowers it."
+ ],
+ [
+  "success",
+  "gift",
+  "打开礼盒",
+  "She lifts the lid off a little purple gift box. A golden star floats out and she cups it joyfully in her hands before both vanish."
+ ],
+ [
+  "error",
+  "pencil",
+  "铅笔断了",
+  "She writes on a notepad, her wooden pencil snaps, she stares at the two pieces with a dismayed expression, sighs and puts them away."
+ ],
+ [
+  "error",
+  "knot",
+  "线团打结",
+  "She tries to untangle a short red string, accidentally ties it in a knot, pouts and carefully tucks it away."
+ ],
+ [
+  "clicks",
+  "bow",
+  "提裙行礼",
+  "She gathers the sides of her long skirt with both hands, dips in a graceful curtsy and rises, smiling at the viewer."
+ ],
+ [
+  "clicks",
+  "heart",
+  "双手比心",
+  "She makes a small heart shape with her fingers in front of her chest, winks and smiles, then lowers her hands."
+ ],
+ [
+  "clicks",
+  "wink",
+  "眨眼敬礼",
+  "She tilts her head and gives the viewer a playful salute with two fingers beside her temple and a quick wink."
+ ],
+ [
+  "impacts",
+  "dizzy",
+  "碰撞晕眩",
+  "She recoils a little, wobbles on both feet looking dizzy, rubs her forehead with a sleeve, shakes her head and regains balance."
+ ]
+]

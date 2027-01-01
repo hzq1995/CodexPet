@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: MIT */
+.cp-threads {
+  --ink:#192331;
+  --muted:#617084;
+  --blue:#3666cb;
+  --green:#14795c;
+  --amber:#a35a0a;
+  --red:#bf3942;
+  --surface:rgba(255,255,255,.98);
+  box-sizing:border-box;position:absolute;z-index:5;
+  padding:5px;pointer-events:auto;isolation:isolate;
+  background:var(--surface);border:1px solid rgba(34,54,84,.09);
+  border-radius:17px;
+  box-shadow:0 5px 17px rgba(20,35,58,.12),0 1px 3px rgba(20,35,58,.07);
+  font:13px/1.35 "Segoe UI","Microsoft YaHei UI",sans-serif;
+  font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.cp-threads[hidden],.cp-threads [hidden]{display:none!important}
+.cp-threads::after{
+  content:"";position:absolute;left:var(--tail,50%);bottom:-6px;width:11px;height:11px;
+  border-right:1px solid #1923310c;border-bottom:1px solid #1923310c;
+  background:white;transform:translateX(-50%) rotate(45deg);z-index:-1;pointer-events:none
+}
+.cp-threads.below::after{bottom:auto;top:-6px;transform:translateX(-50%) rotate(225deg)}
+.cp-threads.side::after{display:none}
+.cp-threads button{display:flex;align-items:center;gap:7px;cursor:pointer;background:none;border:0;
+  border-radius:11px;color:inherit;padding:0;font:inherit;min-width:0;outline-offset:-2px}
+.cp-threads button:focus-visible{outline:2px solid #93b6fa}
+.cp-threads .cp-head{
+  height:30px;white-space:nowrap;gap:11px;padding:0 8px 0 10px;width:100%;color:#526179;
+  font-size:12px;font-weight:500
+}
+.cp-head>span{display:flex;align-items:center;gap:5px}
+.cp-head>span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--tone,#8995a5)}
+.cp-head>span[data-tone=active]{--tone:#4876e3}
+.cp-head>span[data-tone=finished]{--tone:#239372}
+.cp-head>span[data-tone=issue]{--tone:#c54c55}
+.cp-threads svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px;flex:none}
+.cp-head svg{margin-left:auto;color:#637188}
+.cp-threads.folded{border-radius:21px;padding:3px;width:max-content;max-width:100%}
+.cp-threads.folded .cp-head{height:29px;padding:0 10px;gap:10px;border-radius:18px}
+.cp-threads .cp-fold{height:29px;width:26px;justify-content:center;flex:none;color:var(--muted)}
+.cp-fold svg{transform:rotate(180deg)}
+.cp-threads .cp-current{height:29px;flex:1;gap:6px;padding:0 5px;white-space:nowrap;overflow:hidden}
+.cp-current>*{pointer-events:none}
+.cp-current .cp-symbol{display:flex;flex:none}
+.cp-current .cp-name{flex:1;min-width:0;text-align:left;text-overflow:ellipsis;overflow:hidden;font-weight:500}
+.cp-current .cp-phase-name{font-size:11.5px;font-weight:500}
+.cp-current .cp-index{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cp-threads .cp-head:hover,.cp-row:hover{background:#f0f5fd}
+.cp-threads .cp-list{margin-top:3px;padding-top:3px;border-top:1px solid #e9eef3;overflow-y:auto;
+ overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c2cddd transparent}
+.cp-threads .cp-row{position:relative;display:flex;align-items:center;height:36px;border-radius:10px}
+.cp-threads .cp-open{width:100%;height:100%;padding:0 9px;text-align:left;gap:8px}
+.cp-open>.cp-name{white-space:nowrap;flex:1;overflow:hidden;text-overflow:ellipsis;font-weight:500;font-size:13.5px}
+.cp-threads .cp-close{position:absolute;right:4px;top:5px;justify-content:center;width:26px;height:26px;
+ color:#637188;opacity:0;pointer-events:none;border-radius:8px}
+.cp-row:hover .cp-close,.cp-row:focus-within .cp-close{pointer-events:auto;opacity:1}
+.cp-row:has(.cp-close:not([hidden])):is(:hover,:focus-within) .cp-status{visibility:hidden}
+.cp-threads .cp-close:hover{background:#dfe9fa;color:#203964}
+
+
+.pet-hit{pointer-events:auto!important;touch-action:none;cursor:grab!important}
+.pet-hit.dragging{cursor:grabbing!important}
+.cp-bar,.cp-foot{display:flex;align-items:center}
+.cp-threads .cp-bar :is(.cp-head,.cp-back){flex:1 1 auto;width:auto;gap:8px;padding:0 6px;overflow:hidden}
+.cp-threads .cp-bar .cp-back{justify-content:center;font-weight:600;height:29px}
+.cp-back svg{position:absolute;left:35px;color:var(--muted)}
+.cp-threads .cp-grip,.cp-threads .cp-more{height:29px;width:28px;justify-content:center;flex:none;color:var(--muted)}
+.cp-threads .cp-grip{cursor:grab;touch-action:none;color:#8392a6;width:23px}
+.cp-grip:active{cursor:grabbing}
+.cp-bar .cp-grip svg,.cp-bar .cp-more svg{stroke-width:3.6;width:18px;height:18px}
+.cp-threads .cp-bar>button:hover,.cp-threads .cp-tool:not(:disabled):hover{background:#edf3fe;color:#2452ae}
+.cp-threads .cp-ssh{font-size:10px;font-weight:600;color:#435ab5;border-radius:5px;background:#ebefff;padding:2px 4px;flex:none}
+.cp-tools{overflow:auto;overscroll-behavior:contain;border-top:1px solid #e9eef3;padding:3px 0 0;margin-top:3px;scrollbar-width:thin;scrollbar-color:#c2cddd transparent}
+.cp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.cp-threads .cp-tool{justify-content:center;font-size:12px;line-height:1.35;min-height:34px;padding:5px 6px}
+.cp-threads .cp-tool:disabled{opacity:.42;cursor:default}
+.cp-threads .cp-grid button{flex-direction:column;height:51px;gap:4px}
+.cp-grid svg{color:#375791;width:18px;height:18px}
+.cp-threads .cp-settings button{width:100%;justify-content:space-between;padding:6px 12px;font-size:13px}
+.cp-grid button[role=switch]::before,.cp-settings button[role=switch]::after{content:'';width:29px;height:17px;background:radial-gradient(circle at 8.5px 50%,white 6px,transparent 6.6px) #aab6c8;border-radius:10px}
+.cp-grid button[aria-checked=true]::before,.cp-settings button[aria-checked=true]::after{background:radial-gradient(circle at 20.5px 50%,white 6px,transparent 6.6px) var(--blue)}
+.cp-grid+.cp-foot{border-top:1px solid #e9eef3;margin-top:3px;padding-top:2px}
+.cp-foot button{flex:1;color:var(--muted)}
+.cp-threads button[data-action=quit]{color:var(--red)}
+
+.cp-scale{display:grid;grid-template-columns:1fr auto;align-items:center;padding:4px 12px 6px;gap:3px 8px}
+.cp-threads .cp-scale .cp-reset{width:auto;font-size:11px;color:var(--blue);padding:2px 4px;cursor:pointer}
+.cp-threads .cp-reset:hover{background:#edf3fe}
+.cp-threads .cp-scale input{grid-column:1/-1;width:100%;accent-color:#416edb;cursor:pointer;touch-action:none;margin:0}
+.cp-threads .cp-settings .cp-tool{min-height:30px;padding:4px 12px}
+
+.cp-picker{font-size:12px;display:grid;grid-template-columns:minmax(52px,1fr) 74px 46px 60px;align-items:center;gap:4px;padding:3px 6px 4px 8px}
+.cp-threads .cp-picker button.cp-tool{justify-content:center;border-radius:9px;padding:2px 3px;white-space:nowrap;min-height:27px;background:#f1f4f8;color:#57657a}
+.cp-threads .cp-picker button[aria-pressed=true]{font-weight:600;background:#e3ebff;color:#234fab;box-shadow:inset 0 0 0 1px #b9ceff}
