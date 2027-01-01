@@ -4,6 +4,13 @@
 
 Windows x64 上的独立桌宠。基于 [PC2005-cloud/dsh-pet v0.4.15](https://github.com/PC2005-cloud/dsh-pet/tree/v0.4.15) 修改，跟随已打开的 Codex Desktop 本地与 SSH 会话。不需要启动 DSH，也不需要填写 API 密钥。这是社区项目，与 OpenAI、DeepSeek 无官方关联。
 
+## 1.8.0 安装与角色管理
+
+- 在源码目录运行 `./install.ps1`。若 Python 没有加入 PATH，可指定 `./install.ps1 -Python "D:\Python312\python.exe"`。安装前先退出旧版。
+- 如桌面已有指向其他程序的同名快捷方式，安装器会中止。可用 `-NoShortcut` 保留原快捷方式，再从 `%LOCALAPPDATA%\CodexPet\CodexPet.exe` 打开新版本。
+- 每个外部角色独占 `pets` 下的一个目录。修改后使用「刷新角色包」，无需重新打包。外部包不会修改内置角色。使用 ZIP 包时，先按[导入说明](PET_PACK.md)完成解压校验。
+- 如果下载中断，可重新运行安装脚本。若提示摘要不匹配，请核实下载来源，只重新获取出错的缓存文件。不要跳过校验。
+
 ## 1.7.1 播放调整
 
 三种角色在工作、庆祝、互动和走跑等动作结束后先呼吸待机，再根据最新会话状态继续。空闲时增加张望、整理头发等轻动作。任务提醒和直接交互可提前响应，睡眠仍使用独立的三段动画。角色临近片尾时，播放器用后台视频槽预解码下一段，首帧可显示后一次切换。预加载被打断不会消耗轮换次数。
@@ -65,7 +72,7 @@ GPT 白龙娘和 Pika各有 60 段独立高清动画，原生 704 × 832，每�
 需要 Windows x64、Python 3.10 或更新版本和 .NET Framework 4.x 的内置 C# 编译器。可用 Node.js 24 或更新版本运行测试。
 
 ```powershell
-node --test monitor.test.cjs packs.test.cjs packs.test.cjs
+node --test monitor.test.cjs packs.test.cjs
 python -X utf8 build.py
 ```
 
