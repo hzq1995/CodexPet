@@ -115,7 +115,7 @@ def stage(build):
             if app not in dest.resolve().parents:raise ValueError('Invalid path')
             dest.parent.mkdir(parents=True,exist_ok=True)
             dest.write_bytes(z.extractfile(item).read())
-    # The same artwork is used in the panel, system tray and PE resource.
+    # Use the same artwork in the system tray and PE resource.
     ico=(HERE/'whale.ico').read_bytes()
     reserved,kind,count=struct.unpack_from('<HHH',ico)
     if (reserved,kind)!=(0,1) or count!=10:raise ValueError('Invalid whale.ico')
@@ -127,9 +127,9 @@ def stage(build):
         frames[width or 256]=png
     (app/'assets'/'logo.png').write_bytes(frames[256])
     if len(list((app/'assets'/'webm').glob('*.webm')))!=115:raise ValueError('Unexpected animation library')
-    for src in ['boot.mjs','packs.cjs','listener.cjs','remote.cjs','monitor.cjs','threads.cjs','companion.cjs','panel-preload.cjs','panel.js','panel.html','status.js','status.css','NOTICE.txt','LICENSE','THIRD_PARTY.txt']:
+    for src in ['boot.mjs','packs.cjs','listener.cjs','remote.cjs','monitor.cjs','threads.cjs','companion.cjs','NOTICE.txt','LICENSE','THIRD_PARTY.txt']:
         shutil.copy2(HERE/src,app/src)
-    (app/'package.json').write_text(json.dumps(dict(name='codex-pet',productName='Codex Pet',main='boot.mjs',type='module',version='2.0.0',license='SEE LICENSE IN NOTICE.txt')),encoding='utf-8')
+    (app/'package.json').write_text(json.dumps(dict(name='codex-pet',productName='Codex Pet',main='boot.mjs',type='module',version='2.0.1',license='SEE LICENSE IN NOTICE.txt')),encoding='utf-8')
     helper=app/'runtime'/'electron-helper'
     for name in ['motion.js','threads.js','threads.css','status.js','status.css']:shutil.copy2(HERE/name,helper/name)
     clips=sorted(f.stem for f in (app/'assets'/'webm').glob('*.webm'))
@@ -255,7 +255,8 @@ def stage(build):
 				}
 			});
 		}).catch(reject);'''))
-    patch(app/'lib'/'app.js',('const workStatusBridge = createWorkStatusBridge({',
+    patch(app/'lib'/'app.js',('app.on("second-instance", () => log("已有一个实例在运行，忽略本次启动"));',''),
+        ('const workStatusBridge = createWorkStatusBridge({',
         '''// Publish through the upstream in-process state store, including a validated local thread ID.
     createRequire(import.meta.url)("../companion.cjs").attach(view=>state$1.writeSection("workStatus",view));
     const workStatusBridge = createWorkStatusBridge({'''))
@@ -265,13 +266,39 @@ def stage(build):
     patch(helper/'main'/'tray.js',
         ("'use strict';","'use strict';\nconst codexPet = require('../../../companion.cjs');"),
         ("...(dataLocationMarker\n","...(false && dataLocationMarker\n"),
-        ("return Menu.buildFromTemplate([","""return Menu.buildFromTemplate([
-      {label:'Codex Pet  ·  任务面板',click:codexPet.panel},
-      {label:'关于与开源许可',click:codexPet.about},
-      {type:'separator'},"""),
+        ("async function buildMenu() {","async function readPets() {"),
+        ("if (!pets.length) return null;", """return pets;
+  }
+
+  // A second launch or a left click only restores visibility. The character
+  // is chosen by the overlay from options.json, independently of the host name.
+  let restoring = false;
+  async function restorePet() {
+    if (restoring) return;
+    restoring = true;
+    try {
+      const pets = await readPets();
+      const pet = pets?.find(p => p.id === 'main') || pets?.[0];
+      if (pet && !isDesktopDisplay(pet.display)) {
+        await traySetPetDisplay(pet.id, toggleDisplay(pet.display));
+      }
+    } catch (err) {
+      console.error('[CodexPet] Could not restore pet:', err);
+    } finally {
+      restoring = false;
+    }
+  }
+  app.on('second-instance', restorePet);
+
+  async function buildMenu() {
+    const pets = await readPets();
+    if (!pets?.length) return null;"""),
+        ("hostRequest('POST', petRoute + '/pet-display',","return hostRequest('POST', petRoute + '/pet-display',"),
+        ("label: pet.name || pet.id,", "label: pets.length === 1 || pet.id === 'main' ? '显示宠物' : '显示宠物（' + pet.id + '）',"),
+        ("const appItems = [","const appItems = [\n      {label:'关于与开源许可',click:codexPet.about},"),
         ("img = img.resize({ width: 16, height: 16 });","if (process.platform !== 'win32') img = img.resize({ width: 16, height: 16 });"),
         ("tray.setToolTip('dsh-pet 桌面宠物');" ,"codexPet.bindTray(tray);"),
-        ("if (platform.leftClickPopsMenu) tray.on('click', () => tray.popUpContextMenu());","tray.on('click', codexPet.panel);"))
+        ("if (platform.leftClickPopsMenu) tray.on('click', () => tray.popUpContextMenu());","tray.on('click', restorePet);"))
     patch(helper/'preload.js',("contextBridge.exposeInMainWorld('petBridge', {","""contextBridge.exposeInMainWorld('petBridge', {
   watchCodex(fn){
     ipcRenderer.on('codex:threads',(_,data)=>fn(data));
@@ -361,7 +388,7 @@ def pack(build,folder,out):
             if file.is_file():
                 direct=file.suffix.lower() in ('.webm','.png','.jpg','.zip')
                 z.write(file,file.relative_to(folder),compress_type=zipfile.ZIP_STORED if direct else zipfile.ZIP_DEFLATED)
-    stamp='2.0.0-'+digest(payload)[:14]
+    stamp='2.0.1-'+digest(payload)[:14]
     icon=HERE/'whale.ico'
     cs=build/'Launcher.cs'
     cs.write_text((HERE/'Launcher.cs').read_text('utf-8').replace('BUILD_ID',stamp),encoding='utf-8-sig')

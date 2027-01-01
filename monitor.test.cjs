@@ -806,3 +806,54 @@ test('white dragon cyan spill is reduced without clipping the silhouette',()=>{
     assert.ok(m.after[0]<.05*m.before[0] && m.after[1]<.06*m.before[1],key)
   }
 })
+
+if(process.env.PET_HELPER)test('tray restores the active companion without toggling a visible pet or opening a panel',async t=>{
+  const helper=process.env.PET_HELPER
+  const root=path.resolve(helper,'../..')
+  for(const name of ['panel.html','panel.js','panel-preload.cjs'])assert.ok(!fs.existsSync(path.join(root,name)))
+  const companion=require.resolve(path.join(root,'companion.cjs'))
+  const trayModule=require.resolve(path.join(helper,'main/tray.js'))
+  const {EventEmitter}=require('node:events')
+  const app=new EventEmitter()
+  let icon,menu
+  const pet={id:'main',name:'蓝毛小女仆',display:'none'}
+  const writes=[]
+  const hostRequest=async(method,url,body)=>{
+    if(method==='GET'&&url==='/pet/config')return {body:JSON.stringify({main:{pets:[pet]}})}
+    assert.equal(method,'POST')
+    assert.equal(url,'/pet/pet-display')
+    const change=JSON.parse(body)
+    writes.push(change)
+    pet.display=change.display
+  }
+  // Only stub the native shell. Exercise the actual packaged tray implementation.
+  require.cache[companion]={exports:{bindTray:tray=>{icon=tray},about(){}}}
+  t.after(()=>{delete require.cache[companion];delete require.cache[trayModule]})
+  const tray=require(trayModule).createTray({
+    app,helperDir:helper,petRoute:'/pet',platform:{},hostRequest,
+    Tray:class extends EventEmitter{setContextMenu(m){menu=m}},
+    Menu:{buildFromTemplate:items=>items},
+    nativeImage:{createFromPath:()=>({isEmpty:()=>false,resize(){return this}})}
+  })
+  await tray.start()
+  assert.equal(menu[0].label,'显示宠物')
+  assert.equal(menu[0].checked,false)
+  assert.ok(!menu.some(i=>/女仆|任务面板/.test(i.label)))
+  icon.emit('click')
+  icon.emit('click')
+  await new Promise(setImmediate)
+  await tray.refresh()
+  assert.equal(menu[0].checked,true)
+  app.emit('second-instance')
+  await new Promise(setImmediate)
+  assert.deepEqual(writes,[{id:'main',display:'desktop'}])
+  await menu[0].click()
+  assert.equal(pet.display,'none')
+  app.emit('second-instance')
+  await new Promise(setImmediate)
+  assert.equal(pet.display,'desktop')
+  pet.display='web'
+  icon.emit('click')
+  await new Promise(setImmediate)
+  assert.equal(pet.display,'both')
+})

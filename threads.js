@@ -373,7 +373,7 @@
     current.onpointerdown=()=>{pressed=rotation.id}
     current.onpointercancel=()=>{pressed=null}
     current.onclick=e=>{
-      // A row may expire or be removed from the panel between press and release.
+      // A row may expire or be dismissed between press and release.
       const id=rotation.id
       if(id&&(!e.detail||pressed===id))bridge.codexOpen(id)
       pressed=null

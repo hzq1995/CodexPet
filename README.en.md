@@ -1,7 +1,7 @@
 # CodexPet
 
 <p align="center">
-  <a href="build.py"><img alt="version v2.0.0" src="https://img.shields.io/badge/version-v2.0.0-1686ca?style=flat"></a>
+  <a href="build.py"><img alt="version v2.0.1" src="https://img.shields.io/badge/version-v2.0.1-1686ca?style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/hzq1995/CodexPet/total?label=downloads&amp;color=7656c9&amp;style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/hzq1995/CodexPet?label=Stars&amp;color=da8d12&amp;logo=github&amp;logoColor=white"></a>
   <a href="https://github.com/hzq1995/CodexPet/issues"><img alt="issues" src="https://img.shields.io/github/issues/hzq1995/CodexPet?label=issues&amp;color=339765"></a>
@@ -55,7 +55,7 @@ A 26-second recording of the running Windows app with isolated test sessions. Wa
 
 1. Open CodexPet from the desktop. To add another companion, select **⋯ → 设置 → 打开角色目录**, add a [pack](docs/PET_PACK.md), then choose **刷新角色包**. One idle clip is enough.
 2. Start a conversation in Codex Desktop. The bubble cycles through titles every four seconds. Hover to pause or expand the arrow to view several tasks. An orange clock means input is needed. A green check means the turn ended.
-3. Select **⋯ → 设置 → 桌宠角色** to change companions. Drag to move, click to interact, or enable **闲逛** to let your companion roam. Click the tray icon to reopen the task panel.
+3. Select **⋯ → 设置 → 桌宠角色** to change companions. Drag to move, click to interact, or enable **闲逛** to let your companion roam. Use **⋯** to pause or resume tracking. To restore a hidden companion, click the tray icon, right-click it and check **显示宠物**, or launch the EXE again.
 
 **Privacy**　Hide titles in settings before sharing your screen. CodexPet reads session records, desktop logs and SSH session mappings locally. It does not connect to your SSH hosts, upload chat content or approve requests. SSH events are inferred and may be delayed or missed.
 

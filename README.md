@@ -1,7 +1,7 @@
 # CodexPet
 
 <p align="center">
-  <a href="build.py"><img alt="版本 v2.0.0" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v2.0.0-1686ca?style=flat"></a>
+  <a href="build.py"><img alt="版本 v2.0.1" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v2.0.1-1686ca?style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/releases"><img alt="资源下载" src="https://img.shields.io/github/downloads/hzq1995/CodexPet/total?label=%E8%B5%84%E6%BA%90%E4%B8%8B%E8%BD%BD&amp;color=7656c9&amp;style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/hzq1995/CodexPet?label=Stars&amp;color=da8d12&amp;logo=github&amp;logoColor=white"></a>
   <a href="https://github.com/hzq1995/CodexPet/issues"><img alt="问题" src="https://img.shields.io/github/issues/hzq1995/CodexPet?label=%E9%97%AE%E9%A2%98&amp;color=339765"></a>
@@ -55,7 +55,7 @@
 
 1. 双击桌面快捷方式启动。点 **⋯ → 设置 → 打开角色目录** 可以[加入自己的角色](docs/PET_PACK.md)，放好文件后点 **刷新角色包** 即可切换。只要一段待机视频就能开始。
 2. 打开 Codex Desktop 并开始对话。气泡每 4 秒轮换标题，悬停暂停，点击箭头可查看多个任务。橙色时钟表示需要确认，绿色勾表示本轮回复结束。
-3. 点 **⋯ → 设置 → 桌宠角色** 切换角色。按住角色拖动，单击互动，开启「闲逛」后角色会自行走动。托盘图标可以重新打开任务面板。
+3. 点 **⋯ → 设置 → 桌宠角色** 切换角色。按住角色拖动，单击互动，开启「闲逛」后角色会自行走动。点 **⋯** 可暂停或恢复联动。隐藏后，左键单击托盘图标、右键勾选 **显示宠物** 或再次运行 EXE，都能恢复当前角色。
 
 **隐私提示**　共享屏幕前可在设置中隐藏标题。程序在本机读取会话记录、桌面日志和 SSH 会话关联信息，不会连接远端主机或上传聊天正文。SSH 状态由日志推断，可能延迟或遗漏。程序不会代你审批。[使用与卸载指南](docs/usage.md)
 
