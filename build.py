@@ -27,16 +27,44 @@ def fetch(path,url,expected,method='sha256'):
 PACKS = {'dragon': 'd15175dcd9a97eb288335535fd6284ebcb66f8c4a6ab11bad1834a15f3316024', 'pika': '6164d634fd60e62e9e8fdf9e2ee38643a100649b55a474ee41e692a9321d6f91'}
 PACK_URL = "https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/"
 
+EXTRAS = {
+    "dragon": "2427fbe26c009d3805e5b9c6d797dc88b2d5354db40e0821585e313cfda0cebd",
+    "pika": "a1c56e85c076ff2dfd2466311585e0cc8a1ea073d12d6bd54f0752c2fc896802",
+}
+EXTRA_URL = "https://github.com/hzq1995/CodexPet/releases/download/assets-1.9.0/"
+
 def unpack_assets(build, role, manifest, dest):
-    archive = build / (role + ".zip")
-    fetch(archive, PACK_URL + archive.name, PACKS[role])
+    # Keep the original release usable from cache. Fetch only the added clips.
+    archives = [(role + ".zip", PACK_URL, PACKS[role])]
+    if role in EXTRAS:
+        archives.append((role + "-1.9.0.zip", EXTRA_URL, EXTRAS[role]))
     dest.mkdir()
-    with zipfile.ZipFile(archive) as source:
-        for key in manifest:
-            if not key.isascii() or not key.isalpha():
-                raise ValueError(key)
-            name = key + ".webm"
-            (dest / name).write_bytes(source.read(name))
+    remaining = set(manifest)
+    for filename, url, checksum in archives:
+        archive = build / filename
+        fetch(archive, url + filename, checksum)
+        with zipfile.ZipFile(archive) as source:
+            for name in source.namelist():
+                if not name.endswith(".webm"):
+                    continue
+                key = name[:-5]
+                if not key.isascii() or not key.isalpha() or key not in remaining:
+                    raise ValueError("Unexpected or duplicate clip: " + name)
+                (dest / name).write_bytes(source.read(name))
+                remaining.remove(key)
+    if remaining:
+        raise ValueError("Incomplete " + role + " archives: " + ", ".join(sorted(remaining)))
+
+def handoff_frames(manifest):
+    cues = {}
+    for key, item in manifest.items():
+        if "handoffFrame" not in item:
+            continue
+        frame = item["handoffFrame"]
+        if key in ("doze","sleep","wake","lift","trip","walk","run","fall") or type(frame) is not int or not 171 <= frame <= 230:
+            raise ValueError("Invalid static tail for " + key)
+        cues[key] = frame
+    return cues
 
 def patch(file,*edits):
     s=file.read_text('utf-8')
@@ -85,7 +113,7 @@ def stage(build):
     if len(list((app/'assets'/'webm').glob('*.webm')))!=115:raise ValueError('Unexpected animation library')
     for src in ['boot.mjs','packs.cjs','listener.cjs','remote.cjs','monitor.cjs','threads.cjs','companion.cjs','panel-preload.cjs','panel.js','panel.html','status.js','status.css','NOTICE.txt','LICENSE','THIRD_PARTY.txt']:
         shutil.copy2(HERE/src,app/src)
-    (app/'package.json').write_text(json.dumps(dict(name='codex-pet',productName='Codex Pet',main='boot.mjs',type='module',version='1.8.0',license='SEE LICENSE IN NOTICE.txt')),encoding='utf-8')
+    (app/'package.json').write_text(json.dumps(dict(name='codex-pet',productName='Codex Pet',main='boot.mjs',type='module',version='1.9.0',license='SEE LICENSE IN NOTICE.txt')),encoding='utf-8')
     helper=app/'runtime'/'electron-helper'
     for name in ['motion.js','threads.js','threads.css','status.js','status.css']:shutil.copy2(HERE/name,helper/name)
     clips=sorted(f.stem for f in (app/'assets'/'webm').glob('*.webm'))
@@ -93,11 +121,11 @@ def stage(build):
         f.write('\n;window.petCatalog='+json.dumps(clips)+';\n')
     actions=json.loads((HERE/'pika'/'actions.json').read_text('utf8'))
     ids=[a[1] for a in actions]
-    if len(set(ids))!=60 or len(ids)!=60:raise ValueError("Incomplete Pika manifest")
+    if len(set(ids))!=93 or len(ids)!=93:raise ValueError("Incomplete Pika manifest")
     specs=json.loads((HERE/'pika'/'verification.json').read_text('utf8'))
-    if set(specs)!=set(ids) or len(set(m['output'] for m in specs.values()))!=60 or len(set(m['source'] for m in specs.values()))!=60:
+    if set(specs)!=set(ids) or len(set(m['output'] for m in specs.values()))!=93 or len(set(m['source'] for m in specs.values()))!=93:
         raise ValueError('Missing or repeated Pika motion')
-    if sum(v['resolution']==[704,832] for v in specs.values())!=60:raise ValueError('Unexpected HD set')
+    if sum(v['resolution']==[704,832] for v in specs.values())!=93:raise ValueError('Unexpected HD set')
     unpack_assets(build, 'pika', specs, helper/'pika')
     for key in ids:
         asset=helper/'pika'/(key+'.webm')
@@ -110,9 +138,9 @@ def stage(build):
     dragon=HERE/'dragon'
     catalog=json.loads((dragon/'actions.json').read_text('utf8'))
     meta=json.loads((dragon/'verification.json').read_text('utf8'))
-    if len(catalog)!=60 or len({a[1] for a in catalog})!=60 or set(meta)!={a[1] for a in catalog}:
+    if len(catalog)!=90 or len({a[1] for a in catalog})!=90 or set(meta)!={a[1] for a in catalog}:
         raise ValueError('Incomplete GPT dragon manifest')
-    if any(len({v[k] for v in meta.values()})!=60 for k in ('source','output')):
+    if any(len({v[k] for v in meta.values()})!=90 for k in ('source','output')):
         raise ValueError('Duplicate dragon footage')
     unpack_assets(build, 'dragon', meta, helper/'dragon')
     for key,spec in meta.items():
@@ -122,6 +150,8 @@ def stage(build):
             raise ValueError('Unexpected GPT dragon take: '+key)
     with (helper/'motion.js').open('a',encoding='utf8') as f:
         f.write('\n;window.dragonCatalog='+json.dumps([a[:3] for a in catalog])+';\n')
+        cues = dict(dragon=handoff_frames(meta), pika=handoff_frames(specs))
+        f.write('\n;window.petHandoffs='+json.dumps(cues)+';\n')
     patch(helper/'index.html',('</head>','<link rel="stylesheet" href="./threads.css">\n    <link rel="stylesheet" href="./status.css">\n  </head>'),
         ('<script src="./renderer.js"></script>','<script src="./motion.js"></script>\n    <script src="./status.js"></script>\n    <script src="./threads.js"></script>\n    <script src="./renderer.js"></script>'))
     patch(helper/'index.html',('transition: opacity 0.18s ease;', 'transition: none;'))
@@ -284,7 +314,7 @@ def stage(build):
     # Drag release always lands in a relaxed pose. Activity resumes after it.
     patch(helper/'sprite'/'input.js',("""      if (!this.sleeping && !this.resumeWorkStatusAnim()) {
         if (this.animations.idle.length) this.playOnce(S.pick(this.animations.idle, this.anim));
-      }""","""      if (!this.sleeping) this.playOnce(window.petMotion.breath(this));"""))
+      }""","""      if (!this.sleeping) this.playOnce(window.petMotion.settle(this));"""))
     # One-shot work clips already advance on ended. Never reassign the
     # visible video's ended handler while another action is loading.
     events=helper/'events.js'
@@ -315,7 +345,7 @@ def pack(build,folder,out):
             if file.is_file():
                 direct=file.suffix.lower() in ('.webm','.png','.jpg','.zip')
                 z.write(file,file.relative_to(folder),compress_type=zipfile.ZIP_STORED if direct else zipfile.ZIP_DEFLATED)
-    stamp='1.8.0-'+digest(payload)[:14]
+    stamp='1.9.0-'+digest(payload)[:14]
     icon=HERE/'whale.ico'
     cs=build/'Launcher.cs'
     cs.write_text((HERE/'Launcher.cs').read_text('utf-8').replace('BUILD_ID',stamp),encoding='utf-8-sig')

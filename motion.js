@@ -68,6 +68,9 @@
     p.sleeping=false;p.sleepSet=null;p.sleepPhase=null
     const {animations,assetBase}=p.cpOriginal
     p.cpPack=pack
+    // Built-in catalogs append new clips after the original sixty. A new
+    // character selection starts fresh without losing old clips on refill.
+    p.cpNewMoves=(pika||dragon)?new Set(catalog.slice(60).map(row=>row[1])):null
     const g=pack?.groups||((dragon||pika)?pikaGroups(catalog):null)
     p.cpGroups=g
     if(g){
@@ -93,6 +96,7 @@
   }
   function draw(p,key,pool,preferred,random=Math.random){
     const bags=p.cpBags??={}
+    const fresh=p.cpNewMoves?.size&&!bags[key]
     let bag=bags[key]
     if(!bag?.length){
       bag=bags[key]=[...pool]
@@ -101,10 +105,18 @@
         ;[bag[i],bag[j]]=[bag[j],bag[i]]
       }
     }
+    if(fresh&&!preferred)preferred=bag.find(n=>p.cpNewMoves.has(n))
     const recent=p.cpRecent||[]
     const ok=n=>n!==p.anim&&!recent.includes(n)
     let i=preferred&&ok(preferred)?bag.indexOf(preferred):-1
     if(i<0)i=bag.findIndex(ok)
+    if(i<0&&key==='landing'){
+      let oldest=Infinity
+      for(let j=0;j<bag.length;j++){
+        const when=recent.lastIndexOf(bag[j])
+        if(bag[j]!==p.anim&&when<oldest){oldest=when;i=j}
+      }
+    }
     if(i<0)i=bag.findIndex(n=>n!==p.anim)
     const next=bag.splice(Math.max(i,0),1)[0]
     p.cpRecent=[...recent,next].slice(-6)
@@ -147,7 +159,7 @@
     const gen=p.gen
     queueMicrotask(()=>{
       if(p.gen!==gen||p.cpWalking||!(p.cpGroups?.travel||travel).includes(p.anim)||p.ac.signal.aborted||p.sleeping||p.frozen)return
-      p.playOnce(breath(p))
+      p.playOnce(settle(p))
     })
   }
   function pauseWalk(p){
@@ -205,6 +217,21 @@
   function breath(p){
     return p.cpPack?p.cpGroups.idle[0]:p.cpGroups?'breathe':'待机呼吸休闲'
   }
+  const landings={
+    dragon:['breathe','tuck','skipbeat','shysmile'],
+    pika:['breathe','tiptoe','pendulum','hoodstrings']
+  }
+  function landingPool(p){
+    const pool=landings[p.cpRole]
+    return !p.cpPack&&pool?.every(name=>p.cpGroups?.idle.includes(name))?pool:null
+  }
+  function isLanding(p,name){
+    return landingPool(p)?.includes(name)??(name===breath(p))
+  }
+  function settle(p){
+    const pool=landingPool(p)
+    return pool?draw(p,'landing',pool):breath(p)
+  }
   function softPool(p){
     if(p.cpPack)return p.cpGroups.idle
     if(p.cpDragon)return ['look','hair','tail','yawn']
@@ -212,7 +239,7 @@
     return ['碎碎念-发呆碎碎念','摇扇纳凉','悠闲哼歌','哈欠连天']
   }
   function isQuiet(p,key){
-    return key===breath(p)||softPool(p).includes(key)
+    return isLanding(p,key)||softPool(p).includes(key)
   }
   function active(p){
     return p.workState && !['success','error'].includes(p.workState) ? p.workState : null
@@ -231,18 +258,20 @@
     else if(!prev||!isQuiet(p,prev))kind='breath'
     else if(mayWalk(p,now)&&p.animations.moves.actions.length)kind='walk'
     else if(state)kind='work'
-    else if(prev===rest && (p.cpExtras||0)%3!==2)kind='soft'
+    else if(isLanding(p,prev) && (p.cpExtras||0)%3!==2)kind='soft'
     else kind='idle'
-    const token=[p.gen,p.cpRole,kind,state].join('/')
+    // A work update should not invalidate a predecoded idle bridge.
+    const token=[p.gen,p.cpRole,kind,kind==='work'?state:''].join('/')
     if(p.cpPlan?.token===token)return p.cpPlan
     const draft={
       anim:prev,cpRecent:p.cpRecent,cpGroups:p.cpGroups,
+      cpRole:p.cpRole,cpPack:p.cpPack,cpNewMoves:p.cpNewMoves,
       cpBags:Object.fromEntries(Object.entries(p.cpBags||{}).map(([key,v])=>[key,[...v]]))
     }
     let name
     if(kind==='loop')name=p.sleepSet.loop
     else if(kind==='nap')name=p.cpSleep[0]
-    else if(kind==='breath')name=rest
+    else if(kind==='breath')name=prev?settle(draft):rest
     else if(kind==='walk')name=draw(draft,'walk',p.animations.moves.actions.map(a=>a.name))
     else if(kind==='work'){
       const slot=p.cpGroups?null:p.animations.events?.workStatus?.[S.WORK_STATUS_INDEX[state]]
@@ -276,7 +305,7 @@
     if(kind==='walk'&&!walk(p,now,name)){
       // No viable destination after a display change. Keep the bag intact.
       p.cpNextWalk=now+20000
-      p.playOnce(breath(p))
+      p.playOnce(settle(p))
       return
     }
     p.cpRecent=draft.cpRecent;p.cpBags=draft.cpBags
@@ -286,7 +315,7 @@
     p.playOnce(name)
   }
 
-  const api={plan,breath,isQuiet,pikaMove,recovering,touchDown,pikaGroups,setCharacter,groups,draw,choose,routine,idle,wake,setRoaming,park,pauseWalk,destination,mayWalk,withWalks,blocked}
+  const api={plan,breath,isLanding,settle,isQuiet,pikaMove,recovering,touchDown,pikaGroups,setCharacter,groups,draw,choose,routine,idle,wake,setRoaming,park,pauseWalk,destination,mayWalk,withWalks,blocked}
   if(typeof window==='object')window.petMotion=api
   else module.exports=api
 })()

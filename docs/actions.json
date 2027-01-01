@@ -239,6 +239,126 @@
     "dizzy": [
       "碰撞晕眩",
       "Dizzy spell"
+    ],
+    "drum": [
+      "奋力敲太鼓",
+      "Drum solo"
+    ],
+    "tuck": [
+      "拢袖探头",
+      "Peek from behind sleeves"
+    ],
+    "dough": [
+      "揉面团",
+      "Stretch the dough"
+    ],
+    "skipbeat": [
+      "踮脚拍翼",
+      "Tiptoe wingbeats"
+    ],
+    "shysmile": [
+      "藏袖偷笑",
+      "A bashful giggle"
+    ],
+    "hatch": [
+      "龙蛋破壳",
+      "A dragon hatches"
+    ],
+    "lemon": [
+      "柠檬酸到打颤",
+      "Sour lemon"
+    ],
+    "yo": [
+      "悠悠球弹跳",
+      "Yo-yo bounce"
+    ],
+    "acorn": [
+      "松鼠抢橡果",
+      "Squirrel and acorn"
+    ],
+    "sail": [
+      "纸船乘风",
+      "Sail a paper boat"
+    ],
+    "skate": [
+      "滑板找平衡",
+      "Skateboard balance"
+    ],
+    "scarflet": [
+      "斗篷蒙住眼",
+      "Tangled in a cape"
+    ],
+    "compass": [
+      "罗盘找方向",
+      "Check the compass"
+    ],
+    "tangram": [
+      "拼出正方形",
+      "Fit the puzzle"
+    ],
+    "crystal": [
+      "水晶球占卜",
+      "Crystal ball"
+    ],
+    "blocks": [
+      "搭积木塔",
+      "Stack blocks"
+    ],
+    "forge": [
+      "锻造金冠",
+      "Forge a crown"
+    ],
+    "sweepink": [
+      "挥笔画月牙",
+      "Paint a crescent"
+    ],
+    "loom": [
+      "拉线织围巾",
+      "Knit a scarf"
+    ],
+    "seal": [
+      "火漆封信",
+      "Wax seal"
+    ],
+    "bundle": [
+      "扎好卷轴",
+      "Tie a scroll"
+    ],
+    "knocker": [
+      "敲响小铜锣",
+      "Ring the gong"
+    ],
+    "flag": [
+      "挥小旗招手",
+      "Wave a pennant"
+    ],
+    "medal": [
+      "咬金牌庆祝",
+      "Bite the gold medal"
+    ],
+    "bouquet": [
+      "接住彩花",
+      "Catch a bouquet"
+    ],
+    "smoke": [
+      "喷火呛到",
+      "A smoky hiccup"
+    ],
+    "umbrella": [
+      "小伞遇强风",
+      "Gust of wind"
+    ],
+    "boop": [
+      "伸手点鼻尖",
+      "Boop"
+    ],
+    "peekwing": [
+      "龙翼躲猫猫",
+      "Wing peekaboo"
+    ],
+    "bunny": [
+      "白兔贴贴",
+      "Bunny snuggle"
     ]
   },
   "whale": {
@@ -943,6 +1063,138 @@
     "bunny": [
       "帽子变兔子",
       "Hat trick"
+    ],
+    "rebound": [
+      "救回弹力球",
+      "Catch the ball"
+    ],
+    "tiptoe": [
+      "踮脚探头",
+      "Curious tiptoes"
+    ],
+    "hammer": [
+      "弹簧锤敲钉",
+      "Spring hammer"
+    ],
+    "pendulum": [
+      "背手小摆步",
+      "Sway and smile"
+    ],
+    "hoodstrings": [
+      "轻拉帽绳",
+      "Tug the drawstrings"
+    ],
+    "raincoat": [
+      "顶风撑小伞",
+      "Windy umbrella"
+    ],
+    "shuttle": [
+      "跳起打羽球",
+      "Badminton jump"
+    ],
+    "scarf": [
+      "系上长围巾",
+      "Wrap up warm"
+    ],
+    "bento": [
+      "辣到扇风",
+      "Too spicy"
+    ],
+    "chick": [
+      "小鸡蹭脸",
+      "Chick snuggle"
+    ],
+    "skipping": [
+      "跳绳双连跳",
+      "Jump rope"
+    ],
+    "sneeze": [
+      "羽毛挠鼻尖",
+      "Feather sneeze"
+    ],
+    "broom": [
+      "扫帚追灰团",
+      "Sweep the dust"
+    ],
+    "puzzle": [
+      "拼图试错",
+      "Puzzle pieces"
+    ],
+    "periscope": [
+      "单筒望远镜",
+      "Spyglass"
+    ],
+    "scales": [
+      "左右权衡",
+      "Weigh the options"
+    ],
+    "map": [
+      "地图拿反了",
+      "Upside-down map"
+    ],
+    "jackbox": [
+      "摇出小黄鸭",
+      "Duck in a box"
+    ],
+    "chef": [
+      "平底锅翻饼",
+      "Pancake flip"
+    ],
+    "stir": [
+      "卖力打蛋",
+      "Whisk eggs"
+    ],
+    "polish": [
+      "擦亮小星星",
+      "Polish a star"
+    ],
+    "parcel": [
+      "打包系蝴蝶结",
+      "Tie a bow"
+    ],
+    "mailbox": [
+      "送出爱心信",
+      "Love letter"
+    ],
+    "piled": [
+      "稳住一摞书",
+      "Balance the books"
+    ],
+    "knock": [
+      "敲门探听",
+      "Knock and listen"
+    ],
+    "ringbell": [
+      "举铃提醒",
+      "Ring a bell"
+    ],
+    "trophy": [
+      "捧杯欢跃",
+      "Trophy jump"
+    ],
+    "pompom": [
+      "双花球欢呼",
+      "Pom-pom cheer"
+    ],
+    "toast": [
+      "面包烤糊了",
+      "Burnt toast"
+    ],
+    "tape": [
+      "卷尺突然回弹",
+      "Tape recoil"
+    ],
+    "peekaboo": [
+      "捂脸做鬼脸",
+      "Peekaboo"
+    ],
+    "highfive": [
+      "隔屏击掌",
+      "High five"
+    ],
+    "puppet": [
+      "小狐狸蹭脸",
+      "Fox snuggle"
     ]
   }
 }

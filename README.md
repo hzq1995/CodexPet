@@ -1,29 +1,31 @@
 # CodexPet
 
 <p align="center">
-  <a href="build.py"><img alt="版本 v1.8.0" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.8.0-1686ca?style=flat"></a>
+  <a href="build.py"><img alt="版本 v1.9.0" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.9.0-1686ca?style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/releases"><img alt="资源下载" src="https://img.shields.io/github/downloads/hzq1995/CodexPet/total?label=%E8%B5%84%E6%BA%90%E4%B8%8B%E8%BD%BD&amp;color=7656c9&amp;style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/hzq1995/CodexPet?label=Stars&amp;color=da8d12&amp;logo=github&amp;logoColor=white"></a>
   <a href="https://github.com/hzq1995/CodexPet/issues"><img alt="问题" src="https://img.shields.io/github/issues/hzq1995/CodexPet?label=%E9%97%AE%E9%A2%98&amp;color=339765"></a>
   <a href="LICENSE"><img alt="代码许可 MIT" src="https://img.shields.io/badge/%E4%BB%A3%E7%A0%81%E8%AE%B8%E5%8F%AF-MIT-e57532?style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/actions/workflows/windows.yml"><img alt="Windows CI" src="https://github.com/hzq1995/CodexPet/actions/workflows/windows.yml/badge.svg"></a>
   <br>
-  <a href="https://github.com/hzq1995/CodexPet"><img alt="仓库大小 28 MiB" src="https://img.shields.io/badge/%E4%BB%93%E5%BA%93%E5%A4%A7%E5%B0%8F-28%20MiB-147ec2?style=flat"></a>
+  <a href="https://github.com/hzq1995/CodexPet"><img alt="仓库大小" src="https://img.shields.io/github/repo-size/hzq1995/CodexPet?label=%E4%BB%93%E5%BA%93%E5%A4%A7%E5%B0%8F&amp;color=147ec2&amp;style=flat"></a>
   <img alt="平台 Windows x64" src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%20x64-6e44c8?style=flat">
   <a href="docs/usage.md"><img alt="会话 Local + SSH" src="https://img.shields.io/badge/%E4%BC%9A%E8%AF%9D-Local%20%2B%20SSH-018e9f?style=flat"></a>
   <a href="#dragon"><img alt="角色 3" src="https://img.shields.io/badge/%E8%A7%92%E8%89%B2-3-d44e90?style=flat"></a>
-  <a href="#dragon"><img alt="动画 235" src="https://img.shields.io/badge/%E5%8A%A8%E7%94%BB-235-c73c73?style=flat"></a>
+  <a href="#dragon"><img alt="动画 298" src="https://img.shields.io/badge/%E5%8A%A8%E7%94%BB-298-c73c73?style=flat"></a>
 </p>
 
 **简体中文** · [English](README.en.md)
 
 **在 Windows 桌面上看 Codex 进度。** 本地与 SSH 任务共用一个气泡，需要确认时点标题，直接回到对应的对话。
 
-[AI 一句话安装](#install) · [添加外部角色](docs/PET_PACK.md) · [235 段动作](#gallery) · [从源码构建](#build)
+[AI 一句话安装](#install) · [添加外部角色](docs/PET_PACK.md) · [298 段动作](#gallery) · [从源码构建](#build)
 
-| [GPT 白龙娘](#dragon) · 60 | [DeepSeek 大肥鱼](#whale) · 115 | [Pika](#pika) · 60 |
+| [GPT 白龙娘](#dragon) · 90 | [DeepSeek 大肥鱼](#whale) · 115 | [Pika](#pika) · 93 |
 | :---: | :---: | :---: |
 | [![展翼庆祝](previews/dragon/cheer.webp)](previews/dragon/cheer.webp) | [![点击回应-元气挥手](previews/whale/点击回应-元气挥手.webp)](https://github.com/PC2005-cloud/dsh-pet/blob/v0.4.15/dsh-pet/assets/webm/点击回应-元气挥手.webm) | [![招牌手势](previews/pika/salute.webp)](previews/pika/salute.webp) |
+
+**1.9.0 更新** · [白龙娘新增 30 段](#dragon-new)，[Pika 新增 33 段](#pika-new)。两个角色都能轮换 4 个过渡待机，动作收尾时会提前准备下一段。
 
 <a id="install"></a>
 
@@ -45,9 +47,9 @@
 
 | 角色 | 动作 | 特色 |
 |---|---:|---|
-| GPT 白龙娘 | 60 | 展翼伸懒腰、核对卷轴、调配药剂 |
+| GPT 白龙娘 | 90 | 展翼伸懒腰、核对卷轴、调配药剂 |
 | DeepSeek 大肥鱼 | 115 | 女仆舞、节日美食、鲸尾拍地 |
-| Pika | 60 | 推回力车、放纸飞机、调试机器人 |
+| Pika | 93 | 推回力车、放纸飞机、调试机器人 |
 
 ## 开始使用
 
@@ -78,7 +80,7 @@ node --test monitor.test.cjs packs.test.cjs
 python -X utf8 build.py
 ```
 
-构建脚本校验 dsh-pet 0.4.15 和 Electron 45.2.3 的下载摘要，生成未签名的单文件程序。构建时自动获取并校验原片（约 537 MB）。离线构建可将两个角色包放入 `build/`，大肥鱼随上游包加载。
+构建脚本校验 dsh-pet 0.4.15 和 Electron 45.2.3 的下载摘要，生成未签名的单文件程序。构建会自动下载并校验两套基础包和 1.9.0 的新增动作。离线构建可将 dragon.zip、pika.zip、dragon-1.9.0.zip 和 pika-1.9.0.zip 放入 `build/`，大肥鱼随上游包加载。
 
 构建会逐段校验原片。如需在测试中复核，可将环境变量 `PET_HELPER` 指向构建脚本打印的暂存目录下的 `resources/app/runtime/electron-helper` 再运行测试。
 
@@ -90,9 +92,9 @@ python -X utf8 build.py
 
 <a id="dragon"></a>
 
-## GPT 白龙娘 · 60
+## GPT 白龙娘 · 90
 
-[下载原片](https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/dragon.zip)
+[基础包 01–60](https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/dragon.zip) · [新增动作 61–90](https://github.com/hzq1995/CodexPet/releases/download/assets-1.9.0/dragon-1.9.0.zip)
 
 <details>
 <summary>01–12　轻扇龙翼  →  小跑</summary>
@@ -196,6 +198,65 @@ python -X utf8 build.py
 | 58 · 双手比心 | 59 · 眨眼敬礼 | 60 · 碰撞晕眩 |
 | :---: | :---: | :---: |
 | [![双手比心](previews/dragon/heart.webp)](previews/dragon/heart.webp) | [![眨眼敬礼](previews/dragon/wink.webp)](previews/dragon/wink.webp) | [![碰撞晕眩](previews/dragon/dizzy.webp)](previews/dragon/dizzy.webp) |
+
+</details>
+
+<a id="dragon-new"></a>
+
+<details>
+<summary>61–72　奋力敲太鼓  →  斗篷蒙住眼</summary>
+
+| 61 · 奋力敲太鼓 | 62 · 拢袖探头 | 63 · 揉面团 |
+| :---: | :---: | :---: |
+| [![奋力敲太鼓](previews/dragon/drum.webp)](previews/dragon/drum.webp) | [![拢袖探头](previews/dragon/tuck.webp)](previews/dragon/tuck.webp) | [![揉面团](previews/dragon/dough.webp)](previews/dragon/dough.webp) |
+
+| 64 · 踮脚拍翼 | 65 · 藏袖偷笑 | 66 · 龙蛋破壳 |
+| :---: | :---: | :---: |
+| [![踮脚拍翼](previews/dragon/skipbeat.webp)](previews/dragon/skipbeat.webp) | [![藏袖偷笑](previews/dragon/shysmile.webp)](previews/dragon/shysmile.webp) | [![龙蛋破壳](previews/dragon/hatch.webp)](previews/dragon/hatch.webp) |
+
+| 67 · 柠檬酸到打颤 | 68 · 悠悠球弹跳 | 69 · 松鼠抢橡果 |
+| :---: | :---: | :---: |
+| [![柠檬酸到打颤](previews/dragon/lemon.webp)](previews/dragon/lemon.webp) | [![悠悠球弹跳](previews/dragon/yo.webp)](previews/dragon/yo.webp) | [![松鼠抢橡果](previews/dragon/acorn.webp)](previews/dragon/acorn.webp) |
+
+| 70 · 纸船乘风 | 71 · 滑板找平衡 | 72 · 斗篷蒙住眼 |
+| :---: | :---: | :---: |
+| [![纸船乘风](previews/dragon/sail.webp)](previews/dragon/sail.webp) | [![滑板找平衡](previews/dragon/skate.webp)](previews/dragon/skate.webp) | [![斗篷蒙住眼](previews/dragon/scarflet.webp)](previews/dragon/scarflet.webp) |
+
+</details>
+
+
+<details>
+<summary>73–84　罗盘找方向  →  咬金牌庆祝</summary>
+
+| 73 · 罗盘找方向 | 74 · 拼出正方形 | 75 · 水晶球占卜 |
+| :---: | :---: | :---: |
+| [![罗盘找方向](previews/dragon/compass.webp)](previews/dragon/compass.webp) | [![拼出正方形](previews/dragon/tangram.webp)](previews/dragon/tangram.webp) | [![水晶球占卜](previews/dragon/crystal.webp)](previews/dragon/crystal.webp) |
+
+| 76 · 搭积木塔 | 77 · 锻造金冠 | 78 · 挥笔画月牙 |
+| :---: | :---: | :---: |
+| [![搭积木塔](previews/dragon/blocks.webp)](previews/dragon/blocks.webp) | [![锻造金冠](previews/dragon/forge.webp)](previews/dragon/forge.webp) | [![挥笔画月牙](previews/dragon/sweepink.webp)](previews/dragon/sweepink.webp) |
+
+| 79 · 拉线织围巾 | 80 · 火漆封信 | 81 · 扎好卷轴 |
+| :---: | :---: | :---: |
+| [![拉线织围巾](previews/dragon/loom.webp)](previews/dragon/loom.webp) | [![火漆封信](previews/dragon/seal.webp)](previews/dragon/seal.webp) | [![扎好卷轴](previews/dragon/bundle.webp)](previews/dragon/bundle.webp) |
+
+| 82 · 敲响小铜锣 | 83 · 挥小旗招手 | 84 · 咬金牌庆祝 |
+| :---: | :---: | :---: |
+| [![敲响小铜锣](previews/dragon/knocker.webp)](previews/dragon/knocker.webp) | [![挥小旗招手](previews/dragon/flag.webp)](previews/dragon/flag.webp) | [![咬金牌庆祝](previews/dragon/medal.webp)](previews/dragon/medal.webp) |
+
+</details>
+
+
+<details>
+<summary>85–90　接住彩花  →  白兔贴贴</summary>
+
+| 85 · 接住彩花 | 86 · 喷火呛到 | 87 · 小伞遇强风 |
+| :---: | :---: | :---: |
+| [![接住彩花](previews/dragon/bouquet.webp)](previews/dragon/bouquet.webp) | [![喷火呛到](previews/dragon/smoke.webp)](previews/dragon/smoke.webp) | [![小伞遇强风](previews/dragon/umbrella.webp)](previews/dragon/umbrella.webp) |
+
+| 88 · 伸手点鼻尖 | 89 · 龙翼躲猫猫 | 90 · 白兔贴贴 |
+| :---: | :---: | :---: |
+| [![伸手点鼻尖](previews/dragon/boop.webp)](previews/dragon/boop.webp) | [![龙翼躲猫猫](previews/dragon/peekwing.webp)](previews/dragon/peekwing.webp) | [![白兔贴贴](previews/dragon/bunny.webp)](previews/dragon/bunny.webp) |
 
 </details>
 
@@ -413,9 +474,9 @@ python -X utf8 build.py
 
 <a id="pika"></a>
 
-## Pika · 60
+## Pika · 93
 
-[下载原片](https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/pika.zip)
+[基础包 01–60](https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/pika.zip) · [新增动作 61–93](https://github.com/hzq1995/CodexPet/releases/download/assets-1.9.0/pika-1.9.0.zip)
 
 <details>
 <summary>01–12　轻轻呼吸  →  专注敲键盘</summary>
@@ -519,6 +580,69 @@ python -X utf8 build.py
 | 58 · 放纸飞机 | 59 · 接住爱心 | 60 · 帽子变兔子 |
 | :---: | :---: | :---: |
 | [![放纸飞机](previews/pika/plane.webp)](previews/pika/plane.webp) | [![接住爱心](previews/pika/heart.webp)](previews/pika/heart.webp) | [![帽子变兔子](previews/pika/bunny.webp)](previews/pika/bunny.webp) |
+
+</details>
+
+<a id="pika-new"></a>
+
+<details>
+<summary>61–72　救回弹力球  →  羽毛挠鼻尖</summary>
+
+| 61 · 救回弹力球 | 62 · 踮脚探头 | 63 · 弹簧锤敲钉 |
+| :---: | :---: | :---: |
+| [![救回弹力球](previews/pika/rebound.webp)](previews/pika/rebound.webp) | [![踮脚探头](previews/pika/tiptoe.webp)](previews/pika/tiptoe.webp) | [![弹簧锤敲钉](previews/pika/hammer.webp)](previews/pika/hammer.webp) |
+
+| 64 · 背手小摆步 | 65 · 轻拉帽绳 | 66 · 顶风撑小伞 |
+| :---: | :---: | :---: |
+| [![背手小摆步](previews/pika/pendulum.webp)](previews/pika/pendulum.webp) | [![轻拉帽绳](previews/pika/hoodstrings.webp)](previews/pika/hoodstrings.webp) | [![顶风撑小伞](previews/pika/raincoat.webp)](previews/pika/raincoat.webp) |
+
+| 67 · 跳起打羽球 | 68 · 系上长围巾 | 69 · 辣到扇风 |
+| :---: | :---: | :---: |
+| [![跳起打羽球](previews/pika/shuttle.webp)](previews/pika/shuttle.webp) | [![系上长围巾](previews/pika/scarf.webp)](previews/pika/scarf.webp) | [![辣到扇风](previews/pika/bento.webp)](previews/pika/bento.webp) |
+
+| 70 · 小鸡蹭脸 | 71 · 跳绳双连跳 | 72 · 羽毛挠鼻尖 |
+| :---: | :---: | :---: |
+| [![小鸡蹭脸](previews/pika/chick.webp)](previews/pika/chick.webp) | [![跳绳双连跳](previews/pika/skipping.webp)](previews/pika/skipping.webp) | [![羽毛挠鼻尖](previews/pika/sneeze.webp)](previews/pika/sneeze.webp) |
+
+</details>
+
+
+<details>
+<summary>73–84　扫帚追灰团  →  稳住一摞书</summary>
+
+| 73 · 扫帚追灰团 | 74 · 拼图试错 | 75 · 单筒望远镜 |
+| :---: | :---: | :---: |
+| [![扫帚追灰团](previews/pika/broom.webp)](previews/pika/broom.webp) | [![拼图试错](previews/pika/puzzle.webp)](previews/pika/puzzle.webp) | [![单筒望远镜](previews/pika/periscope.webp)](previews/pika/periscope.webp) |
+
+| 76 · 左右权衡 | 77 · 地图拿反了 | 78 · 摇出小黄鸭 |
+| :---: | :---: | :---: |
+| [![左右权衡](previews/pika/scales.webp)](previews/pika/scales.webp) | [![地图拿反了](previews/pika/map.webp)](previews/pika/map.webp) | [![摇出小黄鸭](previews/pika/jackbox.webp)](previews/pika/jackbox.webp) |
+
+| 79 · 平底锅翻饼 | 80 · 卖力打蛋 | 81 · 擦亮小星星 |
+| :---: | :---: | :---: |
+| [![平底锅翻饼](previews/pika/chef.webp)](previews/pika/chef.webp) | [![卖力打蛋](previews/pika/stir.webp)](previews/pika/stir.webp) | [![擦亮小星星](previews/pika/polish.webp)](previews/pika/polish.webp) |
+
+| 82 · 打包系蝴蝶结 | 83 · 送出爱心信 | 84 · 稳住一摞书 |
+| :---: | :---: | :---: |
+| [![打包系蝴蝶结](previews/pika/parcel.webp)](previews/pika/parcel.webp) | [![送出爱心信](previews/pika/mailbox.webp)](previews/pika/mailbox.webp) | [![稳住一摞书](previews/pika/piled.webp)](previews/pika/piled.webp) |
+
+</details>
+
+
+<details>
+<summary>85–93　敲门探听  →  小狐狸蹭脸</summary>
+
+| 85 · 敲门探听 | 86 · 举铃提醒 | 87 · 捧杯欢跃 |
+| :---: | :---: | :---: |
+| [![敲门探听](previews/pika/knock.webp)](previews/pika/knock.webp) | [![举铃提醒](previews/pika/ringbell.webp)](previews/pika/ringbell.webp) | [![捧杯欢跃](previews/pika/trophy.webp)](previews/pika/trophy.webp) |
+
+| 88 · 双花球欢呼 | 89 · 面包烤糊了 | 90 · 卷尺突然回弹 |
+| :---: | :---: | :---: |
+| [![双花球欢呼](previews/pika/pompom.webp)](previews/pika/pompom.webp) | [![面包烤糊了](previews/pika/toast.webp)](previews/pika/toast.webp) | [![卷尺突然回弹](previews/pika/tape.webp)](previews/pika/tape.webp) |
+
+| 91 · 捂脸做鬼脸 | 92 · 隔屏击掌 | 93 · 小狐狸蹭脸 |
+| :---: | :---: | :---: |
+| [![捂脸做鬼脸](previews/pika/peekaboo.webp)](previews/pika/peekaboo.webp) | [![隔屏击掌](previews/pika/highfive.webp)](previews/pika/highfive.webp) | [![小狐狸蹭脸](previews/pika/puppet.webp)](previews/pika/puppet.webp) |
 
 </details>
 

@@ -30,6 +30,8 @@ jobs:
           path: |
             build/dragon.zip
             build/pika.zip
+            build/dragon-1.9.0.zip
+            build/pika-1.9.0.zip
             build/electron-v45.2.3-win32-x64.zip
             build/dsh-pet.tgz
           key: windows-inputs-${{ hashFiles('build.py') }}

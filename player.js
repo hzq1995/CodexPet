@@ -7,12 +7,22 @@ Object.assign(PetSprite.prototype, {
   preloadNext(front) {
     if (this.pending || this.ac.signal.aborted || this.frozen || this.dragState.active ||
         front !== this.tiltTarget() || front.loop || front.paused || !Number.isFinite(front.duration)) return
-    const left = front.duration - front.currentTime
-    if (left > 1.6 || left <= 0) return
+    // A clip can end on a long static pose. Keep playing until the next
+    // first frame has actually decoded, even when past a measured cue.
+    const left = Math.max(0, (front.cpEndpoint || front.duration) - front.currentTime)
+    if (left > (this.cpDragon || this.cpPika ? 2.4 : 1.6)) return
     const planned = window.petMotion.plan(this, Date.now() + left * 1000)
     const el = this.front === 0 ? this.videoB : this.videoA
     const src = this.clipSource(planned.name)
-    if (el.cpWarm === src) return
+    if (el.cpWarm === src) {
+      if (front.cpEndpoint && left === 0 && !front.ended && !el.error &&
+          el.readyState >= 3 && el.videoWidth && !this.pendingMove && !this.cpWalking &&
+          !this.throwState && !this.sleeping && !this.playback) {
+        front.cpEndpoint = 0
+        this.handleEnded()
+      }
+      return
+    }
     // Decode the first frame only. No background playback and no third video.
     el.onended = el.ontimeupdate = el.onerror = null
     el.autoplay = el.loop = false
@@ -91,6 +101,9 @@ Object.assign(PetSprite.prototype, {
       this.playback = playbackId || null
       this.pending = null
       this.cpShown = next
+      const cut = !this.cpPack && !url && !playbackId && nextOnce &&
+        window.petHandoffs?.[this.cpRole]?.[next]
+      el.cpEndpoint = cut && Math.abs(el.duration - 10.125) < .04 ? cut / 24 : 0
       el.ontimeupdate = () => this.preloadNext(el)
       el.onended = () => {
         if (el !== this.tiltTarget() || this.pending || this.ac.signal.aborted) return
