@@ -1,7 +1,7 @@
 # CodexPet
 
 <p align="center">
-  <a href="build.py"><img alt="版本 v2.0.1" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v2.0.1-1686ca?style=flat"></a>
+  <a href="build.py"><img alt="版本 v2.1.0" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v2.1.0-1686ca?style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/releases"><img alt="资源下载" src="https://img.shields.io/github/downloads/hzq1995/CodexPet/total?label=%E8%B5%84%E6%BA%90%E4%B8%8B%E8%BD%BD&amp;color=7656c9&amp;style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/hzq1995/CodexPet?label=Stars&amp;color=da8d12&amp;logo=github&amp;logoColor=white"></a>
   <a href="https://github.com/hzq1995/CodexPet/issues"><img alt="问题" src="https://img.shields.io/github/issues/hzq1995/CodexPet?label=%E9%97%AE%E9%A2%98&amp;color=339765"></a>
@@ -12,20 +12,20 @@
   <img alt="平台 Windows x64" src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%20x64-6e44c8?style=flat">
   <a href="docs/usage.md"><img alt="会话 Local + SSH" src="https://img.shields.io/badge/%E4%BC%9A%E8%AF%9D-Local%20%2B%20SSH-018e9f?style=flat"></a>
   <a href="#dragon"><img alt="角色 3" src="https://img.shields.io/badge/%E8%A7%92%E8%89%B2-3-d44e90?style=flat"></a>
-  <a href="#dragon"><img alt="动画 355" src="https://img.shields.io/badge/%E5%8A%A8%E7%94%BB-355-c73c73?style=flat"></a>
+  <a href="#dragon"><img alt="动画 364" src="https://img.shields.io/badge/%E5%8A%A8%E7%94%BB-364-c73c73?style=flat"></a>
 </p>
 
 **简体中文** · [English](README.en.md)
 
 **在 Windows 桌面上看 Codex 进度。** 本地与 SSH 任务共用一个气泡，需要确认时点标题，直接回到对应的对话。
 
-[AI 一句话安装](#install) · [添加外部角色](docs/PET_PACK.md) · [355 段动作](#gallery) · [从源码构建](#build)
+[AI 一句话安装](#install) · [添加外部角色](docs/PET_PACK.md) · [364 段动作](#gallery) · [从源码构建](#build)
 
-| [GPT 白龙娘](#dragon) · 120 | [DeepSeek 大肥鱼](#whale) · 115 | [Pika](#pika) · 120 |
+| [GPT 白龙娘](#dragon) · 129 | [DeepSeek 大肥鱼](#whale) · 115 | [Pika](#pika) · 120 |
 | :---: | :---: | :---: |
 | [![展翼庆祝](previews/dragon/cheer.webp)](previews/dragon/cheer.webp) | [![点击回应-元气挥手](previews/whale/点击回应-元气挥手.webp)](https://github.com/PC2005-cloud/dsh-pet/blob/v0.4.15/dsh-pet/assets/webm/点击回应-元气挥手.webm) | [![招牌手势](previews/pika/salute.webp)](previews/pika/salute.webp) |
 
-**2.0.0 更新** · [白龙娘新增 30 段](#dragon-new)，[Pika 新增 27 段](#pika-new)，各有 120 段。白龙娘可以连续播放两到三段轻动作。两位角色切换时都会保留上一帧，等下一段画面就绪。
+**2.1.0 更新** · [白龙娘新增六种长循环与三个一分钟故事](#dragon-long)。她可以拢袖坐着、读书，或在同一台电脑前写上几分钟。等待确认、完成、出错和直接互动仍然优先响应。
 
 <a id="install"></a>
 
@@ -47,7 +47,7 @@
 
 | 角色 | 动作 | 特色 |
 |---|---:|---|
-| GPT 白龙娘 | 120 | 展翼伸懒腰、核对卷轴、调配药剂 |
+| GPT 白龙娘 | 129 | 拢袖陪你、陪你写代码、一句晚安 |
 | DeepSeek 大肥鱼 | 115 | 女仆舞、节日美食、鲸尾拍地 |
 | Pika | 120 | 推回力车、放纸飞机、调试机器人 |
 
@@ -76,11 +76,11 @@ cd CodexPet
 需要 Python 3.10+ 和 .NET Framework 4.x 的 C# 编译器。运行测试另需 Node.js 24+。
 
 ```powershell
-node --test monitor.test.cjs packs.test.cjs
+node --test monitor.test.cjs packs.test.cjs pastimes.test.cjs
 python -X utf8 build.py
 ```
 
-构建脚本校验 dsh-pet 0.4.15 和 Electron 45.2.3 的下载摘要，生成未签名的单文件程序。构建会自动下载并校验两套基础包及 1.9.0、2.0.0 的增量包。离线构建可将 dragon.zip、pika.zip、dragon-1.9.0.zip、pika-1.9.0.zip、dragon-2.0.0.zip 和 pika-2.0.0.zip 放入 `build/`，大肥鱼随上游包加载。
+构建脚本校验 dsh-pet 0.4.15 和 Electron 45.2.3 的下载摘要，生成未签名的单文件程序。构建会自动下载并校验两套基础包及 1.9.0、2.0.0、2.1.0 的增量包。离线构建可将 dragon.zip、pika.zip、dragon-1.9.0.zip、pika-1.9.0.zip、dragon-2.0.0.zip、pika-2.0.0.zip 和 dragon-2.1.0.zip 放入 `build/`，大肥鱼随上游包加载。
 
 构建会逐段校验原片。如需在测试中复核，可将环境变量 `PET_HELPER` 指向构建脚本打印的暂存目录下的 `resources/app/runtime/electron-helper` 再运行测试。
 
@@ -92,9 +92,41 @@ python -X utf8 build.py
 
 <a id="dragon"></a>
 
-## GPT 白龙娘 · 120
+## GPT 白龙娘 · 129
 
 [基础包 01–60](https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/dragon.zip) · [新增动作 61–90](https://github.com/hzq1995/CodexPet/releases/download/assets-1.9.0/dragon-1.9.0.zip) · [新动作 91–120 和 17 段边缘修复](https://github.com/hzq1995/CodexPet/releases/download/assets-2.0.0/dragon-2.0.0.zip)
+
+<a id="dragon-long"></a>
+
+### 长循环与一分钟故事
+
+[下载 46 段透明素材](https://github.com/hzq1995/CodexPet/releases/download/assets-2.1.0/dragon-2.1.0.zip)
+
+六种姿势共用部分进出动作。预览展示每个姿势的两种循环和三篇完整故事。桌宠中，故事结束后还会在最后一个姿势停留。
+
+<details>
+<summary>6 种长循环</summary>
+
+| 121 · 拢袖陪你 | 122 · 借尾巴靠一下 | 123 · 上次读到这儿 |
+| :---: | :---: | :---: |
+| [![拢袖陪你](previews/dragon/long/sit.webp)](previews/dragon/long/sit.webp) | [![借尾巴靠一下](previews/dragon/long/cuddle.webp)](previews/dragon/long/cuddle.webp) | [![上次读到这儿](previews/dragon/long/read.webp)](previews/dragon/long/read.webp) |
+
+| 124 · 下一个词 | 125 · 陪你写代码 | 126 · 等你这一句 |
+| :---: | :---: | :---: |
+| [![下一个词](previews/dragon/long/write.webp)](previews/dragon/long/write.webp) | [![陪你写代码](previews/dragon/long/code.webp)](previews/dragon/long/code.webp) | [![等你这一句](previews/dragon/long/letter.webp)](previews/dragon/long/letter.webp) |
+
+</details>
+
+<details>
+<summary>3 篇故事 · 每篇约一分钟</summary>
+
+| 127 · 一句晚安 | 128 · 找到 Bug 了 | 129 · 下一页，还是海 |
+| :---: | :---: | :---: |
+| [![一句晚安](previews/dragon/long/moon.webp)](previews/dragon/long/moon.webp) | [![找到 Bug 了](previews/dragon/long/ladybug.webp)](previews/dragon/long/ladybug.webp) | [![下一页，还是海](previews/dragon/long/ocean.webp)](previews/dragon/long/ocean.webp) |
+
+</details>
+
+### 原有 120 个动作
 
 <details>
 <summary>01–12　轻扇龙翼  →  小跑</summary>

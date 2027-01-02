@@ -11,7 +11,7 @@ try {
     $app=Join-Path $stage.FullName resources/app
     $env:PET_HELPER=Join-Path $app runtime/electron-helper
     $env:PET_WEBM=Join-Path $app assets/webm
-    node --test monitor.test.cjs packs.test.cjs
+    node --test monitor.test.cjs packs.test.cjs pastimes.test.cjs
     if ($LASTEXITCODE) { throw 'Packaged asset tests failed' }
     $sample=Join-Path $root 'sample'
     New-Item -ItemType Directory -Path $sample|Out-Null

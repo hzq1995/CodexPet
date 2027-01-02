@@ -2,6 +2,7 @@
 // Playback policy only. Whale assets use the upstream catalog. Pika and GPT Dragon use separate asset directories.
 ;(()=>{
   'use strict'
+  const pastimes=typeof module==='object'&&module.exports?require('./pastimes.js'):window.petPastimes
   const busy=['工作状态-思考冒泡','工作状态-忙碌点按','工作状态-清点归档','写代码','轻快记录','原地敲击桌面互动','吃Token',
     '深度思考碎碎念','碎碎念-对屏碎碎念','碎碎念-擦桌碎碎念','原地专心玩魔方','下五子棋','三球抛接','原地重力下蹲压缩',
     '鲸鱼吐泡泡特效','用鲸鱼尾巴拍打地面','照镜子','原地蹲下玩玩具汽车','拆礼物','穿针乞巧','写福字','扑克魔术',
@@ -65,6 +66,9 @@
     clearTimeout(p.cpNap)
     p.cpRole=role;p.cpPika=pika;p.cpDragon=dragon;p.cpLanded=false;p.cpRecent=[];p.cpBags={};p.cpIdlePool=null
     p.cpPlan=null;p.cpShown=null;p.cpQuietRun=0;p.cpLastWalk=false
+    const sequences=!pack&&(pika||dragon)&&window.petLongSets?.[role]
+    p.cpLong=sequences?pastimes.create(sequences):null
+    p.cpLongNext=null
     p.cpExtras=0;p.cpIdleSince=0;p.cpIdleSteps=0
     p.sleeping=false;p.sleepSet=null;p.sleepPhase=null
     const {animations,assetBase}=p.cpOriginal
@@ -124,6 +128,10 @@
     return next
   }
   function choose(p,state,slot,random){
+    if(p.cpLong&&state==='waiting'){
+      p.cpIdleSince=0;p.cpIdleSteps=0
+      return p.cpLong.catalog.poses.letter.in
+    }
     if(p.cpGroups){
       const pool=p.cpGroups[state]||p.cpGroups.working
       p.cpIdleSince=0;p.cpIdleSteps=0
@@ -246,6 +254,7 @@
   }
   // Count visible clips only. Predictions and superseded loads don't consume a rest.
   function shown(p,name){
+    pastimes.shown(p,name)
     const quiet=p.cpDragon&&isQuiet(p,name)
     // The initial breathing clip is started directly, outside the shuffle.
     if(quiet&&p.cpRecent?.at(-1)!==name)p.cpRecent=[...(p.cpRecent||[]),name].slice(-6)
@@ -254,7 +263,7 @@
     p.cpShown=name
   }
   function active(p){
-    return p.workState && !['success','error'].includes(p.workState) ? p.workState : null
+    return p.workState && !['success','error','cancelled'].includes(p.workState) ? p.workState : null
   }
   function shouldNap(p,now){
     return !active(p)&&p.cpIdleSince>0&&now-p.cpIdleSince>=240000&&p.cpIdleSteps>=14&&
@@ -264,8 +273,15 @@
     const state=active(p)
     const rest=breath(p)
     const prev=p.cpShown
-    let kind
+    let kind,long,signature
     if(p.sleeping && p.sleepPhase==='start')kind='loop'
+    else if(p.cpLong){
+      const roam=!!(mayWalk(p,now)&&p.animations.moves.actions.length)
+      signature=[p.gen,p.cpRole,'sequence',state,roam,!!p.deckOpen,!!p.threadBox?.matches(':hover')].join('/')
+      if(p.cpPlan?.token===signature)return p.cpPlan
+      long=pastimes.plan(p,now,roam)
+      kind=long.kind
+    }
     else if(shouldNap(p,now))kind='nap'
     else if(!prev||!isQuiet(p,prev))kind='breath'
     // A long rest can outlast a roaming deadline. Never let consecutive
@@ -276,7 +292,7 @@
     else if(!p.cpDragon && isLanding(p,prev) && (p.cpExtras||0)%3!==2)kind='soft'
     else kind='idle'
     // A work update should not invalidate a predecoded idle bridge.
-    const token=[p.gen,p.cpRole,kind,kind==='work'?state:''].join('/')
+    const token=signature||[p.gen,p.cpRole,kind,kind==='work'?state:''].join('/')
     if(p.cpPlan?.token===token)return p.cpPlan
     const draft={
       anim:prev,cpRecent:p.cpRecent,cpGroups:p.cpGroups,
@@ -284,7 +300,8 @@
       cpBags:Object.fromEntries(Object.entries(p.cpBags||{}).map(([key,v])=>[key,[...v]]))
     }
     let name
-    if(kind==='loop')name=p.sleepSet.loop
+    if(kind==='long')name=long.name
+    else if(kind==='loop')name=p.sleepSet.loop
     else if(kind==='nap')name=p.cpSleep[0]
     else if(kind==='breath')name=prev?settle(draft):rest
     else if(kind==='walk')name=draw(draft,'walk',p.animations.moves.actions.map(a=>a.name))
@@ -295,15 +312,15 @@
     else{
       const pool=p.cpIdlePool??=p.cpGroups?.idle||groups(window.petCatalog).idle
       const lively=pool.filter(n=>!isQuiet(p,n))
-      name=p.cpDragon && (p.cpExtras||0)%8===7?'fall':draw(draft,'idle',lively.length?lively:pool)
+      name=!long && p.cpDragon && (p.cpExtras||0)%8===7?'fall':draw(draft,'idle',lively.length?lively:pool)
     }
-    return p.cpPlan={token,kind,name,draft}
+    return p.cpPlan={token,kind,name,draft,next:long?.next}
   }
   function idle(p){
     if(p.frozen||p.sleeping||p.dragState.active)return
     p.stopMove()
     const now=Date.now()
-    const {kind,name,draft}=plan(p,now)
+    const {kind,name,draft,next}=plan(p,now)
     p.cpPlan=null
     if(active(p)){
       p.cpIdleSince=0;p.cpIdleSteps=0
@@ -317,6 +334,7 @@
       p.cpNap=setTimeout(()=>wake(p),47000)
       return
     }
+    if(next)p.cpLongNext={name,next}
     if(kind==='walk'&&!walk(p,now,name)){
       // No viable destination after a display change. Keep the bag intact.
       p.cpNextWalk=now+20000

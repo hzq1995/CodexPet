@@ -1,4 +1,4 @@
-Codex Pet 2.0.1  |  社区桌宠  |  Windows x64
+Codex Pet 2.1.0  |  社区桌宠  |  Windows x64
 非 OpenAI、DeepSeek 官方产品，无官方关联或背书。
 
 上游项目与主要改动
@@ -10,7 +10,7 @@ https://github.com/PC2005-cloud/dsh-pet/tree/v0.4.15
 
 角色与素材
 GPT 白龙娘参考 @ZipZipPipe 的角色设计制作。https://space.bilibili.com/4168597
-Pika 为独立角色。GPT 白龙娘含 120 段透明动画，Pika 含 120 段。其视频与预览不适用 MIT，不得在美国、欧盟、英国或韩国使用、复制、修改、分发或展示。不得用于训练或改进其他 AI 模型。未授予第三方角色、标识或商标权利。
+Pika 为独立角色。GPT 白龙娘含 120 段原有动画和 46 段长动作素材（六种循环和三个故事），Pika 含 120 段。其视频与预览不适用 MIT，不得在美国、欧盟、英国或韩国使用、复制、修改、分发或展示。不得用于训练或改进其他 AI 模型。未授予第三方角色、标识或商标权利。
 These clips and previews are excluded from MIT. Use, reproduction, modification, distribution and display in the US, EU, UK and South Korea are prohibited. Do not use them to improve other AI models.
 鲸鱼娘的 WebP 预览由原片缩小、降帧并转换格式，沿用 CC BY-NC-SA 4.0。
 社区二创「大肥鱼」（鲸鱼娘）。原型「溟月」出自 @上善无形

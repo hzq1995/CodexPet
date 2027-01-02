@@ -67,7 +67,7 @@ test('both READMEs link all original previews and include the window recording',
   for(const file of ['README.md','README.en.md']){
     const text=fs.readFileSync(path.join(__dirname,file),'utf8')
     const links=new Set(text.match(/previews\/[^)]+?\.webp/g))
-    assert.equal(links.size,355)
+    assert.equal(links.size,364)
     for(const name of links)assert.ok(fs.existsSync(path.join(__dirname,name)),name)
     assert.ok(text.includes('docs/desktop.webp'))
   }

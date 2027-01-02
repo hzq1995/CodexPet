@@ -9,6 +9,6 @@
 
 ## Development
 
-- Run `node --test monitor.test.cjs packs.test.cjs` and `python -X utf8 build.py`. To check the staged clips set PET_HELPER and PET_WEBM as in .github/workflows/windows.yml.
+- Run `node --test monitor.test.cjs packs.test.cjs pastimes.test.cjs` and `python -X utf8 build.py`. To check the staged clips set PET_HELPER and PET_WEBM as in .github/workflows/windows.yml.
 - Edit source patches in build.py and companion files here. Files in build/ are disposable build outputs. Do not commit downloaded archives, local settings, logs or binaries.
 - Keep README.md (default Chinese) and README.en.md in sync. Keep the gallery order GPT White Dragon, DeepSeek Whale, Pika. External packs are data only, see docs/PET_PACK.md.

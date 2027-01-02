@@ -1,0 +1,15 @@
+{
+  "poses": {
+    "sit":    { "names": ["拢袖陪你", "Keeping you company"], "in": "sitdown", "loop": ["nest", "lookup"], "out": "riseup", "seconds": [90,180] },
+    "cuddle": { "names": ["借尾巴靠一下", "A tail for a pillow"], "in": "embrace", "loop": ["snug", "stir"], "out": "releasehug", "seconds": [60,120] },
+    "read":   { "names": ["上次读到这儿", "Where we left off"], "in": "openbook", "loop": ["reread", "bookmarkrest"], "out": "closebook", "seconds": [75,150] },
+    "write":  { "names": ["下一个词", "The next word"], "in": "openquill", "loop": ["quill", "muse"], "out": "closequill", "seconds": [60,120] },
+    "code":   { "names": ["陪你写代码", "Coding together"], "in": "opencode", "loop": ["tinker", "skimcode"], "out": "closecode", "seconds": [90,180] },
+    "letter": { "names": ["等你这一句", "Your call"], "in": "offer", "loop": ["entrust", "patience"], "out": "retract" }
+  },
+  "stories": {
+    "moon": { "names": ["一句晚安", "Just goodnight"], "pose": "front", "scene": ["cloudhello", "longanswer", "fallasleep", "shorten", "moonbreath", "goodnight"], "hold": "cradle", "out": "sendmoon" },
+    "ladybug": { "names": ["找到 Bug 了", "Found the bug"], "pose": "code", "scene": ["skimcode", "inspectcode", "findbug", "bugfinger", "bugnose", "bugpin"], "hold": "bugrest", "out": "hidebug" },
+    "ocean": { "names": ["下一页，还是海", "An ocean on the next page"], "pose": "read", "scene": ["reread", "foldboat", "launchboat", "endofsea", "turnpage", "sailon"], "hold": "boatrest", "out": "unfoldboat" }
+  }
+}

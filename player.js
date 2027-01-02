@@ -116,6 +116,12 @@ Object.assign(PetSprite.prototype, {
       this.stopMove()
       if (playbackId) this.reportPlayback(playbackId, 'failed', reason)
       console.warn('[CodexPet] 素材加载失败 ' + next + ' ' + reason)
+      // A damaged entry clip would otherwise be retried after every breath.
+      // Use the base catalog until the next character selection.
+      if (!url && this.cpLong && (this.cpLongNext?.name === next ||
+          this.cpLong.catalog.poses.letter.in === next)) {
+        this.cpLong = this.cpLongNext = null
+      }
       // Keep the previous picture until the replacement is ready. Never
       // recurse through broken assets if the recovery clip itself is missing.
       if (this.frozen) return

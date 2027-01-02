@@ -5,6 +5,7 @@ Python 3.10+ and .NET Framework 4.x on Windows. No npm install scripts.
 import argparse,base64,hashlib,os,shutil,struct,subprocess,tarfile,tempfile,urllib.request,zipfile,json
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
+VERSION='2.1.0'
 PET_URL="https://registry.npmjs.org/dsh-pet/-/dsh-pet-0.4.15.tgz"
 PET_SHA=base64.b64decode('fHwwA/Kr1yBzuPTw+hDkWgO3VPBElDeYUWwQqIWUMjsG/EfAiCA91uWMPnY1RaK02s0xDwIP7JdFvZt/xfF5pw==').hex()
 EL_NAME='electron-v45.2.3-win32-x64.zip'
@@ -38,6 +39,42 @@ UPDATES = {
     "pika": "c9050d00391dfb02289c7dede2a4a1f2671c7e00e24ebfa4c148ea8f8ad1b0f9"
 }
 UPDATE_URL = "https://github.com/hzq1995/CodexPet/releases/download/assets-2.0.0/"
+
+PASTIMES = {
+    'dragon': ('2.1.0', '646bc945f3e0d42e3d37be38a6ea722500aab1febd9b90dd75c47a6a38ec8024'),
+}
+
+def stage_pastimes(build, helper, role, version, checksum):
+    # Sequence pieces are private to the scheduler. Never put them in a
+    # random-action bag: the beginning and end of each have different poses.
+    sets = json.loads((HERE / role / 'pastimes.json').read_text('utf8'))
+    clips = json.loads((HERE / role / 'sequences.json').read_text('utf8'))
+    names = set()
+    for pose in sets['poses'].values():
+        names.update([pose['in'], *pose['loop'], pose['out']])
+    for story in sets['stories'].values():
+        names.update([*story['scene'], story['hold'], story['out']])
+    if len(sets['poses']) != 6 or len(sets['stories']) != 3 or names != set(clips):
+        raise ValueError('Incomplete sequence catalog: ' + role)
+    if any(len({c[key] for c in clips.values()}) != len(clips) for key in ('source','output')):
+        raise ValueError('Duplicate sequence clips: ' + role)
+    filename = role + '-' + version + '.zip'
+    archive = build / filename
+    fetch(archive, 'https://github.com/hzq1995/CodexPet/releases/download/assets-' + version + '/' + filename, checksum)
+    with zipfile.ZipFile(archive) as z:
+        if sorted(z.namelist()) != sorted(n + '.webm' for n in names):
+            raise ValueError('Unexpected sequence archive contents: ' + role)
+        for name, spec in clips.items():
+            if not name.isascii() or not name.isalpha():
+                raise ValueError('Unexpected clip name: ' + name)
+            target = helper / role / (name + '.webm')
+            if target.exists() or spec['resolution'] != [704,832] or spec['webm'] != [1280,720]:
+                raise ValueError('Unexpected sequence clip: ' + name)
+            data = z.read(target.name)
+            if hashlib.sha256(data).hexdigest() != spec['output']:
+                raise ValueError('Wrong sequence clip: ' + name)
+            target.write_bytes(data)
+    return sets
 
 def unpack_assets(build, role, manifest, dest):
     # Keep the original release usable from cache. Fetch only the added clips.
@@ -129,9 +166,9 @@ def stage(build):
     if len(list((app/'assets'/'webm').glob('*.webm')))!=115:raise ValueError('Unexpected animation library')
     for src in ['boot.mjs','packs.cjs','listener.cjs','remote.cjs','monitor.cjs','threads.cjs','companion.cjs','NOTICE.txt','LICENSE','THIRD_PARTY.txt']:
         shutil.copy2(HERE/src,app/src)
-    (app/'package.json').write_text(json.dumps(dict(name='codex-pet',productName='Codex Pet',main='boot.mjs',type='module',version='2.0.1',license='SEE LICENSE IN NOTICE.txt')),encoding='utf-8')
+    (app/'package.json').write_text(json.dumps(dict(name='codex-pet',productName='Codex Pet',main='boot.mjs',type='module',version=VERSION,license='SEE LICENSE IN NOTICE.txt')),encoding='utf-8')
     helper=app/'runtime'/'electron-helper'
-    for name in ['motion.js','threads.js','threads.css','status.js','status.css']:shutil.copy2(HERE/name,helper/name)
+    for name in ['pastimes.js','motion.js','threads.js','threads.css','status.js','status.css']:shutil.copy2(HERE/name,helper/name)
     clips=sorted(f.stem for f in (app/'assets'/'webm').glob('*.webm'))
     with (helper/'motion.js').open('a',encoding='utf8') as f:
         f.write('\n;window.petCatalog='+json.dumps(clips)+';\n')
@@ -164,12 +201,14 @@ def stage(build):
         asset=helper/'dragon'/(key+'.webm')
         if spec['resolution']!=[704,832] or spec['webm']!=[1280,720] or spec['metrics']['count']!=243 or spec['output']!=digest(asset):
             raise ValueError('Unexpected GPT dragon take: '+key)
+    sets = {role: stage_pastimes(build,helper,role,*spec) for role,spec in PASTIMES.items()}
     with (helper/'motion.js').open('a',encoding='utf8') as f:
+        f.write('\n;window.petLongSets='+json.dumps(sets)+';\n')
         f.write('\n;window.dragonCatalog='+json.dumps([a[:3] for a in catalog])+';\n')
         cues = dict(dragon=handoff_frames(meta), pika=handoff_frames(specs))
         f.write('\n;window.petHandoffs='+json.dumps(cues)+';\n')
     patch(helper/'index.html',('</head>','<link rel="stylesheet" href="./threads.css">\n    <link rel="stylesheet" href="./status.css">\n  </head>'),
-        ('<script src="./renderer.js"></script>','<script src="./motion.js"></script>\n    <script src="./status.js"></script>\n    <script src="./threads.js"></script>\n    <script src="./renderer.js"></script>'))
+        ('<script src="./renderer.js"></script>','<script src="./pastimes.js"></script>\n    <script src="./motion.js"></script>\n    <script src="./status.js"></script>\n    <script src="./threads.js"></script>\n    <script src="./renderer.js"></script>'))
     patch(helper/'index.html',('transition: opacity 0.18s ease;', 'transition: none;'))
     patch(helper/'renderer.js',('sprites = [new PetSprite(pet)];','sprites = [new PetSprite(pet)];\n    window.codexDeck.mount(sprites[0]);'))
     patch(helper/'sprite.js',('this.reportWindow(fit);','this.reportWindow(fit);\n      window.codexDeck?.place();'))
@@ -324,11 +363,12 @@ def stage(build):
     if(snap?.state)window.petMotion.wake(s);
     s.onWorkTick(snap,workTick);
   }'''),
-         ('this.workState = state;', 'const previous=this.workState; this.workState = state;'),
+         ('this.workState = state;', 'const previous=this.workState; this.workState = state; window.petPastimes.change(this,state,previous);'),
          ('const name = S.pickSlot(slot, this.anim); // 数组槽位档内随机抽 1，避开当前正播动画（与浏览器一致）', '''// Routine changes take effect at the next natural clip boundary.
   if(this.sleeping || this.dragState.active || !stateChanged ||
+     (this.cpLong && previous==='waiting' && state==='waiting') ||
      (window.petMotion.routine(state) && (window.petMotion.recovering(this) ||
-        (this.cpShown && (this.cpDragon || !window.petMotion.isQuiet(this,this.cpShown))))) ||
+        (this.cpShown && (this.cpLong || this.cpDragon || !window.petMotion.isQuiet(this,this.cpShown))))) ||
      (window.petMotion.routine(previous) && window.petMotion.routine(state))) return;
   const name = window.petMotion.choose(this,state,slot);'''),
          ('const rotating = !terminal && Array.isArray(slot) && slot.length > 1;', 'const rotating = !terminal;'))
@@ -388,7 +428,7 @@ def pack(build,folder,out):
             if file.is_file():
                 direct=file.suffix.lower() in ('.webm','.png','.jpg','.zip')
                 z.write(file,file.relative_to(folder),compress_type=zipfile.ZIP_STORED if direct else zipfile.ZIP_DEFLATED)
-    stamp='2.0.1-'+digest(payload)[:14]
+    stamp=VERSION+'-'+digest(payload)[:14]
     icon=HERE/'whale.ico'
     cs=build/'Launcher.cs'
     cs.write_text((HERE/'Launcher.cs').read_text('utf-8').replace('BUILD_ID',stamp),encoding='utf-8-sig')

@@ -1,0 +1,2440 @@
+{
+ "boatrest": {
+  "output": "de2efe4e967e4ae3739098aa0fd1ab4949b0c6b89532b7f4f8617f92238a9a63",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 0.334,
+   "count": 243,
+   "bounds": [
+    417,
+    842,
+    189,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    129043,
+    129472
+   ],
+   "step": 0.1,
+   "seam": 0.043
+  },
+  "edgeRepair": {
+   "input": "ad522624d855d24cc49bd93a01c1548846dd18706f60eaf339ea437ccaf4043f",
+   "frames": 243,
+   "maxAreaChange": 0.000117,
+   "before": [
+    1821,
+    3296,
+    1
+   ],
+   "after": [
+    4,
+    6,
+    1
+   ]
+  },
+  "source": "ca65fb635599ecbd7fe2a88435227eb3775d3832e08d464a1bdba3b8593a167a",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "s6",
+  "end": "s6"
+ },
+ "bookmarkrest": {
+  "output": "da6b8f54c6bbad0fe78063a75ba1329fe7b89d44fdf0866447e6d5a89a078e61",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 4.109,
+   "count": 243,
+   "bounds": [
+    427,
+    870,
+    202,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    128196,
+    129364
+   ],
+   "step": 0.59,
+   "seam": 0.037
+  },
+  "edgeRepair": {
+   "input": "3c61d976537557c1d7ee30214c65b036b2f98bf417bfaee5c2af1c4b7c1ade06",
+   "frames": 243,
+   "maxAreaChange": 0.000117,
+   "before": [
+    1728,
+    2942,
+    0
+   ],
+   "after": [
+    9,
+    17,
+    0
+   ]
+  },
+  "source": "3350bc2f971e7e4985fb97374fdf874c289b74526b69c136b8057851c63f8afa",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "read",
+  "end": "read"
+ },
+ "bugfinger": {
+  "output": "ab737610c0f2bdac63ff90a5eb9d11920f510a2ad3896ed651711553cb9aa320",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 2.386,
+   "count": 243,
+   "bounds": [
+    444,
+    858,
+    203,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    125004,
+    125886
+   ],
+   "step": 0.166,
+   "seam": 1.01
+  },
+  "edgeRepair": {
+   "input": "5115c4aff7bda642db93916dabfdb6ed40b35deb50dd2b2955128e2b118aa0b0",
+   "frames": 243,
+   "maxAreaChange": 8.8e-05,
+   "before": [
+    929,
+    1727,
+    0
+   ],
+   "after": [
+    0,
+    0,
+    0
+   ]
+  },
+  "source": "00f92a229882917eee8a082aec41788b2b776644a507994b6ba9ee8634407930",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "b3",
+  "end": "b4"
+ },
+ "bugnose": {
+  "output": "921508b7dba4629be9a277c9af594c6f48baf6241341f3fb3880a98a3cf2d7f4",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 0.675,
+   "count": 243,
+   "bounds": [
+    444,
+    855,
+    204,
+    658
+   ],
+   "feet": [
+    658,
+    658
+   ],
+   "area": [
+    125713,
+    126863
+   ],
+   "step": 0.185,
+   "seam": 0.623
+  },
+  "edgeRepair": {
+   "input": "915b9eabde472464d33b0e758fa3eaf3ce30e521131765740437537091190df5",
+   "frames": 243,
+   "maxAreaChange": 0.000111,
+   "before": [
+    555,
+    968,
+    0
+   ],
+   "after": [
+    4,
+    4,
+    0
+   ]
+  },
+  "source": "6e61f5e8a3a0ed33b74740e1f28d1ef7baa7793b0fe0ed6b6743f5fe7bb88e26",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "b4",
+  "end": "b5"
+ },
+ "bugpin": {
+  "output": "e71a25a30e3e818fe3f85fdf014722730d740a892e3a5de33844a63ad17620d4",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 3.424,
+   "count": 243,
+   "bounds": [
+    437,
+    859,
+    204,
+    658
+   ],
+   "feet": [
+    658,
+    658
+   ],
+   "area": [
+    124223,
+    127558
+   ],
+   "step": 0.474,
+   "seam": 1.412
+  },
+  "edgeRepair": {
+   "input": "b50da2844dc9fb5cbedd539bee071a747e0f1902d2a9206b4c10c4072ec060b8",
+   "frames": 243,
+   "maxAreaChange": 9.6e-05,
+   "before": [
+    1022,
+    1864,
+    0
+   ],
+   "after": [
+    1,
+    1,
+    1
+   ]
+  },
+  "source": "267e5e5f68028e4896a973ffafd1688671eabd6c5bff36286026310292e48704",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "b5",
+  "end": "b6"
+ },
+ "bugrest": {
+  "output": "645e9148f2db1a1d88509ebdb36677b7e21a39c43e204c200eba895851b46cc7",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 1.864,
+   "count": 243,
+   "bounds": [
+    444,
+    858,
+    203,
+    658
+   ],
+   "feet": [
+    658,
+    658
+   ],
+   "area": [
+    123567,
+    125821
+   ],
+   "step": 0.246,
+   "seam": 0.036
+  },
+  "edgeRepair": {
+   "input": "5eb912e9f634b0da4d86186abfee6a3d415e5e24c62c11be116501b9849fc611",
+   "frames": 243,
+   "maxAreaChange": 0.000112,
+   "before": [
+    1050,
+    1894,
+    0
+   ],
+   "after": [
+    4,
+    4,
+    0
+   ]
+  },
+  "source": "d0756e7b4f30415b39081a3e12d9374aaf1b026f61d3e8ed1ec444c78d42f422",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "b6",
+  "end": "b6"
+ },
+ "closebook": {
+  "output": "88d65a46960fff5d1bc4d6c1ed350421a466caf470b6b4d42ab69e40b02cd5ce",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 6.391,
+   "count": 107,
+   "bounds": [
+    417,
+    869,
+    202,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    127137,
+    129227
+   ],
+   "step": 1.214,
+   "seam": 4.136
+  },
+  "edgeRepair": {
+   "input": "24b635710593c25075826e63286f4aada1c32a1635c0670a1ffc60adb7abd1a2",
+   "frames": 107,
+   "maxAreaChange": 0.000102,
+   "before": [
+    806,
+    1485,
+    0
+   ],
+   "after": [
+    3,
+    5,
+    0
+   ]
+  },
+  "source": "cadd1ac7b4d0731535e24bcbef10673435bb7864c700a298ad6aa4b9c08da98b",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "read",
+  "end": "sit"
+ },
+ "closecode": {
+  "output": "07cd5f318129669977718ea2929cc29ab9333eca3267dd35024b75cbaa7c09d7",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 6.361,
+   "count": 107,
+   "bounds": [
+    422,
+    865,
+    195,
+    664
+   ],
+   "feet": [
+    658,
+    664
+   ],
+   "area": [
+    127252,
+    130135
+   ],
+   "step": 0.628,
+   "seam": 6.266
+  },
+  "edgeRepair": {
+   "input": "8ba04075b47d89196a5d3983f1c831b7915b3294034fad92c2732c643427c489",
+   "frames": 107,
+   "maxAreaChange": 9.5e-05,
+   "before": [
+    863,
+    1476,
+    0
+   ],
+   "after": [
+    1,
+    2,
+    0
+   ]
+  },
+  "source": "06dcddb436de8fc85c3210ae8561387d2bad2e83b15bff101a5f4cfc040b7dc6",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "code",
+  "end": "sit"
+ },
+ "closequill": {
+  "output": "407df0ac0d20fb2265aed7a936a7f6ce4243072f24f50fb9e2486e90fb138fcd",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 5.538,
+   "count": 107,
+   "bounds": [
+    432,
+    877,
+    190,
+    658
+   ],
+   "feet": [
+    655,
+    658
+   ],
+   "area": [
+    127120,
+    133519
+   ],
+   "step": 0.791,
+   "seam": 4.165
+  },
+  "edgeRepair": {
+   "input": "7e249dc9a604791589275b99c118b06f33c28cdead9c151bef04c99fc45a1b26",
+   "frames": 107,
+   "maxAreaChange": 0.000138,
+   "before": [
+    724,
+    1420,
+    2
+   ],
+   "after": [
+    2,
+    3,
+    1
+   ]
+  },
+  "source": "2cf21a945e524655e3baa0c4c7cc95bf3febb7c2e3babda23e24cbd2fb98f440",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "write",
+  "end": "sit"
+ },
+ "cloudhello": {
+  "output": "aab51301fd36da042f1204056ba0fc5e2b769955282a656dad4d0c1f6b443364",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 6.77,
+   "count": 243,
+   "bounds": [
+    397,
+    840,
+    121,
+    658
+   ],
+   "feet": [
+    658,
+    658
+   ],
+   "area": [
+    128381,
+    143621
+   ],
+   "step": 0.441,
+   "seam": 6.185
+  },
+  "edgeRepair": {
+   "input": "747c7331299ff36cd0f141c4f24303abb401b252f1759cbe2f2bf865b827e17d",
+   "frames": 243,
+   "maxAreaChange": 0.000124,
+   "before": [
+    2294,
+    4133,
+    0
+   ],
+   "after": [
+    5,
+    7,
+    0
+   ]
+  },
+  "source": "af51078f727034eeae75fa74852c3f8c0e26f285d3b136f74e97ce53db56d66b",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "front",
+  "end": "m1"
+ },
+ "cradle": {
+  "output": "b4f6c337ed7a63b8a3e27b6046da8f59434c8bee5008dbe8a7dc5d7a3f9e1250",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 2.141,
+   "count": 243,
+   "bounds": [
+    454,
+    837,
+    123,
+    660
+   ],
+   "feet": [
+    658,
+    660
+   ],
+   "area": [
+    137242,
+    138269
+   ],
+   "step": 0.204,
+   "seam": 0.035
+  },
+  "edgeRepair": {
+   "input": "a163ca134536adb3dcb15ad56fd6186b55ca9a72a1f30691cf7931a08be8d2ea",
+   "frames": 243,
+   "maxAreaChange": 0.000109,
+   "before": [
+    840,
+    1462,
+    0
+   ],
+   "after": [
+    2,
+    4,
+    0
+   ]
+  },
+  "source": "5882a645fa3055a5b7a5e80a221e19e90ecf92b8b717ecd186ee7be579640065",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "m6",
+  "end": "m6"
+ },
+ "embrace": {
+  "output": "e5767131cfb6d5c986fef806ffec576cac5c0b6222e2a065b83a771cb51688b1",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 6.831,
+   "count": 107,
+   "bounds": [
+    431,
+    867,
+    196,
+    658
+   ],
+   "feet": [
+    658,
+    658
+   ],
+   "area": [
+    122729,
+    129498
+   ],
+   "step": 0.993,
+   "seam": 6.822
+  },
+  "edgeRepair": {
+   "input": "1030d31041cfb215e37956d4130806dcb604f416887c95fc53a5f1fd41c638cd",
+   "frames": 107,
+   "maxAreaChange": 8e-05,
+   "before": [
+    912,
+    1572,
+    0
+   ],
+   "after": [
+    1,
+    1,
+    0
+   ]
+  },
+  "source": "b1484479a88b61e048e3f2715f826444f72bb75e0993dc4ca517c6f95c1f8178",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "sit",
+  "end": "cuddle"
+ },
+ "endofsea": {
+  "output": "cc3254ced8e24137e504c65c274a355b216d6aef1da72ab3b905c6e066da5934",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 6.865,
+   "count": 243,
+   "bounds": [
+    417,
+    865,
+    189,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    129096,
+    132433
+   ],
+   "step": 0.365,
+   "seam": 6.846
+  },
+  "edgeRepair": {
+   "input": "0a94ed8c07122ddfd8abdba38f709d8cf46aafbead02ea6df1d69d3c0dad76cf",
+   "frames": 243,
+   "maxAreaChange": 0.000115,
+   "before": [
+    1952,
+    3480,
+    0
+   ],
+   "after": [
+    2,
+    3,
+    0
+   ]
+  },
+  "source": "72cb4f64abdeeeb21c3c0bee414c3a8b8d8ef719a717513db9ffb763db04d437",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "s3",
+  "end": "s4"
+ },
+ "entrust": {
+  "output": "0e4c5855d24b0ada3fb10b0cbca07962ebcf6c38900d1663b041be6b2f2279a5",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 4.878,
+   "count": 243,
+   "bounds": [
+    434,
+    837,
+    125,
+    660
+   ],
+   "feet": [
+    659,
+    660
+   ],
+   "area": [
+    135672,
+    137920
+   ],
+   "step": 0.691,
+   "seam": 0.037
+  },
+  "edgeRepair": {
+   "input": "dedbb7328ef67f92c9896ce8f2a1d0cb5afded3598b31b229f98a606f3a55f1b",
+   "frames": 243,
+   "maxAreaChange": 0.000103,
+   "before": [
+    2009,
+    3449,
+    0
+   ],
+   "after": [
+    4,
+    5,
+    0
+   ]
+  },
+  "source": "98b18bd877103eb4162e37906dea4f78a9ddc4c77c2cc1785e8973d070b89e95",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "letter",
+  "end": "letter"
+ },
+ "fallasleep": {
+  "output": "a8830f8acff9f190c061adc614264768b269d705a4f5cafee5fe8a56dace1f17",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 3.562,
+   "count": 243,
+   "bounds": [
+    389,
+    833,
+    123,
+    658
+   ],
+   "feet": [
+    658,
+    658
+   ],
+   "area": [
+    147215,
+    152113
+   ],
+   "step": 0.279,
+   "seam": 2.689
+  },
+  "edgeRepair": {
+   "input": "51bfaba1115fd8f107f903cdf306899c6227398154a2ee2d4f91619199d8e4ad",
+   "frames": 243,
+   "maxAreaChange": 0.00012,
+   "before": [
+    882,
+    1733,
+    0
+   ],
+   "after": [
+    3,
+    3,
+    0
+   ]
+  },
+  "source": "bbd8366d0b49383f2556f785de991a1361bb75e7344f086c81bf5974caac8474",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "m2",
+  "end": "m3"
+ },
+ "findbug": {
+  "output": "f316a6d67f0515db4f6992d3f2b5940d462309f2faf10fb50d016c307e199a5b",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 1.379,
+   "count": 243,
+   "bounds": [
+    444,
+    858,
+    203,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    124705,
+    125663
+   ],
+   "step": 0.164,
+   "seam": 1.287
+  },
+  "edgeRepair": {
+   "input": "5506cfc4330e5ee57fd6bdc02d0c4c4e3e28d123e0161ae589192f71bf78e941",
+   "frames": 243,
+   "maxAreaChange": 7.2e-05,
+   "before": [
+    937,
+    1734,
+    0
+   ],
+   "after": [
+    0,
+    0,
+    0
+   ]
+  },
+  "source": "0e5dbb883ed39d3ea8d4e6dec5264709e00847f05751f8f5f43c9c35dd7135bd",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "b2",
+  "end": "b3"
+ },
+ "foldboat": {
+  "output": "d047a936ac3bd3019e5d33e2d2090bcf771f9709c10827ad3a7804835b26c8bc",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 4.014,
+   "count": 243,
+   "bounds": [
+    427,
+    864,
+    197,
+    658
+   ],
+   "feet": [
+    655,
+    658
+   ],
+   "area": [
+    122021,
+    130374
+   ],
+   "step": 0.603,
+   "seam": 4.008
+  },
+  "edgeRepair": {
+   "input": "23fc0651cac0722709f2daa43f6f21c389c6f477b18d217e48551b763e97ad23",
+   "frames": 243,
+   "maxAreaChange": 0.000115,
+   "before": [
+    1385,
+    2484,
+    0
+   ],
+   "after": [
+    3,
+    4,
+    0
+   ]
+  },
+  "source": "ca78e5a2ab054794abd512cb77e0f9bd893afd0c3bf94d04608cd59c7451b350",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "read",
+  "end": "s2"
+ },
+ "goodnight": {
+  "output": "da761cbeeb1dcff1fd2e5e4c3e7b46c3bc2fb4a9dbed4e8ab2c537566334ebb5",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 2.185,
+   "count": 243,
+   "bounds": [
+    405,
+    833,
+    123,
+    660
+   ],
+   "feet": [
+    658,
+    660
+   ],
+   "area": [
+    137409,
+    142914
+   ],
+   "step": 0.131,
+   "seam": 1.658
+  },
+  "edgeRepair": {
+   "input": "c555d19f9baf0f6c7a750c4a6f697f311f55077c88120ed16709f42760e38af9",
+   "frames": 243,
+   "maxAreaChange": 7.7e-05,
+   "before": [
+    1369,
+    2435,
+    0
+   ],
+   "after": [
+    0,
+    0,
+    0
+   ]
+  },
+  "source": "1ee44b71619dc1b2abe48ed29a1d8b853f2fdeff0935cecc1550575fa6b88b15",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "m5",
+  "end": "m6"
+ },
+ "hidebug": {
+  "output": "8ea8aa3d99c61d88ec5df51be9b024c8831090a04763ed3841f034bc81c85423",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 6.591,
+   "count": 124,
+   "bounds": [
+    426,
+    858,
+    197,
+    664
+   ],
+   "feet": [
+    658,
+    664
+   ],
+   "area": [
+    125627,
+    129998
+   ],
+   "step": 0.515,
+   "seam": 6.471
+  },
+  "edgeRepair": {
+   "input": "717fd6573e16241971bcf0b7616051bea23fc0417da1970f3a3b65918f561edc",
+   "frames": 124,
+   "maxAreaChange": 0.000116,
+   "before": [
+    1176,
+    1959,
+    0
+   ],
+   "after": [
+    2,
+    3,
+    0
+   ]
+  },
+  "source": "b14d70fe748cf76c9963ebcca1e58b475bb620864110b583daaffd52bf6a174d",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "b6",
+  "end": "code"
+ },
+ "inspectcode": {
+  "output": "0134bcfcea58f6c10119197e823de539308a9149bc4ee1a1426c6c95060ca10d",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 5.663,
+   "count": 243,
+   "bounds": [
+    426,
+    859,
+    197,
+    665
+   ],
+   "feet": [
+    657,
+    665
+   ],
+   "area": [
+    125508,
+    130184
+   ],
+   "step": 0.708,
+   "seam": 5.577
+  },
+  "edgeRepair": {
+   "input": "e9bbbb0a07a4bc6f4472f4891c949d573ac5a08eeea92b55b67b559d254b29cc",
+   "frames": 243,
+   "maxAreaChange": 8.8e-05,
+   "before": [
+    2375,
+    3829,
+    1
+   ],
+   "after": [
+    1,
+    2,
+    1
+   ]
+  },
+  "source": "25f124079061e3f92fc36efade49a8364233bf9d5f127688e5d8d618ea897d97",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "code",
+  "end": "b2"
+ },
+ "launchboat": {
+  "output": "d5d8e34dd8e1ebfcc54bf71987f4477d13ef4e3a3f37c807e52b16037419c889",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 2.334,
+   "count": 243,
+   "bounds": [
+    417,
+    847,
+    196,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    127002,
+    129513
+   ],
+   "step": 0.209,
+   "seam": 2.298
+  },
+  "edgeRepair": {
+   "input": "2c1e7fb634f46dcc5dbf5fa55706dcc7c6fe2e9d0aaeaf13f8636d4b0dab908e",
+   "frames": 243,
+   "maxAreaChange": 9.5e-05,
+   "before": [
+    914,
+    1808,
+    31
+   ],
+   "after": [
+    0,
+    0,
+    30
+   ]
+  },
+  "source": "a6874ca080dcdb45766bc167d39d22318c0657f5815f85f905df756b6ee4ef28",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "s2",
+  "end": "s3"
+ },
+ "longanswer": {
+  "output": "c0f6990b60d7aa0fe12bd9a84db3a84bf35140977cd80b946d62b3f51236ad78",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 5.594,
+   "count": 243,
+   "bounds": [
+    389,
+    843,
+    123,
+    658
+   ],
+   "feet": [
+    658,
+    658
+   ],
+   "area": [
+    141499,
+    151889
+   ],
+   "step": 0.71,
+   "seam": 3.783
+  },
+  "edgeRepair": {
+   "input": "f5ad39c62b90eed5b31bebb7fe18a371f07f976ffa202b9aa0c75caeed68e654",
+   "frames": 243,
+   "maxAreaChange": 9.4e-05,
+   "before": [
+    2042,
+    3768,
+    0
+   ],
+   "after": [
+    2,
+    3,
+    0
+   ]
+  },
+  "source": "a24b7222e7f57115269204da1ce1c2f0fa7ed53dcd97e9c4b111ff22dc20f0e4",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "m1",
+  "end": "m2"
+ },
+ "lookup": {
+  "output": "b42c15f01219148dba65abec324b77fdbfa79ebb04ac3d8363a8e20247d2f0f3",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 3.418,
+   "count": 243,
+   "bounds": [
+    436,
+    865,
+    202,
+    660
+   ],
+   "feet": [
+    658,
+    660
+   ],
+   "area": [
+    125967,
+    127621
+   ],
+   "step": 0.272,
+   "seam": 0.037
+  },
+  "edgeRepair": {
+   "input": "2f2563adfdd4db9d32fcf1c205f7a22755efa1a4e57aed988e80ee51fddaf4c6",
+   "frames": 243,
+   "maxAreaChange": 0.000127,
+   "before": [
+    786,
+    1489,
+    0
+   ],
+   "after": [
+    0,
+    0,
+    0
+   ]
+  },
+  "source": "8d4a3ac7b1a70d14f2c3ef6ad3543889e3159e3fedbfc2741047da3d7e85d2c4",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "sit",
+  "end": "sit"
+ },
+ "moonbreath": {
+  "output": "8d2ff3837cd146744a8bb27c9f778342f5cad142f95de655aedf2cd9d31149a8",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 3.434,
+   "count": 243,
+   "bounds": [
+    406,
+    843,
+    124,
+    660
+   ],
+   "feet": [
+    658,
+    660
+   ],
+   "area": [
+    137983,
+    142754
+   ],
+   "step": 0.348,
+   "seam": 2.571
+  },
+  "edgeRepair": {
+   "input": "283895c4edaa1d6bc2049d5b1258a9c5c34166686352a80d288b1b5b05e3bf4a",
+   "frames": 243,
+   "maxAreaChange": 9.4e-05,
+   "before": [
+    1505,
+    2646,
+    0
+   ],
+   "after": [
+    7,
+    10,
+    0
+   ]
+  },
+  "source": "16ed9fb131b187c3f510d305fa47d67d81a1bc9720d9475d4e753d415e388749",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "m4",
+  "end": "m5"
+ },
+ "muse": {
+  "output": "86af124afd62aa7a033d9ab0711b10701867c25a4a259deadab91674e5cb43fb",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 1.293,
+   "count": 243,
+   "bounds": [
+    450,
+    869,
+    190,
+    658
+   ],
+   "feet": [
+    656,
+    658
+   ],
+   "area": [
+    130149,
+    131195
+   ],
+   "step": 0.159,
+   "seam": 0.037
+  },
+  "edgeRepair": {
+   "input": "e96e0ac9f9596706e7f291799cb9f8a688c2dad31aae66c92a59bda0cc3d30a1",
+   "frames": 243,
+   "maxAreaChange": 8.4e-05,
+   "before": [
+    1209,
+    2373,
+    0
+   ],
+   "after": [
+    2,
+    3,
+    0
+   ]
+  },
+  "source": "6a9cf26b4f111f561d289cbb958cf2ae9d501c23a6ad6e388c1934e0dcbadb7b",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "write",
+  "end": "write"
+ },
+ "nest": {
+  "output": "ff83837867aa6458b730bf1b788647ae573a9c75370862d0745ddb4727c8ab50",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 1.32,
+   "count": 243,
+   "bounds": [
+    436,
+    869,
+    202,
+    658
+   ],
+   "feet": [
+    658,
+    658
+   ],
+   "area": [
+    126100,
+    128319
+   ],
+   "step": 0.264,
+   "seam": 0.036
+  },
+  "edgeRepair": {
+   "input": "95c7566f8f35a5f7f8909b144d81236651348b5203faed550b94117010df0316",
+   "frames": 243,
+   "maxAreaChange": 9.5e-05,
+   "before": [
+    1787,
+    3274,
+    0
+   ],
+   "after": [
+    2,
+    2,
+    0
+   ]
+  },
+  "source": "29d216578d40ac0652dcda5b90a483ca5eed95e3ee49c4d3eec62e4f462cabc9",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "sit",
+  "end": "sit"
+ },
+ "offer": {
+  "output": "1cee587ed28cf79bae872db5c5baf242bb7ebdb0bf0dc329df980d3cf86717da",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 6.064,
+   "count": 73,
+   "bounds": [
+    428,
+    866,
+    121,
+    660
+   ],
+   "feet": [
+    658,
+    660
+   ],
+   "area": [
+    128709,
+    137719
+   ],
+   "step": 1.128,
+   "seam": 3.867
+  },
+  "edgeRepair": {
+   "input": "ad87d2a2ffd9b1766eabad5d7fd1b5883d6cc40318d6b472c990dd79fad25662",
+   "frames": 73,
+   "maxAreaChange": 9.7e-05,
+   "before": [
+    758,
+    1311,
+    0
+   ],
+   "after": [
+    1,
+    2,
+    0
+   ]
+  },
+  "source": "27a42c14fcc7fe1e3cd4f17e5c6ce7b9db11b031359f12baabac745b86d2a319",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "front",
+  "end": "letter"
+ },
+ "openbook": {
+  "output": "efa0a539e7f591438517f9a83f0089e4ae589ec0ea42a165a009edda6851484d",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 5.72,
+   "count": 107,
+   "bounds": [
+    417,
+    885,
+    202,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    127277,
+    131288
+   ],
+   "step": 0.749,
+   "seam": 4.137
+  },
+  "edgeRepair": {
+   "input": "f3974684401dc9ea1299bf73f7d4ca659025df1829e6da5576601a559cb7b76a",
+   "frames": 107,
+   "maxAreaChange": 9.3e-05,
+   "before": [
+    809,
+    1431,
+    0
+   ],
+   "after": [
+    4,
+    4,
+    0
+   ]
+  },
+  "source": "353c87baabf9879cb4f0edf0fbce2abf7eb819afb07390b6bd8f6a7b61ddd712",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "sit",
+  "end": "read"
+ },
+ "opencode": {
+  "output": "a3632fc720b00056faef09e662f4fbb4aa24b64b4f3abbd4cd3022871dc29dd6",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 6.281,
+   "count": 107,
+   "bounds": [
+    426,
+    867,
+    197,
+    664
+   ],
+   "feet": [
+    658,
+    664
+   ],
+   "area": [
+    127191,
+    130601
+   ],
+   "step": 1.007,
+   "seam": 6.267
+  },
+  "edgeRepair": {
+   "input": "e21b9d1514a84cfd9d436e9c942a27a470c5d021f1e0c4ce3d76691f83912c39",
+   "frames": 107,
+   "maxAreaChange": 8.6e-05,
+   "before": [
+    1073,
+    1633,
+    1
+   ],
+   "after": [
+    5,
+    5,
+    0
+   ]
+  },
+  "source": "29082d85fbb718636ae94e8323f036f83bef5c5546f9e6c4a4d4a3d73336fe32",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "sit",
+  "end": "code"
+ },
+ "openquill": {
+  "output": "59ec187518b371c5674f4df923d4f77fe4d7e5a4835eaadb86c6cde37411b409",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 6.587,
+   "count": 107,
+   "bounds": [
+    432,
+    882,
+    190,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    127277,
+    136177
+   ],
+   "step": 1.025,
+   "seam": 4.164
+  },
+  "edgeRepair": {
+   "input": "17f5d2bce76244f416b0d932834e6f4f5aa5c86e5d53d597205bc0d12ad616ff",
+   "frames": 107,
+   "maxAreaChange": 9.8e-05,
+   "before": [
+    817,
+    1449,
+    0
+   ],
+   "after": [
+    2,
+    3,
+    0
+   ]
+  },
+  "source": "5772310f7b02f07a4069fec4f6abc4bece390918ae8fc85cd085b5cb80c78b5c",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "sit",
+  "end": "write"
+ },
+ "patience": {
+  "output": "b936abd77d1483dacc010bc79d7abdbf1fb8794e911a6a4303c22d354c3affff",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 5.441,
+   "count": 243,
+   "bounds": [
+    436,
+    840,
+    125,
+    660
+   ],
+   "feet": [
+    658,
+    660
+   ],
+   "area": [
+    133860,
+    138047
+   ],
+   "step": 0.374,
+   "seam": 0.037
+  },
+  "edgeRepair": {
+   "input": "eeceeab013eac3e216bea7f2b6a8f4cf8bfdace55a39966073ad35b5feaf085e",
+   "frames": 243,
+   "maxAreaChange": 9.6e-05,
+   "before": [
+    1932,
+    3248,
+    0
+   ],
+   "after": [
+    8,
+    9,
+    0
+   ]
+  },
+  "source": "91c401c99515748928f5c4e9b742dc92413d6f8f49b1aabb91610c06e17cb1c7",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "letter",
+  "end": "letter"
+ },
+ "quill": {
+  "output": "e8f7ee6d64eec64c1d00c024a977fa5a1c54298650e791869b7aa49281df9b50",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 4.887,
+   "count": 243,
+   "bounds": [
+    444,
+    872,
+    188,
+    657
+   ],
+   "feet": [
+    656,
+    657
+   ],
+   "area": [
+    128564,
+    131359
+   ],
+   "step": 0.645,
+   "seam": 0.037
+  },
+  "edgeRepair": {
+   "input": "042a3cc6ae002f12aa3ed2ccc5aeee5563826d446671d48905affb1c0ce00614",
+   "frames": 243,
+   "maxAreaChange": 9.2e-05,
+   "before": [
+    1019,
+    1884,
+    0
+   ],
+   "after": [
+    1,
+    3,
+    0
+   ]
+  },
+  "source": "021e1ef2541739dad59a59bca2f1bb4de7f919f6036a00664ef7c40700a9703b",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "write",
+  "end": "write"
+ },
+ "releasehug": {
+  "output": "2d012db1437b7fb72877084f7cbf80768e4c8ab47f7555d2a00c7ee22534cfdb",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 7.158,
+   "count": 107,
+   "bounds": [
+    427,
+    877,
+    197,
+    665
+   ],
+   "feet": [
+    658,
+    665
+   ],
+   "area": [
+    122275,
+    127295
+   ],
+   "step": 0.707,
+   "seam": 6.822
+  },
+  "edgeRepair": {
+   "input": "b9190913ca400e29dd5307c6429469687de81eff38080989e43b0221bfdf0988",
+   "frames": 107,
+   "maxAreaChange": 0.00011,
+   "before": [
+    742,
+    1350,
+    0
+   ],
+   "after": [
+    1,
+    1,
+    0
+   ]
+  },
+  "source": "5fec263816efb78ce09d17da40f5db0f2b2e0e3cf5c1320d2a2abc7cd2ee9e43",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "cuddle",
+  "end": "sit"
+ },
+ "reread": {
+  "output": "8f03dad3a7dca1bc2673490b5d15b632fd627bd37dbdd6791ff7a782116a9546",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 2.576,
+   "count": 243,
+   "bounds": [
+    426,
+    870,
+    200,
+    660
+   ],
+   "feet": [
+    657,
+    660
+   ],
+   "area": [
+    127569,
+    129586
+   ],
+   "step": 0.263,
+   "seam": 0.037
+  },
+  "edgeRepair": {
+   "input": "2720fa656a10ba0366e403ea8874b156348e0cf8e90815f9d86ec10f6cffc9c3",
+   "frames": 243,
+   "maxAreaChange": 9.3e-05,
+   "before": [
+    1857,
+    3099,
+    0
+   ],
+   "after": [
+    1,
+    1,
+    0
+   ]
+  },
+  "source": "5e522ad69c1df02ad8d223e74fa79de04bdf8ea47e7733b71bc421ec24698381",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "read",
+  "end": "read"
+ },
+ "retract": {
+  "output": "01cf7becd000f4001ae86610d2d990be8e322eb8b4b7f0ffb05627b09e04f31b",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 4.998,
+   "count": 73,
+   "bounds": [
+    439,
+    835,
+    121,
+    659
+   ],
+   "feet": [
+    658,
+    659
+   ],
+   "area": [
+    127312,
+    136382
+   ],
+   "step": 0.86,
+   "seam": 3.868
+  },
+  "edgeRepair": {
+   "input": "c4e35ae9fff724977c9504309159f14092244a0603aa21127c7bb364cff96fcd",
+   "frames": 73,
+   "maxAreaChange": 8.6e-05,
+   "before": [
+    768,
+    1379,
+    0
+   ],
+   "after": [
+    2,
+    2,
+    0
+   ]
+  },
+  "source": "945c3c0620330cd4bd48ec237ec098a4be2ea7ffc277c440b3573a18a8927297",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "letter",
+  "end": "front"
+ },
+ "riseup": {
+  "output": "2869d87971d48c88fbe6cb85c4061fa0d57300b645b217247cf90cf2fdba3baf",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 14.723,
+   "count": 107,
+   "bounds": [
+    426,
+    868,
+    119,
+    660
+   ],
+   "feet": [
+    658,
+    660
+   ],
+   "area": [
+    125111,
+    131917
+   ],
+   "step": 2.88,
+   "seam": 14.227
+  },
+  "edgeRepair": {
+   "input": "2cb4ef081e7e2e5a941ce7f4df7846d6dedcbf7713266f0d7aeec653573e5558",
+   "frames": 107,
+   "maxAreaChange": 0.000136,
+   "before": [
+    1122,
+    1926,
+    0
+   ],
+   "after": [
+    0,
+    0,
+    0
+   ]
+  },
+  "source": "e998fcd8b5d9fe113d11fcfbf296db8e36faf0471178c555291cf37d3b7248ed",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "sit",
+  "end": "front"
+ },
+ "sailon": {
+  "output": "d174174f88bc5da198e5c1ab2e8046b3117b857e552488206d2593b5fa088aac",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 3.974,
+   "count": 243,
+   "bounds": [
+    410,
+    848,
+    188,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    127023,
+    130604
+   ],
+   "step": 0.326,
+   "seam": 3.948
+  },
+  "edgeRepair": {
+   "input": "e5b650a31f6bd724c62c9a748115e6599f3c0990035f3cc53d1e5b61e1b56e38",
+   "frames": 243,
+   "maxAreaChange": 0.000116,
+   "before": [
+    1614,
+    3072,
+    2
+   ],
+   "after": [
+    2,
+    4,
+    8
+   ]
+  },
+  "source": "ca062277fc36eeb2b286c3a9b99af6891f5148122c82df43ded3f3df1271ef2c",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "s5",
+  "end": "s6"
+ },
+ "sendmoon": {
+  "output": "5cce8e73424a2e63bdecdb7c233cb5d1c16e97e84ddae5675618ead47bbe0882",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 4.424,
+   "count": 124,
+   "bounds": [
+    436,
+    833,
+    121,
+    661
+   ],
+   "feet": [
+    658,
+    661
+   ],
+   "area": [
+    128543,
+    137511
+   ],
+   "step": 0.363,
+   "seam": 4.384
+  },
+  "edgeRepair": {
+   "input": "e7e0ba40e1b1fd52153477939c62ef6071479cd801d8ae9b99bed9bef7ac5f01",
+   "frames": 124,
+   "maxAreaChange": 0.000108,
+   "before": [
+    964,
+    1828,
+    0
+   ],
+   "after": [
+    5,
+    6,
+    0
+   ]
+  },
+  "source": "a7b63f916c5e591d8eeba4052d120cbd7284938ec91e83fef8dec1c4222e6f8e",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "m6",
+  "end": "front"
+ },
+ "shorten": {
+  "output": "e489404f4c9c211b802772f8e1f7a253fffa1a685d305280d098b2ace8cc734d",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 5.578,
+   "count": 243,
+   "bounds": [
+    390,
+    836,
+    123,
+    660
+   ],
+   "feet": [
+    658,
+    660
+   ],
+   "area": [
+    139669,
+    148870
+   ],
+   "step": 0.652,
+   "seam": 2.95
+  },
+  "edgeRepair": {
+   "input": "d56cd32f5481f0e74788ba6686e6c12d3d796e0191d649cdec84889e4b34cecc",
+   "frames": 243,
+   "maxAreaChange": 9.3e-05,
+   "before": [
+    1558,
+    2934,
+    0
+   ],
+   "after": [
+    4,
+    6,
+    0
+   ]
+  },
+  "source": "5fefff92574e1ff5d125998239a155890f7d096ff843802e6da0cce473903dd2",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "m3",
+  "end": "m4"
+ },
+ "sitdown": {
+  "output": "1273fe8fdd4232cd2073d9dde93494f0550b4b41b69c458999f9b893000e3c9a",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 15.509,
+   "count": 107,
+   "bounds": [
+    400,
+    865,
+    121,
+    661
+   ],
+   "feet": [
+    658,
+    661
+   ],
+   "area": [
+    124432,
+    129845
+   ],
+   "step": 2.972,
+   "seam": 14.225
+  },
+  "edgeRepair": {
+   "input": "285adc058906203e8838276c697d3875fb52856d972c99034d82f014ddb1b252",
+   "frames": 107,
+   "maxAreaChange": 0.000101,
+   "before": [
+    904,
+    1651,
+    0
+   ],
+   "after": [
+    2,
+    4,
+    0
+   ]
+  },
+  "source": "fa908b2f16e3c62832fa0dbd5be4b2ad3d9896746ea0993b17a7897023e01231",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "front",
+  "end": "sit"
+ },
+ "skimcode": {
+  "output": "8416bac022cec3cf511bc57a339bb60606634723240fa42af1efe66e6151e6e3",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 2.686,
+   "count": 243,
+   "bounds": [
+    426,
+    857,
+    195,
+    665
+   ],
+   "feet": [
+    663,
+    665
+   ],
+   "area": [
+    128556,
+    130068
+   ],
+   "step": 0.463,
+   "seam": 0.038
+  },
+  "edgeRepair": {
+   "input": "b9996151362646caaf54a34cc705f2f747ba3efad1542d5c8b70f3676b48792b",
+   "frames": 243,
+   "maxAreaChange": 0.000108,
+   "before": [
+    1975,
+    3394,
+    0
+   ],
+   "after": [
+    14,
+    16,
+    0
+   ]
+  },
+  "source": "baf2875386c596e0dbb23d2ab1a4151bf12fdc02e36bd788974f2b85f59e18f6",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "code",
+  "end": "code"
+ },
+ "snug": {
+  "output": "a1a2a4036f88b52713ada478355579c58b2a3545725b8640e002521e7adf4619",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 2.407,
+   "count": 243,
+   "bounds": [
+    432,
+    843,
+    200,
+    658
+   ],
+   "feet": [
+    658,
+    658
+   ],
+   "area": [
+    122665,
+    124359
+   ],
+   "step": 0.249,
+   "seam": 0.035
+  },
+  "edgeRepair": {
+   "input": "09473914431df9a6bbf7edd754fea1ace1f0e81dc7cfba8967027f31e1e19356",
+   "frames": 243,
+   "maxAreaChange": 0.000114,
+   "before": [
+    1936,
+    7275,
+    10
+   ],
+   "after": [
+    8,
+    10,
+    12
+   ]
+  },
+  "source": "5e841b7661abbec641097d0305b46f4a04a31a75d6163f89c6dcb990177fdb8f",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "cuddle",
+  "end": "cuddle"
+ },
+ "stir": {
+  "output": "76345fc3d6cc9ce1a9e035b94575b8fb6c37b62a23de2907e9fa4e56081446f5",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 3.135,
+   "count": 243,
+   "bounds": [
+    427,
+    847,
+    193,
+    663
+   ],
+   "feet": [
+    658,
+    663
+   ],
+   "area": [
+    122792,
+    124817
+   ],
+   "step": 0.277,
+   "seam": 0.035
+  },
+  "edgeRepair": {
+   "input": "154f144362627ff0e45474ce3c426285ac68d9892722ca2d4ab6411dea0a7d2a",
+   "frames": 243,
+   "maxAreaChange": 0.000162,
+   "before": [
+    1665,
+    2954,
+    0
+   ],
+   "after": [
+    5,
+    6,
+    0
+   ]
+  },
+  "source": "c45bccafdf229795a9feb30d2543817eb9df70c37a4c3dae7a2b5645b10f812b",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "cuddle",
+  "end": "cuddle"
+ },
+ "tinker": {
+  "output": "ab7df6efbe2592ed4833a1f051b93f4fa549c2e24af927f72ac9a61c705ddd51",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 0.75,
+   "count": 243,
+   "bounds": [
+    426,
+    848,
+    197,
+    664
+   ],
+   "feet": [
+    663,
+    664
+   ],
+   "area": [
+    129756,
+    130106
+   ],
+   "step": 0.156,
+   "seam": 0.038
+  },
+  "edgeRepair": {
+   "input": "2c8c2e5e1f79465115b9f8dc3578d21c40fc73b3218b97113c5ee5580557e9c6",
+   "frames": 243,
+   "maxAreaChange": 8.5e-05,
+   "before": [
+    718,
+    1347,
+    0
+   ],
+   "after": [
+    0,
+    1,
+    0
+   ]
+  },
+  "source": "14ea328ced3515096895c5577c664d45d23940da2339ccaf26de61cf25f33cbb",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "code",
+  "end": "code"
+ },
+ "turnpage": {
+  "output": "6c39122fcd69cc113879dfbebe62c98cef371829edbeb185845d158445299f85",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 4.841,
+   "count": 243,
+   "bounds": [
+    426,
+    862,
+    189,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    129289,
+    131928
+   ],
+   "step": 0.326,
+   "seam": 4.84
+  },
+  "edgeRepair": {
+   "input": "d4aedd4a93f711d899bc44f73e479d73ae99b8c00fa783c4fed84c56484b5a53",
+   "frames": 243,
+   "maxAreaChange": 0.000115,
+   "before": [
+    1801,
+    3243,
+    0
+   ],
+   "after": [
+    2,
+    3,
+    0
+   ]
+  },
+  "source": "de84dab3ebd7ee5268a6e4d56a84822b17f1703941cb38930e9231ae72e6cb9d",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "s4",
+  "end": "s5"
+ },
+ "unfoldboat": {
+  "output": "2c70fd33029c5a129b4f0b6187c6ea5641d08643d61a1c5dd47246c8ac302e7e",
+  "metrics": {
+   "matte": "edge4-hair9",
+   "green": 0,
+   "motion": 7.022,
+   "count": 124,
+   "bounds": [
+    414,
+    864,
+    189,
+    658
+   ],
+   "feet": [
+    657,
+    658
+   ],
+   "area": [
+    126620,
+    132507
+   ],
+   "step": 1.34,
+   "seam": 6.576
+  },
+  "edgeRepair": {
+   "input": "1909fa007c3b5951d88e97d0abbd95c030a24c23e02c0aa3541eda626afc3cc2",
+   "frames": 124,
+   "maxAreaChange": 9.5e-05,
+   "before": [
+    1033,
+    1872,
+    3
+   ],
+   "after": [
+    1,
+    1,
+    5
+   ]
+  },
+  "source": "8288676869ecb260d553e97b0b2a8a3789d0f51229b107c969189270ae8e88e6",
+  "resolution": [
+   704,
+   832
+  ],
+  "webm": [
+   1280,
+   720
+  ],
+  "steps": 8,
+  "mode": "FL2VA",
+  "start": "s6",
+  "end": "read"
+ }
+}

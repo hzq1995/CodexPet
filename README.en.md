@@ -1,7 +1,7 @@
 # CodexPet
 
 <p align="center">
-  <a href="build.py"><img alt="version v2.0.1" src="https://img.shields.io/badge/version-v2.0.1-1686ca?style=flat"></a>
+  <a href="build.py"><img alt="version v2.1.0" src="https://img.shields.io/badge/version-v2.1.0-1686ca?style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/releases"><img alt="downloads" src="https://img.shields.io/github/downloads/hzq1995/CodexPet/total?label=downloads&amp;color=7656c9&amp;style=flat"></a>
   <a href="https://github.com/hzq1995/CodexPet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/hzq1995/CodexPet?label=Stars&amp;color=da8d12&amp;logo=github&amp;logoColor=white"></a>
   <a href="https://github.com/hzq1995/CodexPet/issues"><img alt="issues" src="https://img.shields.io/github/issues/hzq1995/CodexPet?label=issues&amp;color=339765"></a>
@@ -12,20 +12,20 @@
   <img alt="platform Windows x64" src="https://img.shields.io/badge/platform-Windows%20x64-6e44c8?style=flat">
   <a href="docs/usage.md"><img alt="sessions Local + SSH" src="https://img.shields.io/badge/sessions-Local%20%2B%20SSH-018e9f?style=flat"></a>
   <a href="#dragon"><img alt="companions 3" src="https://img.shields.io/badge/companions-3-d44e90?style=flat"></a>
-  <a href="#dragon"><img alt="animations 355" src="https://img.shields.io/badge/animations-355-c73c73?style=flat"></a>
+  <a href="#dragon"><img alt="animations 364" src="https://img.shields.io/badge/animations-364-c73c73?style=flat"></a>
 </p>
 
 [简体中文](README.md) · **English**
 
 **A desktop companion for Codex on Windows.** Watch local and SSH tasks, catch approval requests and jump back to the right conversation without searching the sidebar.
 
-[Install with AI](#install) · [Custom companions](docs/PET_PACK.md) · [355 animations](#gallery) · [Build from source](#build)
+[Install with AI](#install) · [Custom companions](docs/PET_PACK.md) · [364 animations](#gallery) · [Build from source](#build)
 
-| [GPT White Dragon](#dragon) · 120 | [DeepSeek Whale](#whale) · 115 | [Pika](#pika) · 120 |
+| [GPT White Dragon](#dragon) · 129 | [DeepSeek Whale](#whale) · 115 | [Pika](#pika) · 120 |
 | :---: | :---: | :---: |
 | [![Victory wings](previews/dragon/cheer.webp)](previews/dragon/cheer.webp) | [![Big wave](previews/whale/点击回应-元气挥手.webp)](https://github.com/PC2005-cloud/dsh-pet/blob/v0.4.15/dsh-pet/assets/webm/点击回应-元气挥手.webm) | [![Signature pose](previews/pika/salute.webp)](previews/pika/salute.webp) |
 
-**New in 2.0.0** · [30 new White Dragon clips](#dragon-new) and [27 new Pika clips](#pika-new) bring both characters to 120 each. White Dragon plays two or three quiet gestures in a row. Both characters now hold the previous frame during video handoff.
+**New in 2.1.0** · [Six long loops and three one-minute stories for White Dragon](#dragon-long). She can sit and read or work on her laptop for a couple of minutes. Approvals, completed tasks, errors and direct interactions still take priority.
 
 <a id="install"></a>
 
@@ -47,7 +47,7 @@ A 26-second recording of the running Windows app with isolated test sessions. Wa
 
 | Companion | Animations | Highlights |
 |---|---:|---|
-| GPT White Dragon | 120 | Wing stretches, scrolls and potion mixing |
+| GPT White Dragon | 129 | Keeping you company, coding together, Just goodnight |
 | DeepSeek Whale | 115 | Maid dance, seasonal treats and tail slaps |
 | Pika | 120 | Wind-up cars, paper planes and robot repairs |
 
@@ -76,11 +76,11 @@ The unsigned launcher is installed in `%LOCALAPPDATA%\CodexPet`. To update, exit
 Install Python 3.10+ and the .NET Framework 4.x C# compiler. Tests also require Node.js 24+.
 
 ```powershell
-node --test monitor.test.cjs packs.test.cjs
+node --test monitor.test.cjs packs.test.cjs pastimes.test.cjs
 python -X utf8 build.py
 ```
 
-The build verifies the dsh-pet 0.4.15 and Electron 45.2.3 downloads and produces an unsigned portable executable. The build verifies the original packs and the 1.9.0 and 2.0.0 additions. For offline builds, cache dragon.zip, pika.zip, dragon-1.9.0.zip, pika-1.9.0.zip, dragon-2.0.0.zip and pika-2.0.0.zip under `build/`. Whale clips come with the upstream package.
+The build verifies the dsh-pet 0.4.15 and Electron 45.2.3 downloads and produces an unsigned portable executable. The build verifies the original packs and the 1.9.0, 2.0.0 and 2.1.0 additions. For offline builds, cache dragon.zip, pika.zip, dragon-1.9.0.zip, pika-1.9.0.zip, dragon-2.0.0.zip, pika-2.0.0.zip and dragon-2.1.0.zip under `build/`. Whale clips come with the upstream package.
 
 The build checks every clip. To repeat the checks in the test suite, set `PET_HELPER` to `resources/app/runtime/electron-helper` under the staging directory printed by the build and run the tests again.
 
@@ -92,9 +92,41 @@ Expand a group to browse looping previews. Previews run at 5 fps. See the [asset
 
 <a id="dragon"></a>
 
-## GPT White Dragon · 120
+## GPT White Dragon · 129
 
 [Originals 01–60](https://github.com/hzq1995/CodexPet/releases/download/assets-1.7.1/dragon.zip) · [New clips 61–90](https://github.com/hzq1995/CodexPet/releases/download/assets-1.9.0/dragon-1.9.0.zip) · [New clips 91–120 and 17 edge fixes](https://github.com/hzq1995/CodexPet/releases/download/assets-2.0.0/dragon-2.0.0.zip)
+
+<a id="dragon-long"></a>
+
+### Long loops and one-minute stories
+
+[Download the 46 source clips](https://github.com/hzq1995/CodexPet/releases/download/assets-2.1.0/dragon-2.1.0.zip)
+
+Six poses share entry and exit clips. The previews show two loop variations per pose and each complete story. Story endings linger in the app.
+
+<details>
+<summary>6 long loops</summary>
+
+| 121 · Keeping you company | 122 · A tail for a pillow | 123 · Where we left off |
+| :---: | :---: | :---: |
+| [![Keeping you company](previews/dragon/long/sit.webp)](previews/dragon/long/sit.webp) | [![A tail for a pillow](previews/dragon/long/cuddle.webp)](previews/dragon/long/cuddle.webp) | [![Where we left off](previews/dragon/long/read.webp)](previews/dragon/long/read.webp) |
+
+| 124 · The next word | 125 · Coding together | 126 · Your call |
+| :---: | :---: | :---: |
+| [![The next word](previews/dragon/long/write.webp)](previews/dragon/long/write.webp) | [![Coding together](previews/dragon/long/code.webp)](previews/dragon/long/code.webp) | [![Your call](previews/dragon/long/letter.webp)](previews/dragon/long/letter.webp) |
+
+</details>
+
+<details>
+<summary>3 stories · about a minute each</summary>
+
+| 127 · Just goodnight | 128 · Found the bug | 129 · An ocean on the next page |
+| :---: | :---: | :---: |
+| [![Just goodnight](previews/dragon/long/moon.webp)](previews/dragon/long/moon.webp) | [![Found the bug](previews/dragon/long/ladybug.webp)](previews/dragon/long/ladybug.webp) | [![An ocean on the next page](previews/dragon/long/ocean.webp)](previews/dragon/long/ocean.webp) |
+
+</details>
+
+### Original 120 actions
 
 <details>
 <summary>01–12　Wing flutter  →  Jog</summary>
